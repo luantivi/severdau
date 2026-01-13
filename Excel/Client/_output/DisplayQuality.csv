@@ -1,0 +1,57 @@
+id,DisplayQuality
+name,value
+string,int
+high,0
+middle,1
+low,2
+Android_High,0
+Android_Middle,1
+Android_Low,2
+VTR-AL00,0
+MHA-AL00,0
+LON-AL00,0
+HWI-AL00,0
+ALP-AL00,0
+iPhone 4S,2
+iPhone 5,2
+iPhone 5c,2
+iPhone 5s,2
+iPhone 6 Plus,2
+iPhone 6,2
+iPhone 6s,1
+iPhone 6s Plus,1
+iPhone SE,2
+iPhone 7,1
+iPhone 7 Plus,1
+iPhone 8,0
+iPhone 8 Plus,0
+iPhone X,0
+iPhone XR,0
+iPhone XS,0
+iPhone XS Max,0
+iPhone 11,0
+iPhone 11 Pro,0
+iPhone 11 Pro Max,0
+iPhone SE2,1
+iPad 1G,2
+iPad 2,2
+iPad Mini 1G,2
+iPad 3,2
+iPad 4,2
+iPad Air,2
+iPad Mini 2G,2
+iPad Mini 3,2
+iPad Mini 4,2
+iPad Air 2,1
+iPad Pro 9.7,0
+iPad Pro 12.9,0
+iPad 5,0
+iPad Pro 2(12.9-inch),0
+iPad Pro (10.5-inch),0
+iPad 6,0
+iPad 7,0
+iPad Pro (11-inch),0
+iPad Pro 3 (12.9-inch),0
+iPad mini 5,0
+iPad Air 3,0
+iOS Unknown,0

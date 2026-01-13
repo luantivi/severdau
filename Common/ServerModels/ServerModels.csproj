@@ -1,0 +1,422 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A4275003-1647-409E-A05F-3532F4FF80E6}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ServerModels</RootNamespace>
+    <AssemblyName>ServerModels</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|AnyCPU'">
+    <OutputPath>bin\x64\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Action\ActionInfo.cs" />
+    <Compile Include="Action\ActionModel.cs" />
+    <Compile Include="Action\TimingGiftInfo.cs" />
+    <Compile Include="ActivityReward\RandomRewardModel.cs" />
+    <Compile Include="ActivityReward\ScoreRewardModel.cs" />
+    <Compile Include="Activity\OverSeasActivityModel.cs" />
+    <Compile Include="Activity\TaskFinishRewardModel.cs" />
+    <Compile Include="Activity\TaskFinishState.cs" />
+    <Compile Include="Activity\ActivityInfo.cs" />
+    <Compile Include="Activity\DailyRewardInfo.cs" />
+    <Compile Include="Activity\DailyAccumulateGetInfo.cs" />
+    <Compile Include="Activity\ActivityItem.cs" />
+    <Compile Include="Bag\ItemChangeModel.cs" />
+    <Compile Include="BattlePowerSuppress\BattlePowerSuppressModel.cs" />
+    <Compile Include="BattleQueue\MainBattleQueueInfo.cs" />
+    <Compile Include="BattleQueue\MainBattleQueueModel.cs" />
+    <Compile Include="Canoe\CanoeConfig.cs" />
+    <Compile Include="Canoe\CanoeInfo.cs" />
+    <Compile Include="Canoe\CanoeRewardModel.cs" />
+    <Compile Include="CarnivalBoss\CarnivalBossReward.cs" />
+    <Compile Include="CarnivalBoss\CarnivalBossInfo.cs" />
+    <Compile Include="Carnival\CarnivalMallInfo.cs" />
+    <Compile Include="Carnival\CarnivalMallModel.cs" />
+    <Compile Include="Carnival\CarnivalRechargeInfo.cs" />
+    <Compile Include="SimpleCharacterInfo.cs" />
+    <Compile Include="Contribution\ContributionModel.cs" />
+    <Compile Include="CrossBattle\CrossBattleTimingFightModel.cs" />
+    <Compile Include="CrossBattle\CrossGuessingGroup.cs" />
+    <Compile Include="CrossBattle\CrossBattleGroup.cs" />
+    <Compile Include="CrossBattle\CrossHeroInfo.cs" />
+    <Compile Include="CrossBoss\CrossBossGroup.cs" />
+    <Compile Include="CrossBoss\CrossBossCounterInfo.cs" />
+    <Compile Include="CrossBoss\CrossBossPassReward.cs" />
+    <Compile Include="CrossChallenge\CrossChallengeGroup.cs" />
+    <Compile Include="CrossChallenge\CrossChallengeManagerInfo.cs" />
+    <Compile Include="CrossChallenge\CrossChallengeTimingFightModel.cs" />
+    <Compile Include="DaysRecharge\DaysRechargeInfo.cs" />
+    <Compile Include="DaysRecharge\DaysRechargeModel.cs" />
+    <Compile Include="Delegation\DelegationGuarantee.cs" />
+    <Compile Include="DevilTraining\DevilTrainingConfig.cs" />
+    <Compile Include="DivineLove\DivineLoveInfo.cs" />
+    <Compile Include="DomainBenediction\DbDomainBenedictionInfo.cs" />
+    <Compile Include="DomainBenediction\DomainBenedictionStageAwardModel.cs" />
+    <Compile Include="DomainBenediction\DomainBenedictionTypeModel.cs" />
+    <Compile Include="Domain\DomainModel.cs" />
+    <Compile Include="DragonBoat\DragonBoatInfo.cs" />
+    <Compile Include="DragonBoat\DragonBoatRewardModel.cs" />
+    <Compile Include="DragonBoat\DragonBoatTicketModel.cs" />
+    <Compile Include="Draw\DrawRatioChangeModel.cs" />
+    <Compile Include="DriftExplore\DriftExploreTaskInfo.cs" />
+    <Compile Include="DriftExplore\DriftExploreConfigModel.cs" />
+    <Compile Include="DriftExplore\DriftExploreInfo.cs" />
+    <Compile Include="DriftExplore\DriftExploreTaskModel.cs" />
+    <Compile Include="Garden\ScoreReward.cs" />
+    <Compile Include="Gift\DiamondRatioCardInfo.cs" />
+    <Compile Include="Gift\SpecialGiftConfig.cs" />
+    <Compile Include="Gift\TreasureFlipCardInfo.cs" />
+    <Compile Include="HeroGod\HeroGodStepUpGrowthModel.cs" />
+    <Compile Include="HeroGod\HeroGodStepUpModel.cs" />
+    <Compile Include="Hunting\HuntingIntrudeInfo.cs" />
+    <Compile Include="MidAutumn\MidAutumnInfo.cs" />
+    <Compile Include="MidAutumn\MidAutumnConfig.cs" />
+    <Compile Include="MidAutumn\MidAutumnRewardModel.cs" />
+    <Compile Include="NineTest\NineTestConfig.cs" />
+    <Compile Include="NineTest\NineTestInfo.cs" />
+    <Compile Include="NineTest\NineTestRewardModel.cs" />
+    <Compile Include="Pet\PetBreakModel.cs" />
+    <Compile Include="Pet\PetConfig.cs" />
+    <Compile Include="Pet\PetEggItem.cs" />
+    <Compile Include="Pet\PetEggModel.cs" />
+    <Compile Include="Pet\PetFeedModel.cs" />
+    <Compile Include="Pet\PetSkillModel.cs" />
+    <Compile Include="Roulettle\RouletteInfo.cs" />
+    <Compile Include="Roulettle\RouletteItemModel.cs" />
+    <Compile Include="Roulettle\RouletteScoreReward.cs" />
+    <Compile Include="Shrekland\ShreklandInfo.cs" />
+    <Compile Include="SpaceTimeTower\GuideSoulModel.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeHeroInfo.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeHeroRandom.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeRecycleHeroRewards.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeTowerInfo.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeTowerModel.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeTowerProduct.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeTowerShop.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeTowerShopInfo.cs" />
+    <Compile Include="SpaceTimeTower\SpaceTimeTowerStageAward.cs" />
+    <Compile Include="WishLantern\WishLanternInfo.cs" />
+    <Compile Include="School\AnswerQuestionInfo.cs" />
+    <Compile Include="WishLantern\WishLanternItemModel.cs" />
+    <Compile Include="XuanBox\XuanBoxItemModel.cs" />
+    <Compile Include="XuanBox\XuanBoxScoreReward.cs" />
+    <Compile Include="XuanBox\XuanBoxInfo.cs" />
+    <Compile Include="ShrekInvitation\DiamondRebateInfo.cs" />
+    <Compile Include="School\PoolGrowthModel.cs" />
+    <Compile Include="School\SchoolInfo.cs" />
+    <Compile Include="ShrekInvitation\ShrekInvitationInfo.cs" />
+    <Compile Include="Garden\GardenExchangeShopModel.cs" />
+    <Compile Include="Garden\GardenSeedModel.cs" />
+    <Compile Include="Garden\GardenInfo.cs" />
+    <Compile Include="Gift\BaseDbGift.cs" />
+    <Compile Include="Gift\CommonGiftCode.cs" />
+    <Compile Include="Gift\DailyRechargeInfo.cs" />
+    <Compile Include="Gift\DbGiftInfo.cs" />
+    <Compile Include="Gift\GiftCodeInfo.cs" />
+    <Compile Include="Arena\ArenaManagerInfo.cs" />
+    <Compile Include="Gift\GiftItemModel.cs" />
+    <Compile Include="Gift\HeroDaysRewardsInfo.cs" />
+    <Compile Include="Gift\IslandHighGiftInfo.cs" />
+    <Compile Include="Gift\LuckyFlipCardInfo.cs" />
+    <Compile Include="Gift\NewServerPromotionInfo.cs" />
+    <Compile Include="DivineLove\DivineLoveConfig.cs" />
+    <Compile Include="HiddenWeapon\HiddenWeaponDbInfo.cs" />
+    <Compile Include="HiddenWeapon\HiddenWeaponStarModel.cs" />
+    <Compile Include="HiddenWeapon\HiddenWeaponUpgradeModel.cs" />
+    <Compile Include="HiddenWeapon\HiddenWeaponModel.cs" />
+    <Compile Include="HiddenWeapon\HiddenWeaponWashModel.cs" />
+    <Compile Include="HidderWeapon\SeaTreasureConfig.cs" />
+    <Compile Include="HidderWeapon\HidderWeaponConfig.cs" />
+    <Compile Include="Gift\PettyGiftModel.cs" />
+    <Compile Include="IslandChallenge\IslandChallengeDungeonModel.cs" />
+    <Compile Include="IslandChallenge\IslandChallengeDBInfo.cs" />
+    <Compile Include="IslandHigh\IslandHighDbInfo.cs" />
+    <Compile Include="Notes\NotesModel.cs" />
+    <Compile Include="PlayerChar\JsonPlayerInfo.cs" />
+    <Compile Include="Recharge\AccumulateRechargeModel.cs" />
+    <Compile Include="Recharge\RepairOrderInfo.cs" />
+    <Compile Include="Recharge\RechargeRebateModel.cs" />
+    <Compile Include="Robot\CrossRobotInfo.cs" />
+    <Compile Include="Robot\CrossFinalsRobotInfo.cs" />
+    <Compile Include="Robot\BaseRobotInfo.cs" />
+    <Compile Include="Robot\ArenaRobotInfo.cs" />
+    <Compile Include="Arena\ArenaRandomInfo.cs" />
+    <Compile Include="Bag\SoulRingResolveModel.cs" />
+    <Compile Include="Camp\CampBattleExpendModel.cs" />
+    <Compile Include="Camp\CampBattleBoxReward.cs" />
+    <Compile Include="Camp\CampScoreRuleModel.cs" />
+    <Compile Include="Counter\CounterModel.cs" />
+    <Compile Include="Gift\GiftCodeItem.cs" />
+    <Compile Include="HeroGod\HeroGodDetailModel.cs" />
+    <Compile Include="HeroGod\HeroGodInfo.cs" />
+    <Compile Include="HeroGod\HeroGodModel.cs" />
+    <Compile Include="Hero\HeroStepNatureModel.cs" />
+    <Compile Include="JjgsawPuzzleModel.cs" />
+    <Compile Include="Map\TransferMapModel.cs" />
+    <Compile Include="Monster\MonsterHeroModel.cs" />
+    <Compile Include="Onhook\OnhookModel.cs" />
+    <Compile Include="PassCard\ThemePassInfo.cs" />
+    <Compile Include="PlayerChar\RedisPlayerInfo.cs" />
+    <Compile Include="PushFigure\PushFigureModel.cs" />
+    <Compile Include="Rank\PlayerRankBaseInfo.cs" />
+    <Compile Include="Rank\RankBaseModel.cs" />
+    <Compile Include="Arena\RankRewardInfo.cs" />
+    <Compile Include="Arena\RankLevelInfo.cs" />
+    <Compile Include="Bag\DBItemInfo.cs" />
+    <Compile Include="Bag\ChatFrameModel.cs" />
+    <Compile Include="Bag\HeroFragmentModel.cs" />
+    <Compile Include="Bag\FaceFrameModel.cs" />
+    <Compile Include="Bag\FashionModel.cs" />
+    <Compile Include="Bag\ItemModel.cs" />
+    <Compile Include="Buff\BuffModel.cs" />
+    <Compile Include="Camp\CampGatherModel.cs" />
+    <Compile Include="Camp\CampModel.cs" />
+    <Compile Include="Camp\CampStarsModel.cs" />
+    <Compile Include="Camp\CampBattleScoreReward.cs" />
+    <Compile Include="ChageNameResult.cs" />
+    <Compile Include="ChannelServerModel.cs" />
+    <Compile Include="Chapter\ChapterDBInfo.cs" />
+    <Compile Include="CharacterModel.cs" />
+    <Compile Include="Character\CharacterEnterInfo.cs" />
+    <Compile Include="Character\CreateCharacterModel.cs" />
+    <Compile Include="Character\CharacterLevelModel.cs" />
+    <Compile Include="Counter\Counter.cs" />
+    <Compile Include="Counter\MapCounterModel.cs" />
+    <Compile Include="CrossBattle\CrossFightInfo.cs" />
+    <Compile Include="CrossBattle\CrossSeasonInfo.cs" />
+    <Compile Include="CrossBattle\CrossBattleManagerInfo.cs" />
+    <Compile Include="CrossBattle\CrossLevelInfo.cs" />
+    <Compile Include="CustomModel.cs" />
+    <Compile Include="Delegation\DelegationInfo.cs" />
+    <Compile Include="Delegation\DelegationItem.cs" />
+    <Compile Include="Delegation\DelegationModel.cs" />
+    <Compile Include="Delegation\DelegConfigModel.cs" />
+    <Compile Include="Draw\ConstellationModel.cs" />
+    <Compile Include="Draw\DrawHeroQualityModel.cs" />
+    <Compile Include="Draw\DrawStarModel.cs" />
+    <Compile Include="Draw\DrawTimeModel.cs" />
+    <Compile Include="Draw\HeroComboModel.cs" />
+    <Compile Include="Draw\DrawQualityModel.cs" />
+    <Compile Include="Draw\DrawCounterItem.cs" />
+    <Compile Include="Email\EmailItem.cs" />
+    <Compile Include="Email\EmailInfo.cs" />
+    <Compile Include="EnterMapInfo.cs" />
+    <Compile Include="GodPath\GodPathHeartModel.cs" />
+    <Compile Include="IslandHigh\IslandHighRewardModel.cs" />
+    <Compile Include="IslandHigh\IslandHighBuyModel.cs" />
+    <Compile Include="GodPath\GodPathHeroShieldModel.cs" />
+    <Compile Include="GodPath\GodPathDBInfo.cs" />
+    <Compile Include="IslandHigh\IslandHighEventModel.cs" />
+    <Compile Include="Hero\HeroAwakenModel.cs" />
+    <Compile Include="Hero\HeroInfo.cs" />
+    <Compile Include="Hero\HeroInitModel.cs" />
+    <Compile Include="Hero\HeroJobModel.cs" />
+    <Compile Include="Hero\HeroTitleModel.cs" />
+    <Compile Include="Hero\HeroQualityModel.cs" />
+    <Compile Include="Hunting\HuntingModel.cs" />
+    <Compile Include="JumpPointSearch\Domain\GridMap.cs" />
+    <Compile Include="JumpPointSearch\Domain\NodePool\BasicNodePool.cs" />
+    <Compile Include="JumpPointSearch\Domain\SearchNode.cs" />
+    <Compile Include="JumpPointSearch\ExpansionPolicy\IJpsExpansion.cs" />
+    <Compile Include="JumpPointSearch\ExpansionPolicy\JpsExpansionPolicy.cs" />
+    <Compile Include="JumpPointSearch\Locator\OnlineJumpPointLocator.cs" />
+    <Compile Include="JumpPointSearch\Search\JumpPointSearch.cs" />
+    <Compile Include="JumpPointSearch\Search\PathFinder.cs" />
+    <Compile Include="JumpPointSearch\Util\Constans.cs" />
+    <Compile Include="Map\DungeonModel.cs" />
+    <Compile Include="Map\GeoMapModel.cs" />
+    <Compile Include="Map\HelpRewardModel.cs" />
+    <Compile Include="Map\MapModel.cs" />
+    <Compile Include="GodPath\GodPathTaskModel.cs" />
+    <Compile Include="Mark\MarkModel.cs" />
+    <Compile Include="MixSkill\MixSkillModel.cs" />
+    <Compile Include="Monster\MonsterGenModel.cs" />
+    <Compile Include="Nature\EnhancedNatures.cs" />
+    <Compile Include="NPC\ZoneNPCModel.cs" />
+    <Compile Include="NPC\NPCModel.cs" />
+    <Compile Include="PassCard\PassCardInfo.cs" />
+    <Compile Include="PathFinder\GridPos.cs" />
+    <Compile Include="PathFinder\GridRect.cs" />
+    <Compile Include="PathFinder\Grid\BaseGrid.cs" />
+    <Compile Include="PathFinder\Grid\DynamicGrid.cs" />
+    <Compile Include="PathFinder\Grid\DynamicGridWPool.cs" />
+    <Compile Include="PathFinder\Grid\PartialGridWPool.cs" />
+    <Compile Include="PathFinder\Grid\StaticGrid.cs" />
+    <Compile Include="PathFinder\Heuristic.cs" />
+    <Compile Include="PathFinder\JumpPointFinder.cs" />
+    <Compile Include="PathFinder\NodePool.cs" />
+    <Compile Include="Pet\PetInfo.cs" />
+    <Compile Include="Rank\RankConfigInfo.cs" />
+    <Compile Include="Rank\RankRewardModel.cs" />
+    <Compile Include="Recharge\RechargeGiftModel.cs" />
+    <Compile Include="Recharge\RechargeItemModel.cs" />
+    <Compile Include="Recharge\RechargePriceModel.cs" />
+    <Compile Include="RewardResult.cs" />
+    <Compile Include="Reward\ItemBasicInfo.cs" />
+    <Compile Include="Reward\RewardDropItem.cs" />
+    <Compile Include="SecretArea\BingoBonusModel.cs" />
+    <Compile Include="SecretArea\SecretAreaModel.cs" />
+    <Compile Include="SecretArea\BingoDropModel.cs" />
+    <Compile Include="Shop\CommonShopModel.cs" />
+    <Compile Include="Shop\CommonShopItemModel.cs" />
+    <Compile Include="Shop\ShopItemModel.cs" />
+    <Compile Include="Shop\ShopModel.cs" />
+    <Compile Include="ShovelTreasure\DbPuzzleTreasure.cs" />
+    <Compile Include="ShovelTreasure\ShovelRewardModel.cs" />
+    <Compile Include="ShovelTreasure\TreasureFlyInfo.cs" />
+    <Compile Include="ShrekInvitation\ShrekInvitationModel.cs" />
+    <Compile Include="SoulBone\SoulBoneSpecModel.cs" />
+    <Compile Include="SoulLink\SoulRingReward.cs" />
+    <Compile Include="SoulSkill\SoulSkillConfigModel.cs" />
+    <Compile Include="SoulLink\BattleSoulRingInfo.cs" />
+    <Compile Include="SoulLink\SoulRingConfigModel.cs" />
+    <Compile Include="SoulLink\SoulRingAbsorbTimeModel.cs" />
+    <Compile Include="SoulLink\SoulRingSpecModel.cs" />
+    <Compile Include="Geography\Geography.cs" />
+    <Compile Include="GMResponseModel.cs" />
+    <Compile Include="Hero\HeroLevelModel.cs" />
+    <Compile Include="Hero\HeroModel.cs" />
+    <Compile Include="Hero\TalentManager.cs" />
+    <Compile Include="InteractionMessage.cs" />
+    <Compile Include="Bag\RewardsModel.cs" />
+    <Compile Include="Limit\LimitData.cs" />
+    <Compile Include="Monster\MonsterModel.cs" />
+    <Compile Include="Nature\BasicNature.cs" />
+    <Compile Include="ObjectSimpleInfo.cs" />
+    <Compile Include="Pet\PetModel.cs" />
+    <Compile Include="PlayerChar\PlayerCharInfo.cs" />
+    <Compile Include="PVEDevelop\ComposeItemInfo.cs" />
+    <Compile Include="PVEDevelop\PVEHeroLevelInfo.cs" />
+    <Compile Include="PVEDevelop\PVEMainHeroLevelInfo.cs" />
+    <Compile Include="Questionnaire\Question.cs" />
+    <Compile Include="Questionnaire\QuestionInfo.cs" />
+    <Compile Include="Questionnaire\QuestionnaireInfo.cs" />
+    <Compile Include="Recharge\RechargeHistoryItem.cs" />
+    <Compile Include="Recharge\TurntableManagerModel.cs" />
+    <Compile Include="ReviveModel.cs" />
+    <Compile Include="Client\BaseClient.cs" />
+    <Compile Include="Robot\RobotInfo.cs" />
+    <Compile Include="Robot\RobotGroup.cs" />
+    <Compile Include="ServiceInfoModel.cs" />
+    <Compile Include="Shop\DBShopInfo.cs" />
+    <Compile Include="Show\CareerInfo.cs" />
+    <Compile Include="Skill\SkillEffect.cs" />
+    <Compile Include="Skill\SkillEffectModel.cs" />
+    <Compile Include="Skill\SkillEffectEnhancePolicy.cs" />
+    <Compile Include="Skill\SkillModel.cs" />
+    <Compile Include="SoulBone\SoulBone.cs" />
+    <Compile Include="SoulBone\SoulBoneInfo.cs" />
+    <Compile Include="Equip\EquipModel.cs" />
+    <Compile Include="SoulLink\SoulRingModel.cs" />
+    <Compile Include="Chapter\StoryRewardModel.cs" />
+    <Compile Include="Chapter\WorldLevelModel.cs" />
+    <Compile Include="Chapter\StoryLineModel.cs" />
+    <Compile Include="StoneWall\StoneWallConfig.cs" />
+    <Compile Include="StoneWall\StoneWallInfo.cs" />
+    <Compile Include="Task\CommonTaskInfo.cs" />
+    <Compile Include="Task\TaskFinishInfo.cs" />
+    <Compile Include="Task\TaskInfo.cs" />
+    <Compile Include="Task\TaskLimit.cs" />
+    <Compile Include="Task\TaskItem.cs" />
+    <Compile Include="Task\TaskRelationModel.cs" />
+    <Compile Include="Task\TempTaskFlyInfo.cs" />
+    <Compile Include="Theme\ThemeBossInfo.cs" />
+    <Compile Include="Theme\ThemeFireworkConfig.cs" />
+    <Compile Include="Theme\ThemeFireworkInfo.cs" />
+    <Compile Include="Theme\ThemeFireworkReward.cs" />
+    <Compile Include="TimeModel.cs" />
+    <Compile Include="Timing\TimeModel.cs" />
+    <Compile Include="TipOffInfo.cs" />
+    <Compile Include="Title\TitleInfo.cs" />
+    <Compile Include="Tower\TowerDungeonModel.cs" />
+    <Compile Include="Tower\TowerDBInfo.cs" />
+    <Compile Include="Tower\TowerShopItemModel.cs" />
+    <Compile Include="Tower\TowerBuffModel.cs" />
+    <Compile Include="Tower\TowerTaskModel.cs" />
+    <Compile Include="Tower\TowerModel.cs" />
+    <Compile Include="Travel\TravelEventModel.cs" />
+    <Compile Include="Travel\TravelCardInfo.cs" />
+    <Compile Include="Travel\TravelHeroInfo.cs" />
+    <Compile Include="Travel\TravelHeroItem.cs" />
+    <Compile Include="Trident\TridentDbInfo.cs" />
+    <Compile Include="Trident\TridentModel.cs" />
+    <Compile Include="Trigger\TriggerMode.cs" />
+    <Compile Include="ServerListModel.cs" />
+    <Compile Include="VersionModel.cs" />
+    <Compile Include="VIP\IVip.cs" />
+    <Compile Include="VIP\Vip.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Warehouse\WarehouseItem.cs" />
+    <Compile Include="Warehouse\WareHouseModel.cs" />
+    <Compile Include="WatchModel.cs" />
+    <Compile Include="Welfare\WelfareStallItem.cs" />
+    <Compile Include="Welfare\WelfarePlayerItem.cs" />
+    <Compile Include="Welfare\WelfareTriggerItem.cs" />
+    <Compile Include="Welfare\WelfareTriggerInfo.cs" />
+    <Compile Include="WishPool\WishPoolItem.cs" />
+    <Compile Include="WuhunResonance\ResonanceGrid.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Common\CommonUtility\CommonUtility.csproj">
+      <Project>{3b8be3a0-7253-4d5a-91b9-da0407f62e28}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\DataProperty\DataProperty.csproj">
+      <Project>{82386101-5390-4ee9-8a50-8464a7fa3972}</Project>
+      <Name>DataProperty</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Common\EnumerateUtility\EnumerateUtility.csproj">
+      <Project>{746f516c-a4f5-4e19-acb7-f42103ea1114}</Project>
+      <Name>EnumerateUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Logger\Logger.csproj">
+      <Project>{4A3F1BDC-5897-4A06-A348-84587BD74A3E}</Project>
+      <Name>Logger</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,61 @@
+syntax="proto3";
+package Message.Global.Protocol.GZ;
+//module Server.Global.Protocol GZ 0x3500000;
+
+// =================================================
+// ============================= Global / Zone
+// =================================================
+
+message MSG_GZ_MANAGER_INFO 0x3500002
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 zonePort = 3;
+}
+
+message MSG_GZ_RELATION_INFO 0x3500003
+{
+	 int32 mainId = 1;
+	 int32 zonePort = 2;
+	 string ip = 3;
+}
+
+message MSG_GZ_BATTLE_MANAGER_INFO 0x3500004
+{
+	 int32 mainId = 1;
+	 int32 zonePort = 2;
+	 string ip = 3;
+}
+
+message MSG_GZ_SHUTDOWN_ZONE 0x3500005
+{
+}
+
+message MSG_GZ_CHAT_MANAGER_INFO 0x3500007
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 zonePort = 3;
+}
+
+message MSG_GZ_GM_CHARACTER_INFO 0x3500009
+{
+	 int32 CustomUid = 1;
+	 int32 Uid = 2;
+	 string Name = 3;
+}
+
+message MSG_GZ_GM_HERO_LIST 0x3500010
+{
+	 int32 CustomUid = 1;
+	 int32 Uid = 2;
+}
+
+message MSG_GZ_REBATE_UPDATE 0x3500011
+{
+	bool success = 1;
+	int32 uid = 2;
+	string account = 3;
+	int32 modelId = 4;
+	int32 result = 5;
+}

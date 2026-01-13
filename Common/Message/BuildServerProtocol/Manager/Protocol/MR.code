@@ -1,0 +1,100 @@
+syntax="proto3";
+package Message.Manager.Protocol.MR;
+//module Server.Manager.Protocol MR 0x4600000;
+
+// =================================================
+// ============================= Manager -> Relation
+// =================================================
+
+message MSG_MR_SET_FPS 0x4600002
+{
+	 double FPS = 1;
+}
+
+message MSG_MR_GM_REISSUE_ARENA_EMAIL  0x4600003
+{
+	 string ReissueTime = 1;
+	 int32 MainId = 2;
+}
+
+message MSG_MR_GM_UPDATE_XML 0x4600004
+{
+	int32 Type = 1;
+}
+
+message MSG_MR_SHUTDOWN 0x4600005
+{
+}
+
+//message MSG_MR_SEND_ITEM 0x4600006
+//{
+//	 int32 serverId = 1;
+//	 int32 uid = 2;
+//	 string item = 3;
+//}
+
+//message MSG_MR_SEND_MAIL 0x4600007
+//{
+//	 int32 serverId = 1;
+//	 int32 uid = 2;
+//	 int32 mailId = 3;
+//	 string reward = 4;
+//}
+
+message MSG_MR_RELOAD_FAMILY 0x4600008
+{
+	 int32 mainId = 1;
+	 int32 famillyId = 2;
+}
+
+message MSG_MR_GM_FAMILY_INFO 0x4600009
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 string familyName = 3;
+}
+
+message MSG_MR_CHANGE_FAMILY_NAME 0x4600010
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 string oldFamilyName = 3;
+	 string newFamliyName = 4;
+}
+
+//message MSG_MR_SEND_SPEC_EMAIL 0x4600011
+//{
+//	 int32 serverId = 1;
+//	 int32 uid = 2;
+//	 string title = 3;
+//	 string content = 4;
+//	 string reward = 5;
+//	 string senderName = 6;
+//}
+
+message MSG_MR_GM_SEND_EMAIL  0x4600012
+{
+	 int32 EmailId = 1;
+	 int32 SaveTime = 2;
+	 int32 MainId = 3;
+	 string SqlConditions = 4;
+}
+
+message MSG_MR_UPDATE_RANKLIST  0x4600013
+{
+}
+
+message MSG_MR_SEND_VWALL_REWARD_EMAI 0x4600014
+{
+	 int32 Uid = 1;
+	 int32 EmailId = 2;
+	 string Reward = 3;
+	 int64 OrderId = 4;
+}
+
+message MSG_MR_UPDATE_RANK_VALUE 0x4600015
+{
+    int32 RankType = 1;
+	int32 Value = 2;
+	int32 MainId = 3;
+}

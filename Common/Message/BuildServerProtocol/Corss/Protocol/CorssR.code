@@ -1,0 +1,556 @@
+syntax="proto3";
+package Message.Corss.Protocol.CorssR;
+//module Server.Corss.Protocol CorssR 0xC600000;
+
+// =================================================
+// ============================= Corss / Relation  0xC600000 - 0xC600099
+// =================================================
+
+
+message MSG_CorssR_GET_SHOW_PLAYER 0xC600001
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 SeeMainId = 3;
+}
+
+message MSG_CorssR_NOT_FIND_SHOW_PLAYER 0xC600002
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+}
+
+message MSG_CorssR_GET_CHALLENGER 0xC600003
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+message MSG_CorssR_NOT_FIND_CHALLENGER 0xC600004
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+	repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+message MSG_CorssR_GET_BATTLE_RANK 0xC600005
+{
+}
+
+message MSG_CorssR_GET_BATTLE_PLAYER 0xC600006
+{
+	CorssR_BattlePlayerMsg Player1 = 1;
+	CorssR_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+message CorssR_BattlePlayerMsg
+{
+	int32 Uid = 1;
+	int32 MainId = 2;
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 3;
+	int32 Index = 4;
+	int32 OldTeam = 5;
+}
+
+
+message CorssR_RankBaseInfo
+{
+	int32 Uid = 1;
+	int32 Score =2;
+	int32 Rank =3;
+}
+
+message CorssR_HFPlayerBaseInfoItem
+{
+	int32 Key = 1;
+	string Value = 2;
+}
+
+//决赛信息
+message MSG_CorssR_SHOW_CROSS_BATTLE_FINALS_INFO 0xC600007
+{
+	int32 TeamId = 1;
+	repeated CorssR_BattlePlayerMsg List = 2;
+	repeated int32 Fight1 = 3;
+	repeated int32 Fight2 = 4;
+	repeated int32 Fight3 = 5;
+}
+
+//伙伴基本信息
+message CorssR_HeroInfo
+{
+	 int32 Id = 1;
+	 int32 Level = 2;						//武魂等级
+	 int32 AwakenLevel = 3;					//觉醒等级，星星数
+	 int32 StepsLevel = 4;					//进阶等级
+	 int32 Power = 5;						//战力
+	 int32 GodType = 6;						//成神后的形象
+	 int32 SoulSkillLevel = 7;				//魂技等级
+	 int32 DefensiveQueueNum = 8;			
+	 int32 DefensivePositionNum = 9;		
+	 int32 CrossQueueNum = 10;				//跨服战布阵
+	 int32 CrossPositionNum = 11;		
+	 int32 EquipIndex = 12;					//EnumerateUtility 中 WuhunEquip
+	 int32 ComboPower = 13;					// 羁绊
+}
+
+//挑战者信息
+message MSG_CorssR_CROSS_BATTLE_CHALLENGER 0xC600008
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated CorssR_HeroInfo Heros = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+}
+
+
+//挑战者信息
+message MSG_CorssR_GET_BATTLE_HEROS 0xC600009
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+
+	int32 SeeUid = 3;										//玩家ID
+	int32 SeeMainId = 4;									//服务器ID
+}
+
+//获取录像名
+message MSG_CorssR_GET_CROSS_VIDEO 0xC600010
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   string VideoName = 3;
+}
+
+//决赛奖励
+message MSG_CorssR_SEND_FINALS_REWARD 0xC600011
+{
+   int32 Uid = 1;							
+   int32 MainId = 2;	
+   int32 EmailId = 3;
+   string Reward = 4;
+   int32 Rank = 5;
+   string Param = 6;
+}
+
+//比赛第一
+message MSG_CorssR_CROSS_BATTLE_WIN_FINAL 0xC600012
+{
+	int32 Uid = 1;		
+    int32 MainId = 2;
+	string Name = 3;
+}
+
+message MSG_CorssR_CLEAR_PLAYER_FINAL 0xC600013
+{
+}
+
+message MSG_CorssR_UPDATE_PLAYER_FINAL 0xC600014
+{
+	map<int32, int32> List = 1;
+}
+
+message MSG_CorssR_CLEAR_BATTLE_RANK 0xC600015
+{
+}
+
+message MSG_CorssR_BATTLE_START 0xC600016
+{
+	int32 Time = 1;
+}
+
+message MSG_CorssR_NOTICE_PLAYER_BATTLE_INFO 0xC600017
+{
+	repeated int32 List = 1;
+	int32 TimingId = 2;
+
+}
+
+message MSG_CorssR_GET_BATTLE_START 0xC600018
+{
+	int32 Time = 1;
+}
+
+message MSG_CorssR_GET_GET_GUESSING_INFO 0xC600019
+{
+	repeated CorssR_BattlePlayerMsg InfoList = 1;
+}
+
+message MSG_CorssR_NOTICE_CROSS_GUESSING_INFO 0xC600020
+{
+	int32 TimingId = 1;
+	int32 Uid1 = 2;
+	int32 Uid2 = 3;
+	int32 TeanId = 4;
+}
+
+message MSG_CorssR_NOTICE_CROSS_GUESSING_RESULT 0xC600021
+{
+	int32 TimingId = 1;
+	repeated int32 UidList = 2;
+}
+
+message MSG_CorssR_NOTICE_PLAYER_TEAM_ID 0xC600022
+{
+	int32 Uid = 1;
+	int32 TeanId = 2;
+}
+
+message MSG_CrossR_CHAT_TRUMPET 0xC600023
+{
+	int32 MainId = 1;
+	int32 ItemId = 2;
+	string Words = 3;
+	CR_SPEAKER_INFO PcInfo = 4;
+}
+
+message CR_SPEAKER_INFO
+{
+	string Name = 1;
+	int32 Camp = 2;		 
+	int32 Level = 3;
+	int32 FaceIcon = 4;
+	bool ShowFaceJpg = 5;
+	int32 FaceFrame = 6;
+	int32 Sex = 7;
+	int32 Title = 8;
+	int32 Uid = 9;
+	int32 TeamId = 10;
+	int32 HeroId = 11;
+	int32 GodType = 12;						//成神后的形象
+	int32 ChatFrameId = 13;
+	int32 ArenaLevel = 14;
+}
+
+message MSG_CorssR_BROADCAST_ANNOUNCEMENT 0xC600024
+{
+	int32 Type = 1;
+	repeated string List = 2;
+}
+// ============================================================
+// ============================ 暗器 0xC600100 - 0xC600149
+// ============================================================
+
+message MSG_CorssR_GET_HIDDER_WEAPON_VALUE 0xC600101
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+
+message MSG_CorssR_SEND_EMAIL_REWARD 0xC600102
+{
+   int32 Uid = 1;							
+   int32 MainId = 2;	
+   int32 EmailId = 3;
+   string Reward = 4;
+}
+
+message MSG_CorssR_GET_SEA_TREASURE_VALUE 0xC600103
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_CorssR_CLEAR_VALUE 0xC600104
+{
+	int32 GiftType = 1;		
+}
+
+
+message MSG_CorssR_GET_RANK_FIRST_INFO 0xC600105
+{
+	int32 Uid = 1;
+	int32 FirstValue = 2;
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 3;
+	int32 RankType = 4;		
+}
+
+message MSG_CorssR_GET_DIVINE_LOVE_VALUE 0xC600106
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_CorssR_GET_STONE_WALL_VALUE 0xC600107
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_CorssR_GET_RANK_REWARD 0xC600108
+{
+	int32 Uid = 1;	
+	int32 RankType = 2;
+	int32 Rank = 3;
+}
+
+message MSG_CorssR_RECORD_RANK_ACTIVE_INFO 0xC600109
+{
+	string RankType = 1;
+	int32 FirstUid = 2;
+	int32 FirstValue = 3;
+	int32 LuckyUid = 4;
+}
+
+message MSG_CorssR_RECORD_RANK_INFO 0xC600110
+{
+	string RankType = 1;
+	repeated string RankInfo = 2;
+	int32 Stage = 3;
+}
+// ============================================================
+// ============================ Cross boss 0xC600150 - 0xC600199
+// ============================================================
+
+message MSG_CorssR_GET_CROSS_BOSS_INFO 0xC600151
+{
+   int32 Uid = 1;							
+   int32 MainId = 2;	
+   map<int32, CorssR_CrossBossSiteInfo> SiteList = 3;
+   map<int32, CorssR_CrossBossDefenser> Defensers = 4;
+   map<int32, int32> SiteDefenseList = 5;
+   map<int32, int32> CurrentSiteList = 6;
+   int32 Score = 7;
+   int32 Result = 8;
+}
+
+message CorssR_CrossBossSiteInfo
+{
+   int32 Id = 1;							
+   uint64 Hp = 2;	
+   uint64 MaxHp = 3;
+}
+
+message CorssR_CrossBossDefenser
+{
+	repeated CorssR_HFPlayerBaseInfoItem BaseInfo = 1;
+}
+
+message MSG_CorssR_STOP_CROSS_BOSS_DUNGEON 0xC600152
+{
+   int32 DungeonId = 1;			
+   int32 Uid = 2;	
+}
+
+message MSG_CorssR_CROSS_BOSS_PASS_REWARD 0xC600153
+{
+   int32 DungeonId = 1;			
+}
+
+message MSG_CorssR_CROSS_BOSS_RANK_REWARD 0xC600154
+{
+   int32 DungeonId = 1;			
+}
+
+// ============================================================
+// ============================ 海岛登高  island high 0xC600200 - 0xC600209
+// ============================================================
+
+message MSG_CrossR_GET_ISLAND_HIGH_INFO 0xC600200
+{
+	int32 RankValue = 1;//当前排名
+	int32 LastRankValue = 2;//上个阶段排名
+}
+
+// =================================================
+// =============================Cross Challenge  Corss / Relation  0xC600210 - 0xC600239
+// =================================================
+
+
+message MSG_CorssR_CROSS_CHALLENGE_GET_SHOW_PLAYER 0xC600210
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 SeeMainId = 3;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_NOT_FIND_SHOW_PLAYER 0xC600211
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_GET_CHALLENGER 0xC600212
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_NOT_FIND_CHALLENGER 0xC600213
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+	repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_GET_BATTLE_RANK 0xC600214
+{
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_GET_BATTLE_PLAYER 0xC600215
+{
+	CorssR_BattlePlayerMsg Player1 = 1;
+	CorssR_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+//决赛信息
+message MSG_CorssR_SHOW_CROSS_CHALLENGE_FINALS_INFO 0xC600216
+{
+	int32 TeamId = 1;
+	repeated CorssR_BattlePlayerMsg List = 2;
+	repeated int32 Fight1 = 3;
+	repeated int32 Fight2 = 4;
+	repeated int32 Fight3 = 5;
+	repeated MSG_CorssR_CROSS_CHALLENGE_WIN_INFO BattleInfoList = 6;
+	repeated CorssR_BattlePlayerBattlePowerMsg CrossChallengeBattlePower = 7;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_WIN_INFO
+{
+	int32 BattleId = 1;
+	repeated int32 BattleInfo = 2;
+}
+
+//挑战者信息
+message MSG_CorssR_CROSS_CHALLENGE_CHALLENGER 0xC600217
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated CorssR_HeroInfo Heros = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+}
+
+
+//挑战者信息
+message MSG_CorssR_CROSS_CHALLENGE_GET_BATTLE_HEROS 0xC600218
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+
+	int32 SeeUid = 3;										//玩家ID
+	int32 SeeMainId = 4;									//服务器ID
+}
+
+//获取录像名
+message MSG_CorssR_CROSS_CHALLENGE_GET_CROSS_VIDEO 0xC600219
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   string VideoName = 3;
+   int32 Index = 4;						//战斗场次	
+}
+
+//决赛奖励
+message MSG_CorssR_CROSS_CHALLENGE_SEND_FINALS_REWARD 0xC600220
+{
+   int32 Uid = 1;							
+   int32 MainId = 2;	
+   int32 EmailId = 3;
+   string Reward = 4;
+   int32 Rank = 5;
+   string Param = 6;
+}
+
+//比赛第一
+message MSG_CorssR_CROSS_CHALLENGE_WIN_FINAL 0xC600221
+{
+	int32 Uid = 1;		
+    int32 MainId = 2;
+	string Name = 3;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_CLEAR_PLAYER_FINAL 0xC600222
+{
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_UPDATE_PLAYER_FINAL 0xC600223
+{
+	map<int32, int32> List = 1;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_CLEAR_BATTLE_RANK 0xC600224
+{
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_BATTLE_START 0xC600225
+{
+	int32 Time = 1;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_NOTICE_PLAYER_BATTLE_INFO 0xC600226
+{
+	repeated int32 List = 1;
+	int32 TimingId = 2;
+
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_GET_BATTLE_START 0xC600227
+{
+	int32 Time = 1;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_GET_GUESSING_INFO 0xC600228
+{
+	repeated CorssR_BattlePlayerMsg InfoList = 1;
+}
+
+message MSG_CorssR_NOTICE_CROSS_CHALLENGE_GUESSING_INFO 0xC600229
+{
+	int32 TimingId = 1;
+	int32 Uid1 = 2;
+	int32 Uid2 = 3;
+	int32 TeanId = 4;
+}
+
+message MSG_CorssR_NOTICE_CROSS_CHALLENGE_GUESSING_RESULT 0xC600230
+{
+	int32 TimingId = 1;
+	repeated int32 UidList = 2;
+}
+
+message MSG_CorssR_CROSS_CHALLENGE_NOTICE_PLAYER_TEAM_ID 0xC600231
+{
+	int32 Uid = 1;
+	int32 TeanId = 2;
+}

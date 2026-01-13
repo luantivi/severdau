@@ -1,0 +1,53 @@
+syntax="proto3";
+package Message.Relation.Protocol.RM;
+//module Server.Relation.Protocol RM 0x6400000;
+
+// =================================================
+// ==========================Relation -> Manager ===
+// =================================================
+
+
+message MSG_RM_CPU_INFO 0x6400003
+{
+	 int32 frameCount = 1;
+	 int32 sleepTime = 2;
+	 int64 memory = 3;
+}
+
+message MSG_RM_DB_EXCEPTION 0x6400005
+{
+	 string content = 1;
+}
+
+message MSG_RM_GM_FAMLIY_INFO 0x6400006
+{
+	message FAMILY_DUNGEON
+	{
+		 int32 dungeonId = 1;
+		 int32 maxHp = 2;
+		 int32 curHp = 3;
+	} 
+	message FAMILY_MEMBER 
+	{
+		 int32 uid = 1;
+		 string name = 2;
+		 string title = 3;
+	}
+	 int32 customUid = 1;
+	 string familyName = 2;
+	 int32 rank = 3;
+	 int32 contribution = 4;
+	 int32 level = 5;
+	repeated FAMILY_MEMBER memberList = 6;
+	repeated FAMILY_DUNGEON dungeonList = 7;
+}
+
+message MSG_RM_CHANGE_FAMLIY_NAME 0x6400007
+{
+	 int32 result = 1;
+	 int32 customUid = 2;
+	 string oldFamilyName = 3;
+	 string newFamilyName = 4;
+}
+
+

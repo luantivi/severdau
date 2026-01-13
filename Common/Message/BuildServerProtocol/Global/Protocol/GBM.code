@@ -1,0 +1,53 @@
+syntax="proto3";
+package Message.Global.Protocol.GBM;
+//module Server.Global.Protocol GBM 0x3800000;
+
+// =================================================
+// ======================= Global ->BattleManger ===
+// =================================================
+
+message MSG_GBM_SHUTDOWN_BATTLEMANAGER 0x3800003
+{
+}
+
+message MSG_GBM_SHUTDOWN_BATTLE 0x3800004
+{
+	 int32 mainId =1;
+	 int32 subId=2;
+}
+
+message MSG_GBM_BATTLEMANAGER_INFO 0x3800005
+{
+}
+
+message MSG_GBM_BATTLE_INFO 0x3800006
+{
+	 int32 mainId =1;
+	 int32 subId=2;
+}
+
+message MSG_GBM_ALL_BATTLE_INFO 0x3800007
+{
+	 int32 mainId = 1;
+}
+
+message MSG_GBM_SET_BATTLE_FPS 0x3800008
+{
+	 int32 mainId =1;
+	 int32 subId=2;
+	 double Fps =3;
+}
+
+message MSG_GBM_SET_FPS 0x3800009
+{
+	 double FPS =1;
+}
+
+message MSG_GBM_FPS_INFO 0x3800010
+{
+}
+
+message MSG_GBM_UPDATE_XML  0x3800011
+{
+	 int32 Type = 1;
+}

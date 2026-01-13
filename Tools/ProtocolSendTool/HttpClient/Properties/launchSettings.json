@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "HttpClient": {
+      "commandName": "Project",
+      "commandLineArgs": "2"
+    }
+  }
+}

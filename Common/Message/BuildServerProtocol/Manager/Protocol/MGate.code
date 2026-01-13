@@ -1,0 +1,64 @@
+syntax="proto3";
+package Message.Manager.Protocol.MGate;
+//module Server.Manager.Protocol MGate 0x4200000;
+
+// =================================================
+// ============================= Manager -> Gate ===
+// =================================================
+
+message MSG_MGate_MaxUid 0x4200002
+{
+	 int32 result = 1;
+	 string accountName = 2;
+	 int32 maxUid = 3;
+	 string channelName = 4;
+}
+
+message MSG_MGate_CharacterGetZone 0x4200003
+{
+	 int32 uid = 1;
+	 string accountName = 2;
+	 int32 mainId = 3;
+	 int32 subId = 4;
+	 int32 result = 5;
+	 int32 mapId = 6;
+	 int32 channel = 7;
+	 string channelName =8;
+	 int32 Token = 9;
+}
+
+message MSG_MGate_RouteToOtherManager 0x4200004
+{
+	 int32 uid = 1;
+	 string accountName = 2;
+	 int32 mainId = 3;
+	 int32 mapId = 4;
+	 int32 channel = 5;
+	 string channelName = 6;
+}
+
+message MSG_MGate_FORCE_LOGIN 0x4200020
+{
+	 int32 result = 1;
+	 int32 uid = 2;
+	 int32 mapId = 3;
+	 int32 channel = 4;
+	 int32 mainId = 5;
+	 int32 subId = 6;
+	 bool syncData = 7;
+}
+
+//��ͼ ����һ����zone
+message MSG_MGate_ZONE_TRANSFORM 0x4200021
+{
+	 int32 mainId = 1;
+	 repeated int32 fromZones = 2;
+	 repeated int32 toZones = 3;
+	 bool isForce = 4;
+}
+
+message MSG_MGate_REGIST_CHARACTER_COUNT 0x4200022
+{
+	 int32 RegistCharacterCount = 1;
+}
+

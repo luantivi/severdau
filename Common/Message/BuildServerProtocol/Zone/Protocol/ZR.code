@@ -1,0 +1,1570 @@
+syntax="proto3";
+package Message.Zone.Protocol.ZR;
+//module Server.Zone.Protocol ZR 0x5600000;
+
+// =================================================
+// ============================ Zone ->Relation ====
+// =================================================
+// =================================================
+
+message MSG_ZR_CLIENT_ENTER 0x5600003
+{
+	 int32 characterUid = 1;
+	 bool online = 2;
+	 string lastLoginTime = 3;
+	 int32 Level = 4;
+	 int32 Camp = 5;
+     int32 Research = 6;
+	 int32 ChapterId = 7;
+}
+
+
+message MSG_ZR_CLIENT_LEAVE_ZONE 0x5600005
+{
+	 int32 characterUid = 1;
+}
+
+message MSG_ZR_REGIST_CLIENT_INFO 0x5600006
+{
+	int32 uid = 1;
+	int32 Level = 2;
+	int32 Camp = 3;
+    int32 Research = 4;
+	 int32 ChapterId = 5;
+}
+
+message MSG_ZR_REGIST_CLIENT_INFO_LIST 0x5600007
+{
+	repeated MSG_ZR_REGIST_CLIENT_INFO clientList = 1;
+}
+
+message MSG_ZR_LEVEL_UP 0x5600008
+{
+	int32 Uid = 1;
+	int32 Level =2;
+	int32 Research = 3;
+	int32 Chapter =4;
+}
+
+message MSG_ZR_NEW_TEAM_DUNGEON 0x5600009
+{
+	 int32 ownerUid = 1;
+	 int32 mapId = 2;
+	 int32 channel = 3;
+
+	int32 MainId = 4;
+	 int32 SubId = 5;
+}
+
+//队伍完成副本挑战
+message MSG_ZR_TEAM_QUIT_DUNGEON 0x5600010
+{
+	 int32 TeamId = 1;
+}
+
+message MSG_ZR_PLAYER_ENTER_DUNGEON 0x5600011
+{
+}
+
+message MSG_ZR_PLAYER_LEAVE_DUNGEON 0x5600012
+{
+}
+
+message MSG_ZR_TRANSFORM_DONE 0x5600013
+{
+	 int32 Uid = 1;
+}
+
+message MSG_ZR_PVP_CHALLENGE 0x5600036
+{
+	 int32 sourceUid = 1;
+	 int32 destUid = 2;
+}
+
+message MSG_ZR_ANSWER_PVP_CHALLENGE 0x5600037
+{
+	 int32 sourceUid = 1;
+	 int32 destUid = 2;
+	 bool agree = 3;
+}
+
+message MSG_ZR_PLAYER_DETAIL_INFO 0x5600038
+{
+	 int32 applyUid = 1;
+	 int32 uid = 2;
+}
+
+message MSG_ZR_CHALLENGE_RUNFOR 0x5600039
+{
+	 int32 Uid = 1;
+	 int32 CampId = 2;
+}
+
+message MSG_ZR_REFRESH_RANKING 0x5600040
+{
+	 int32 Uid = 1;
+	 int32 CampId = 2;
+	enum RefreshType
+	{
+		UPDATE = 0;
+		WORSHIP = 1;
+		CELEBRITY = 2;
+		RANKING = 3;
+	}
+	 RefreshType Type = 3;
+}
+
+message SPEAKER_INFO 0x5600045
+{
+	string Name = 1;
+	int32 Camp = 2;		 
+	int32 Level = 3;
+	int32 FaceIcon = 4;
+	bool ShowFaceJpg = 5;
+	int32 FaceFrame = 6;
+	int32 Sex = 7;
+	int32 Title = 8;
+	int32 Uid = 9;
+	int32 TeamId = 10;
+	int32 HeroId = 11;
+	int32 GodType = 12;						//成神后的形象
+	int32 ArenaLevel = 13;
+}	
+
+message MSG_ZR_CHAT_LIST 0x5600046
+{
+	repeated MSG_ZR_CHAT List = 1;	
+}
+
+message MSG_RZ_CHAT_LIST 0x5600047
+{
+	repeated MSG_ZR_CHAT list = 1;
+}
+
+
+message MSG_ZR_TITLE_SEND_EMAIL 0x5600048
+{
+	 int32 PcUid = 1;
+	 int32 EmailId = 2;
+}
+
+message MSG_ZR_DELETE_EMAI 0x5600049
+{
+	 int32 Uid = 1;
+	 int32 EmailUid = 2;
+}
+
+message MSG_ZR_SEND_SINGLE_EMAI 0x5600050
+{
+	 int32 Uid = 1;
+	 int32 EmailId = 2;
+	 string Reward = 3;
+}
+
+message MSG_ZR_LEVEL_SEND_EMAIL 0x5600051
+{
+	 int32 PcUid = 1;
+	 int32 EmailId = 2;
+}
+
+message MSG_ZR_QUIT_TEAM_ROBOT 0x5600052
+{
+	 int32 uid = 1;
+	 int32 teamID = 2;
+}
+
+message MSG_ZR_REBATE_SEND_EMAIL 0x5600053
+{
+	 int32 PcUid = 1;
+	repeated int32 EmailIds = 2;
+}
+
+message MSG_ZR_CHAT 0x5600055
+{		
+	 SPEAKER_INFO SpeakerInfo = 1;	
+	 int32 ChatChannel = 2;
+	 string Content = 3;
+	 int32 Param = 4;
+	 int32 EmojiId = 5;
+	 int32 Time = 6;
+	 int32 ChatFrameId = 7;
+	 bool SensitiveWord = 8;
+}
+
+message MSG_ZR_GET_SHOW_PLAYER 0x5600056
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+}
+
+message MSG_ZR_CHAT_TRUMPET 0x5600057
+{
+	int32 MainId = 1;
+	int32 ItemId = 2;
+	string Words = 3;
+	SPEAKER_INFO PcInfo = 4;
+	int32 ChatFrameId = 5;
+}
+
+message MSG_ZR_GET_CROSS_SHOW_PLAYER 0x5600058
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 MainId = 3;
+}
+
+message MSG_ZR_BROADCAST_ANNOUNCEMENT 0x5600059
+{
+	int32 Type = 1;
+	repeated string List = 2;
+}
+
+// ============================================================
+// ============================Team 0x5600100 - 0x5600199
+// ============================================================
+
+message MSG_ZR_TEAM_TYPE_LIST 0x5600101
+{
+	 int32 Uid = 1;
+	 int32 TeamType = 2;
+	int32 Page = 3;
+}
+
+message MSG_ZR_CREATE_TEAM 0x5600102
+{
+	int32 Uid = 1;
+	int32 TeamType = 2;
+	int32 Teamlevel = 3;
+}
+
+message MSG_ZR_JOIN_TEAM 0x5600103
+{
+	 int32 Uid = 1;
+	 int32 TeamId = 2;
+}
+
+message MSG_ZR_QUIT_TEAM 0x5600104
+{
+	 int32 Uid = 1;
+	 int32 TeamId = 2;
+}
+
+message MSG_ZR_KICK_TEAM_MEMBER 0x5600105
+{
+	 int32 Uid = 1;
+	 int32 KickUid = 2;
+	 int32 TeamId = 3;
+}
+
+message MSG_ZR_ASK_JOIN_TEAM 0x5600106
+{
+	 int32 Uid = 1;
+	 int32 AskUid = 2;
+}
+
+message MSG_ZR_INVITE_JOIN_TEAM 0x5600107
+{
+	int32 CapUid = 1;
+	int32 InviteUid = 2;
+	bool IsBrother = 3;
+	bool InviteMirror = 4;
+}
+
+message MSG_ZR_ANSWER_INVITE_JOIN_TEAM 0x5600108
+{
+	int32 CapUid = 1;
+	int32 InviterUid = 2;
+	string InviterName = 3;
+	bool Agree = 4;
+	bool IsOfflineBrother = 5;
+	bool InviteMirror = 6;
+}
+
+message MSG_ZR_ASK_FOLLOW_CAPTAIN 0x5600109
+{
+	 int32 MemberUid = 1;
+	 int32 CapUid = 2;
+}
+
+message MSG_ZR_ANSWER_FOLLOW_CAPTAIN  0x5600110
+{
+	 int32 MemberUid = 1;
+	 int32 MapId = 2;
+	 int32 ChannelId = 3;
+	 float PosX = 4;
+	 float PosY = 5;
+	 int32 Result = 6;
+}
+
+message MSG_ZR_CHANGE_TEAM_TYPE  0x5600111
+{
+	 int32 CapUid = 1;
+	 int32 TeamType = 2;
+}
+
+message MSG_ZR_TRANDSFER_CAPTAIN 0x5600112
+{
+	 int32 Uid = 1;
+	 int32 MemberUid = 2;
+}
+
+message MSG_ZR_NEED_TEAM_HELP 0x5600113
+{
+	 string Name = 1;
+	 int32 Level = 2;
+	 int32 Camp = 3;
+	 int32 Uid = 4;
+	 repeated int32 Friends = 5;
+	 int32 FriendUid = 6;
+}
+
+message MSG_ZR_RESPONSE_TEAM_HELP 0x5600114
+{
+	 int32 Uid = 1;
+	 int32 TeamId = 2;
+}
+
+message MSG_ZR_TRY_ASK_FOLLOW_CAPTAIN 0x5600115
+{
+	 int32 MemberUid = 1;
+	 int32 CapUid = 2;
+}
+
+message MSG_ZR_TRY_ANSWER_FOLLOW_CAPTAIN  0x5600116
+{
+	 int32 MemberUid = 1;
+	 int32 MapId = 2;
+	 int32 ChannelId = 3;
+	 float PosX = 4;
+	 float PosY = 5;
+	 int32 Result = 6;
+}
+
+//邀请好友入队
+message MSG_ZR_INVITE_FRIEND_JOIN_TEAM 0x5600117
+{
+	int32 Friend = 1;
+}
+
+//通知队友连续狩猎
+message MSG_ZR_NOTIFY_TEAM_CONT_HUNTING 0x5600118
+{
+	int32 Uid = 1;
+	int32 TeamId = 2;
+	bool Continue = 3;
+}
+
+message MSG_ZR_HUNTING_HELP  0x5600119
+{
+	int32 CapUid = 1;
+	string CapName = 2;
+	int32 CapLevel = 3;
+	int32 DungeonId = 4;
+}
+
+message MSG_ZR_HUNTING_HELP_ANSWER 0x5600120
+{	
+	bool Agree = 1;
+	int32 CapUid = 2;
+}
+
+// ============================================================
+// ============================Family 0x5600200 - 0x5600299
+// ============================================================
+
+message MSG_ZR_FAMILY_INFO 0x5600200
+{
+	 int32 uid = 1;
+	 int32 page = 2;
+}
+
+message MSG_ZR_SEARCH_FAMILY 0x5600201
+{
+	 int32 uid = 1;
+	 string name = 2;
+}
+
+message MSG_ZR_JOIN_FAMILY 0x5600202
+{
+	 int32 uid = 1;
+	 int32 fid = 2;
+}
+
+message MSG_ZR_CREATE_FAMILY 0x5600203
+{
+	 int32 uid = 1;
+	 string name = 2;
+	 string declaration = 3;
+}
+
+message MSG_ZR_FAMILY_APPLY_LIST 0x5600204
+{
+	 int32 uid = 1;
+	 int32 page = 2;
+}
+
+message MSG_ZR_FAMILY_APPLICATION_AGREE 0x5600205
+{
+	 int32 uid = 1;
+	 int32 applyUid = 2;
+	 bool agree = 3;
+}
+
+message MSG_ZR_ASSIGN_FAMILY_TITLE 0x5600206
+{
+	 int32 uid = 1;
+	 int32 memberUid = 2;
+	 int32 title = 3;
+}
+
+message MSG_ZR_QUIT_FAMILY 0x5600207
+{
+	 int32 uid = 1;
+}
+
+message MSG_ZR_KICK_FAMILY_MEMBER 0x5600208
+{
+	 int32 uid = 1;
+	 int32 memberUid = 2;
+}
+
+message MSG_ZR_FAMILY_RANK  0x5600209
+{
+	 int32 uid = 1;
+	 int32 camp = 2;
+}
+
+message MSG_ZR_UPDATE_FAMILY_CONTRIBUTION 0x5600210
+{
+	 int32 uid = 1;
+	 int32 contribution = 2;
+}
+
+message MSG_ZR_FAMILY_CONTENT_EDIT 0x5600211
+{
+	 int32 uid = 1;
+	 int32 type = 2;
+	 string content = 3;
+}
+
+
+message MSG_ZR_PLAYER_BASE_INFO 0x5600232
+{
+	 int32 Uid = 1;
+	 string Name = 2;
+	 int32 FaceIcon =3;
+	 bool ShowFaceJpg =4;
+	 int32 FaceFrame =5;
+	 int32 Level =6;
+	 int32 Sex =7;
+	 int32 LadderScore =8;
+	 bool IsOnline =9;
+	 int32 LogOutTime =10;
+	 int32 PopScore =11;
+	 int32 LadderLevel =12;
+	 int32 Rank =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+}
+
+// ============================================================
+// ============================Friend 0x5600300 - 0x5600399
+// ============================================================
+
+message MSG_ZR_FRIEND_HEART_GIVE 0x5600303
+{
+	 int32 FriendUid =2;
+}
+
+
+// ============================================================
+// ============================Chat 0x5600400 - 0x5600499
+// ============================================================
+
+message MSG_ZR_CHAT_PLAYER_INFO 0x5600400
+{
+	 int32 PcUid = 1;
+	 int32 Level = 2;
+	 int32 Sex = 3;
+	 string Name = 4;
+	 int32 Title = 5;
+	 int32 Grade = 6;
+
+	 int32 faceIcon = 7;
+	 bool showFaceJpg = 8;
+	 int32 faceFrame = 9;
+	 int32 LadderLevel = 10;
+	 int32 ChatFrame = 11;
+	 int32 MainId = 12;
+	 int32 PopScore =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+
+	 double Longitude = 17;
+	 double Latitude = 18;
+}
+
+message MSG_ZR_PERSON_CHAT_WORDS 0x5600405
+{
+	 MSG_ZR_CHAT_PLAYER_INFO PcInfo = 1;
+	 int32 Type = 2;
+	 string Words = 3;
+	 int32 ToUid = 4;
+	 int32 EmojiId = 5;
+	 int32 MainId = 6;
+	 string Param = 7;
+}
+
+message MSG_ZR_ERROR_CODE 0x5600406
+{
+	 int32 PcUid = 1;
+	 int32 MainId = 2;
+	 int32 ErrorCode = 3;
+}
+
+// ============================================================
+// ============================Guild 0x5600500 - 0x5600599
+// ============================================================
+
+message MSG_ZR_MAX_GUILDID 0x5600500
+{
+}
+
+// ============================================================
+// ============================Camp 0x5600600 - 0x5600699
+// ============================================================
+
+message MSG_ZR_GET_WEAK_CAMP 0x5600600
+{
+    int32 PcUid = 1;
+}
+
+message MSG_ZR_GET_CAMP_RANK 0x5600601
+{
+    int32 PcUid = 1;
+    int32 Camp = 2;
+	int32 Page =3;
+}
+
+message MSG_ZR_GET_CAMP_ELECTION 0x5600602
+{
+    int32 PcUid = 1;
+    int32 Camp = 2;
+	int32 Page =3;
+}
+
+message MSG_ZR_GET_CAMP_PANEL_INFO 0x5600603
+{
+    int32 PcUid = 1;
+    int32 Camp = 2;
+}
+
+message MSG_ZR_CHANGE_CAMP 0x5600604
+{
+    int32 PcUid = 1;
+    int32 CampId = 2;
+}
+
+message MSG_ZR_ASK_RANK_PERIOD 0x5600605
+{
+    
+}
+
+message MSG_ZR_ADD_CAMP_GRAIN 0x5600606
+{
+    int32 Camp = 1;
+    int32 GrainAdd = 2;
+}
+
+
+message MSG_ZR_GET_CAMP_GRAIN 0x5600607
+{
+	int32 Camp = 1;
+}
+
+message MSG_ZR_UPDATE_ELECTION_RANK 0x5600608
+{
+    int32 Camp = 1;
+}
+
+
+// ============================================================
+// ============================Email 0x5600700 - 0x5600799
+// ============================================================
+
+message MSG_ZR_UPDATE_EMAI 0x5600700
+{
+	 int32 PcUid = 1;
+	 string EmailIdS = 2;
+	 int32 UpdateType = 3;
+}
+
+message MSG_ZR_DELETE_ALL_EMAI 0x5600701
+{
+	 int32 EmailId = 1;
+	 int32 SendTime = 2;
+	 int32 DeleteTime = 3;
+}
+
+message MSG_ZR_SEND_EMAIL 0x5600702
+{
+   int32 Uid = 1;							
+   int32 MainId = 2;	
+   int32 EmailId = 3;
+   string Reward = 4;
+   int32 SaveTime = 5;
+   string Param = 6;
+}
+
+// ============================================================
+// ============================Arena 0x5600800 - 0x5600899
+// ============================================================
+
+message MSG_ZR_GET_ARENA_CHALLENGERS 0x5600801
+{
+}
+
+//排行榜
+message MSG_ZR_SHOW_ARENA_RANK_INFO 0x5600802
+{
+    int32 Page = 1;
+}
+
+message MSG_ZR_GET_ARENA_CHALLENGER 0x5600803
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+message MSG_ZR_CHALLENGE_WIN_CHANGE_RANK 0x5600804
+{
+	int32 pcUid = 1;
+	int32 pcRank = 2;
+	int32 challengerUid = 3;
+	int32 challengerRank = 4;
+
+	string reward = 5;
+	int32 result = 6;
+	int32 oldScore = 7;
+	int32 historyRank = 8;
+}
+
+
+message MSG_ZR_ARENA_DAILY_REWARD 0x5600805
+{
+	repeated int32 Ids = 1;
+}
+
+//排行榜
+message MSG_ZR_SECRET_AREA_RANK_LIST 0x5600806
+{
+    int32 RankType = 1;
+    int32 Page = 2;
+}
+
+// ============================================================
+// ============================ Cross battle 0x5600900 - 0x5600999
+// ============================================================
+
+
+message MSG_ZR_SHOW_CROSS_SEASON_LEADER_INFO 0x5600902
+{
+}
+
+message MSG_ZR_GET_CROSS_BATTLE_RESULT 0x5600903
+{
+	int32 PcUid = 1;
+}
+
+//决赛榜
+message MSG_ZR_SHOW_CROSS_FINALS_RANK_INFO 0x5600904
+{
+}
+
+message MSG_ZRZ_RETURN_BATTLE_PLAYER_INFO 0x5600905
+{
+	ZR_BattlePlayerMsg Player1 = 1;
+	ZR_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+message ZR_BattlePlayerMsg
+{
+	int32 Uid = 1;
+	int32 MainId = 2;
+	repeated ZR_HFPlayerBaseInfoItem BaseInfo = 3;
+	repeated ZR_Show_HeroInfo Heros = 4;
+	int32 Index = 5;
+	map<int32,int32> NatureValues = 6;
+	map<int32,int32> NatureRatios = 7;
+}
+//伙伴基本信息
+message ZR_Hero_Info
+{
+	int32 Id = 1;
+	int32 Level = 2;						//武魂等级
+	int32 StepsLevel = 3;					//进阶等级，星星数
+	int32 Power = 4;						//战力
+	int32 SoulSkillLevel = 5;				//魂技等级
+	int32 GodType = 6;						//成神后的形象
+	int32 DefensiveQueueNum = 7;			//阵营战战布阵
+	int32 DefensivePositionNum = 8;	
+	int32 CrossQueueNum = 9;				//跨服战布阵
+	int32 CrossPositionNum = 10;		
+	 
+	repeated ZR_Hero_SoulRing SoulRings = 11;				//魂环信息
+	repeated ZR_Hero_SoulBone SoulBones = 12;				//魂骨信息
+
+	ZR_Hero_Nature Natures = 13;							//英雄属性
+}
+
+//伙伴魂环信息
+message ZR_Hero_SoulRing
+{
+	int32 Pos = 1;
+	int32 Level =2;
+	int32 SpecId =3;
+	int32 Year =4;
+	int32 Element =5;
+}
+
+message ZR_Hero_SoulBone
+{
+	int32 Id = 1;
+}
+message ZR_HFPlayerBaseInfoItem
+{
+	int32 Key = 1;
+	string Value = 2;
+}
+
+message MSG_ZR_SET_BATTLE_RESULT 0x5600906
+{
+	int32 WinUid = 1;
+	int32 TimingId = 2;
+	int32 GroupId = 3;
+	int32 TeamId = 4;
+	int32 FightId = 5;  
+	string FileName = 6;
+}
+
+//决赛信息
+message MSG_ZR_SHOW_CROSS_BATTLE_FINALS 0x5600907
+{
+	int32 TeamId = 1;							//分组情况
+}
+
+//查看挑战者信息
+message MSG_ZR_SHOW_CROSS_BATTLE_CHALLENGER 0x5600908
+{
+    int32 Uid = 1;								//玩家ID
+	int32 MainId = 2;
+}
+
+//伙伴基本信息
+message ZR_HeroInfo
+{
+	 int32 Id = 1;
+	 int32 Level = 2;						//武魂等级
+	 int32 AwakenLevel = 3;					//觉醒等级，星星数
+	 int32 StepsLevel = 4;					//进阶等级
+	 int32 Power = 5;						//战力
+	 int32 GodType = 6;						//成神后的形象
+	 int32 SoulSkillLevel = 7;				//魂技等级
+	 int32 DefensiveQueueNum = 8;			
+	 int32 DefensivePositionNum = 9;		
+	 int32 CrossQueueNum = 10;				//跨服战布阵
+	 int32 CrossPositionNum = 11;		
+	 int32 EquipIndex = 12;					//EnumerateUtility 中 WuhunEquip
+	 int32 ComboPower = 13;					// 羁绊
+}
+
+//挑战者信息
+message MSG_ZR_CROSS_BATTLE_CHALLENGER_HERO_INFO 0x5600909
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+	repeated ZR_Show_HeroInfo Heros = 3;						// 玩家伙伴信息
+	int32 SeeUid = 4;										//玩家ID
+	int32 SeeMainId = 5;									//服务器ID
+}
+
+
+message MSG_ZRZ_GET_BATTLE_CHALLENGER_INFO 0x5600910
+{
+	int32 ChallengerUid = 1;
+	ZR_BattlePlayerMsg Challenger = 2;
+	int32 Result = 3;
+	int32 GetType = 4;
+}
+
+//获取录像名
+message MSG_ZR_GET_CROSS_VIDEO 0x5600911
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;							
+}
+
+//获取开始
+message MSG_ZR_GET_CROSS_BATTLE_START 0x5600912
+{
+	
+}
+
+//打开竞猜
+message MSG_ZR_GET_GUESSING_INFO 0x5600913
+{
+
+}
+
+//选择
+message MSG_ZR_CROSS_GUESSING_CHOOSE 0x5600914
+{
+	int32 Choose = 1;	
+	int32 TimingId = 2;	
+}
+
+//选择奖励
+message MSG_ZR_CROSS_GUESSING_REWARD 0x5600915
+{
+	int32 Choose = 1;	
+	int32 TimingId = 2;	
+	string Reward = 3;	
+}
+
+message MSG_ZR_ADD_BATTLE_CHALLENGER_INFO 0x5600916
+{
+	ZR_BattlePlayerMsg Info1 = 1;
+	ZR_BattlePlayerMsg Info2 = 2;
+}
+
+message ZR_Show_HeroInfo
+{
+	int32 Id = 1;
+	int32 Level = 2;						//武魂等级
+	int32 StepsLevel = 3;					//进阶等级
+	int32 Power = 4;						//战力
+	int32 ComboPower = 5;					// 羁绊
+	int32 GodType = 6;						//成神后的形象
+	int32 QueueNum = 7;						//战布阵
+	int32 PositionNum = 8;		
+
+	repeated ZR_Show_SoulRing SoulRings = 9;				//魂环信息
+	repeated ZR_Show_SoulBone SoulBones = 10;				//魂骨信息
+	repeated ZR_Show_Equipment Equipments = 11;			//装备信息
+
+	int32 TitleLevel = 12;					//进阶等级
+	int32 SoulSkillLevel = 13;				//魂技等级
+
+	ZR_Hero_Nature Natures = 14;							//英雄属性
+	ZR_Hero_HiddenWeapon HiddenWeapon = 15;						//暗器
+}
+
+message ZR_Hero_HiddenWeapon
+{
+	int32 Id = 1;
+	int32 Level = 2;
+	int32 Star = 3;
+	repeated int32 WashList = 4;
+}
+
+//伙伴魂环信息
+message ZR_Show_SoulRing
+{
+	int32 Id = 1;
+	int32 Pos = 2;
+	int32 Year =3;
+	int32 Element = 4;
+	int32 SpecId = 5;
+}
+
+message ZR_Show_SoulBone
+{
+	int32 Id = 1;
+	int32 Prefix = 2;
+	repeated int32 SpecIds = 3;
+    int32 Score = 4;
+
+    int32 EquipedHeroId = 5;
+    int32 PartType = 6;
+    int32 AnimalType = 7;
+    int32 Quality = 8;
+
+    int32 MainNatureType = 9;
+    int32 MainNatureValue = 10;
+
+    int32 AdditionType1 = 11;
+    int32 AdditionValue1 = 12;
+    int32 AdditionType2 = 13;
+    int32 AdditionValue2 = 14;
+    int32 AdditionType3 = 15;
+    int32 AdditionValue3 = 16;
+
+}
+
+message ZR_Show_Equipment
+{
+	int32 Id = 1;
+	int32 Level = 2;
+
+    int32 EquipedHeroId = 3;
+    int32 PartType = 4;
+    ZR_Show_Equipment_Slot Slot = 5;
+    int32 Score = 6;
+}
+
+message ZR_Show_Equipment_Slot
+{
+    repeated ZR_Show_Equipment_Injection Injections = 1; //注能
+    int32 JewelTypeId = 2;
+}
+
+//注能
+message ZR_Show_Equipment_Injection
+{
+    int32 NatureType = 1;
+    int32 NatureValue = 2;
+    int32 InjectionSlot = 3;
+}
+
+
+// ============================================================
+// ============================ Camp build 0x5601101 - 0x5601199
+// ============================================================
+
+//排行榜
+message MSG_ZR_CAMPBUILD_RANK_LIST 0x5601101
+{
+    int32 Page = 1;
+	int32 Camp = 2;
+}
+
+message MSG_ZR_CAMPBUILD_INFO 0x5601102
+{
+	int32 Camp = 3;	
+}
+
+
+message MSG_ZR_CAMPBUILD_ADD_VALUE 0x5601103
+{
+	int32 Camp = 1;	
+	int32 AddValue = 2;
+}
+
+
+// ============================================================
+// ============================ Camp battle 0x5601201 - 0x5601299
+// ============================================================
+
+message MSG_ZR_GET_CAMPBATTLE_INFO 0x5601201
+{
+}
+
+message MSG_ZR_GET_FORT_INFO 0x5601202
+{
+	int32 FortId = 1;
+}
+
+message MSG_ZR_GET_CAMPBATTLE_RANK_LIST 0x5601203
+{
+	int32 RankType = 1;
+	int32 Page = 2;
+	int32 Camp = 3;
+}
+
+message MSG_ZR_CAMP_CREATE_DUNGEON 0x5601204
+{
+	int32 Camp = 1;	
+	int32 FortId = 2;
+	int32 DungeonId = 3;
+	map<int32, int32>HeroDamage = 5;
+}
+
+
+message ZR_Hero_Nature 
+{
+	repeated ZR_Hero_Nature_Item List = 1;
+	int64 Hp = 2;  //当前血量
+	int64 MaxHp = 3;  //血量
+//	int32 Pow = 1;    //力量
+//	int32 Con = 2;    //体质
+//	int32 Agi = 3;    //敏捷
+//	int32 Exp = 4;    //爆发
+//	int32 MaxHp = 5;  //血量
+//	int32 Def = 6;    //防御
+//	int32 Atk = 7;    //攻击
+//	int32 Cri = 8;    //暴击
+//	int32 Hit = 9;    //命中
+//	int32 Flee = 10;  //闪避
+//	int32 Imp = 11;   //穿刺
+//	int32 Arm = 12;   //护甲
+//	int32 Res = 13;   //暴抗
+//	int32 Hp = 14;  //当前血量
+}
+
+message ZR_Hero_Nature_Item
+{
+    int32 NatureType = 1;
+	int64 Value = 2;
+}
+
+//伙伴基本信息
+message HERO_INFO
+{
+	 int32 Id = 1;
+	 int32 Level = 2;									//武魂等级
+	 int32 AwakenLevel = 3;								//觉醒等级，星星数
+
+	 int32 EquipIndex = 4;
+	 int32 StepsLevel = 5;								//进阶等级
+	 int32 HeroId = 6;
+	 string Name = 8;
+	 int32 BattlePower = 9;
+
+	 ZR_Hero_Nature HeroNature = 10;					//英雄属性
+	 repeated HERO_SOULRING SoulRings = 11;				//魂环信息
+	 int32 DefensiveQueueNum = 12;			
+	 int32 DefensivePositionNum = 13;		
+	 int32 GodType = 14;								//成神后的形象
+	 int32 CrossQueueNum = 15;			
+	 int32 CrossPositionNum = 16;	
+}
+
+//伙伴魂环信息
+message HERO_SOULRING
+{
+	int32 Pos = 1;
+	int32 Level =2;
+	int32 SpecId =3;
+	int32 Year =4;
+}
+
+//玩家基本信息
+message PLAY_BASE_INFO
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 Icon =3;
+	int32 Camp = 4;
+	int32 BuyNatureCount = 5;
+}
+
+message MSG_ZR_CAMP_DUNGEON_END 0x5601205
+{
+	int32 Result = 1;
+	int32 Camp = 2;	
+	int32 FortId = 3;
+	int32 DungeonId = 4;
+	int64 MonsterDamage = 5;
+	PLAY_BASE_INFO AttackerInfo = 6;
+	repeated HERO_INFO AttackerHeroList = 7;
+	map<int32, int64> DefenderDamageMap = 8;
+}
+
+
+message DEFENDER_INFO
+{
+	repeated HERO_INFO HeroList = 2;
+}
+
+message CAMPDUNGEON
+{
+	int32 DungeonId = 1;
+	int32 QueueId = 2;
+	bool IsBeenHold = 3;
+	DEFENDER_INFO DefenderInfo = 4;
+}
+
+message CAMPFORT
+{
+	int32 Id = 1;
+	int32 Camp = 2;
+	int32 FortState = 3;
+	map<int32,int32> AddNatures = 4;
+	CAMPDUNGEON MainDungeon = 5;
+	int64 MaxProgress = 6;
+	int64 Progress = 7;
+	repeated CAMPDUNGEON SubDungeons = 8;
+	int32 CDTime = 9;
+	PLAY_BASE_INFO DefenderPcInfo = 10;
+}
+
+message MSG_ZR_ADD_RANK_SCORE 0x5601206
+{
+	int32 RankType = 1;
+	int32 Score = 2;
+	int32 Camp = 3;
+}
+
+
+message MSG_ZR_CHECK_USE_NATURE_ITEM 0x5601207
+{
+	int32 FortId =1;
+	int32 ItemId = 2;
+	int32 Camp = 3;
+}
+
+message MSG_ZR_USE_NATURE_ITEM 0x5601208
+{
+	int32 FortId =1;
+	int32 ItemId = 2;
+}
+
+message MSG_ZR_UPDATE_AREMA_DEFEMDER 0x5601209
+{
+	int32 PcUid =1;
+	repeated int32 Defensive = 2;
+	int32 Power = 3;
+    repeated int32 DefPoses = 4;
+}
+
+message MSG_ZR_UPDATE_CHAPTERID 0x5601210
+{
+	int32 ChapterId = 1;
+}
+
+message MSG_ZR_GET_RANK_LIST 0x5601211
+{
+	int32 RankType = 1;
+	int32 Page = 2;
+	int32 ParamId = 3;
+}
+
+message MSG_ZR_CHECK_NEW_RANK_REWARD 0x5601212
+{
+	repeated int32 Ids = 1;
+}
+
+message MSG_ZR_RANK_REWARD_LIST 0x5601213
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+	int32 Count = 3;
+}
+
+message MSG_ZR_GET_RANK_REWARD 0x5601214
+{
+    int32 RankType = 1;
+	int32 Id = 2;
+}
+
+message MSG_ZR_UPDATE_RANK_VALUE 0x5601215
+{
+    int32 RankType = 1;
+	int32 Value = 2;
+}
+
+
+message MSG_ZR_UPDATE_NATURE_COUNT 0x5601216
+{
+	int32 NewCount = 2;
+}
+
+
+message MSG_ZR_GIVEUP_FORT 0x5601217
+{
+	int32 FortId = 1;
+}
+
+message MSG_ZR_HOLD_FORT 0x5601218
+{
+	int32 FortId = 1;
+	PLAY_BASE_INFO AttackerInfo = 2;
+	repeated HERO_INFO AttackerHeroList = 3;
+}
+
+message MSG_ZR_SYNC_HISTORICALMAXCAMPSCORE  0x5601219
+{
+	int32 Uid = 1;
+	int32 Score = 2;
+}
+
+message MSG_ZR_UPDATE_DEFENSIVEQUEUE  0x5601220
+{
+	repeated HERO_INFO HeroList = 1;
+	bool SetForts = 2;
+}
+
+message MSG_ZR_RANK_REWARD_PAGE 0x5601221
+{
+	repeated ZR_PAGE_RANK_REWARD PageRewards = 1;
+}
+
+message ZR_PAGE_RANK_REWARD
+{
+	int32 RankType = 1;
+	int32 Page = 2;
+	repeated int32 Ids = 3;
+}
+
+message MSG_ZR_NOTIFY_RANK_REWARD 0x5601222
+{
+	int32 RankType = 1;
+	repeated int32 Ids = 3;
+}
+
+message MSG_ZR_GET_RANK_FIRST_INFO 0x5601223
+{
+	int32 RankType = 1;
+}
+
+message MSG_ZR_GET_CROSS_RANK_REWARD 0x5601224
+{
+	int32 RankType = 1;
+}
+
+message MSG_ZR_UPDATE_ARENA_DEFENSIVE_PET 0x5601225
+{
+	int32 PcUid = 1;
+	int32 Power = 2;
+	int32 PetId = 3;
+}
+// ============================================================
+// ============================ announce 0x5601301 - 0x5601399
+// ============================================================
+
+message MSG_ZR_INTEGRALBOSS_START 0x5601301
+{
+}
+
+message MSG_ZR_INTEGRALBOSS_END 0x5601302
+{
+}
+
+// ============================================================
+// ============================ gift 0x5601401 - 0x5601499
+// ============================================================
+message MSG_ZR_GIFT_CODE_REWARD 0x5601401
+{
+	int32 PcUid = 1;	 
+	int32 EmailId = 2;	
+	string Rewards = 3;
+}
+
+message MSG_ZR_CONTRIBUTION_INFO 0x5601402
+{
+	bool GetReward = 1;	
+}
+
+message MSG_ZR_CHECK_GIFT_CODE_REWARD 0x5601403
+{
+	string GiftCode = 1;
+}
+
+message MSG_ZR_CHECK_CODE_UNIQUE 0x5601404
+{
+	string GiftCode = 1;
+}
+
+
+// ============================================================
+// ============================ 金兰 0x5601501 - 0x5601599
+// ============================================================
+
+message MSG_ZR_BROTHERS_INVITE 0x5601501
+{
+	int32 FriendUid = 1;
+}
+
+message MSG_ZR_BROTHERS_RESPONSE 0x5601502
+{
+	int32 Result = 1;
+	int32 InviterUid = 2;
+	int32 ResponserUid = 3;
+	bool Agree = 4;
+}
+
+message MSG_ZR_BROTHERS_REMOVE 0x5601503
+{
+	int32 BrotherUid = 1;
+}
+
+message MSG_ZR_FRIEND_INVITE 0x5601511
+{
+	int32 FriendUid = 1;
+}
+
+message MSG_ZR_FRIEND_RESPONSE 0x5601512
+{
+	int32 Result = 1;
+	int32 InviterUid = 2;
+	int32 ResponserUid = 3;
+	bool Agree = 4;
+}
+
+message MSG_ZR_FRIEND_REMOVE 0x5601513
+{
+	int32 FriendUid = 1;
+}
+
+
+// ============================================================
+// ============================ 暗器 0x5601600 - 0x5601649
+// ============================================================
+
+message MSG_ZR_GET_HIDDER_WEAPON_VALUE 0x5601601
+{
+}
+
+message MSG_ZR_UPDATE_HIDDER_WEAPON_VALUE 0x5601602
+{
+	int32 RingNum = 1;
+}
+
+message MSG_ZR_CROSS_NOTES_LIST 0x5601603
+{
+	int32 Type = 1;
+	repeated ZR_CROSS_NOTES List = 2;
+}
+
+message ZR_CROSS_NOTES
+{
+	int32 Time = 1;
+	repeated string List = 2;
+}
+
+message MSG_ZR_NOTES_LIST_BY_TYPE 0x5601604
+{
+	int32 Type = 1;
+}
+
+message MSG_ZR_GET_SEA_TREASURE_VALUE 0x5601605
+{
+}
+
+message MSG_ZR_UPDATE_SEA_TREASURE_VALUE 0x5601606
+{
+	int32 RingNum = 1;
+}
+
+message MSG_ZR_GET_DIVINE_LOVE_VALUE 0x5601607
+{
+}
+
+message MSG_ZR_UPDATE_DIVINE_LOVE_VALUE 0x5601608
+{
+	int32 HeartNum = 1;
+}
+
+message MSG_ZR_GET_STONE_WALL_VALUE 0x5601609
+{
+}
+
+message MSG_ZR_UPDATE_STONE_WALL_VALUE 0x5601610
+{
+	int32 HammerNum = 1;
+}
+// ============================================================
+// ============================ 跨服boss  cross boss 0x5601650 - 0x5601699
+// ============================================================
+
+message MSG_ZR_GET_CROSS_BOSS_INFO 0x5601651
+{
+}
+
+//开始战斗
+message MSG_ZR_ENTER_CROSS_BOSS_MAP 0x5601652
+{
+}
+
+//显示挑战者信息
+message MSG_ZR_CROSS_BOSS_CHALLENGER 0x5601653
+{
+
+}
+
+//开始挑战战斗
+message MSG_ZR_CHALLENGE_CROSS_BOSS_MAP 0x5601654
+{
+
+}
+
+message MSG_ZRZ_RETURN_BOSS_PLAYER_INFO 0x5601655
+{
+	ZR_BattlePlayerMsg Player1 = 1;
+	ZR_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 PcUid = 4;
+	int32 PcMainId = 5;
+	uint64 Hp = 6;
+	uint64 MaxHp = 7;  
+	int32 DungeonId = 8;
+	bool Addbuff = 9;
+}
+
+message MSG_ZRZ_GET_BOSS_PLAYER_INFO 0x5601656
+{
+	int32 FindPcUid = 1;
+	int32 FindPcMainId = 2;
+	int32 GetType = 3;
+	int32 PcUid = 4;
+	int32 PcMainId = 5;
+	uint64 Hp = 6;
+	uint64 MaxHp = 7;  
+	int32 DungeonId = 8;
+	bool Addbuff = 9;
+}
+
+
+message MSG_ZR_CHANGE_CROSS_BOSS_SCORE 0x5601657
+{
+	int32 SiteId = 1;
+	uint64 ScoreHp = 2;
+	int32 DefenseUid = 3;
+}
+
+// ============================================================
+// ============================ 海岛登高  island high 0x5601700 - 0x5601749
+// ============================================================
+
+message MSG_ZR_GET_ISLAND_HIGH_INFO 0x5601700
+{
+	int32 Uid = 1;
+}
+
+// ============================================================
+// ============================ Cross challenge 0x5601750 - 0x5601779
+// ============================================================
+
+
+message MSG_ZR_SHOW_CROSS_CHALLENGE_SEASON_LEADER_INFO 0x5601750
+{
+}
+
+message MSG_ZR_GET_CROSS_CHALLENGE_BATTLE_RESULT 0x5601751
+{
+	int32 PcUid = 1;
+}
+
+//决赛榜
+message MSG_ZR_SHOW_CROSS_CHALLENGE_FINALS_RANK_INFO 0x5601752
+{
+}
+
+message MSG_ZRZ_RETURN_CROSS_CHALLENGE_BATTLE_PLAYER_INFO 0x5601753
+{
+	ZR_BattlePlayerMsg Player1 = 1;
+	ZR_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+message MSG_ZR_SET_CROSS_CHALLENGE_BATTLE_RESULT 0x5601754
+{
+	int32 WinUid = 1;
+	int32 TimingId = 2;
+	int32 GroupId = 3;
+	int32 TeamId = 4;
+	int32 FightId = 5;  
+	string FileName = 6;
+	string BattleInfo = 7;  
+}
+
+//决赛信息
+message MSG_ZR_SHOW_CROSS_CHALLENGE_BATTLE_FINALS 0x5601755
+{
+	int32 TeamId = 1;							//分组情况
+}
+
+//查看挑战者信息
+message MSG_ZR_SHOW_CROSS_CHALLENGE_CHALLENGER 0x5601756
+{
+    int32 Uid = 1;								//玩家ID
+	int32 MainId = 2;
+}
+
+
+//挑战者信息
+message MSG_ZR_CROSS_CHALLENGE_CHALLENGER_HERO_INFO 0x5601757
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+	repeated ZR_Show_HeroInfo Heros = 3;						// 玩家伙伴信息
+	int32 SeeUid = 4;										//玩家ID
+	int32 SeeMainId = 5;									//服务器ID
+}
+
+
+message MSG_ZRZ_GET_CROSS_CHALLENGE_CHALLENGER_INFO 0x5601758
+{
+	int32 ChallengerUid = 1;
+	ZR_BattlePlayerMsg Challenger = 2;
+	int32 Result = 3;
+	int32 GetType = 4;
+}
+
+//获取录像名
+message MSG_ZR_GET_CROSS_CHALLENGE_VIDEO 0x5601759
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;							
+   int32 Index = 3;						//战斗场次	
+}
+
+//获取开始
+message MSG_ZR_GET_CROSS_CHALLENGE_START 0x5601780
+{
+	
+}
+
+//打开竞猜
+message MSG_ZR_GET_CROSS_CHALLENGE_GUESSING_INFO 0x5601781
+{
+
+}
+
+//选择
+message MSG_ZR_CROSS_CHALLENGE_GUESSING_CHOOSE 0x5601782
+{
+	int32 Choose = 1;	
+	int32 TimingId = 2;	
+}
+
+//选择奖励
+message MSG_ZR_CROSS_CHALLENGE_GUESSING_REWARD 0x5601783
+{
+	int32 Choose = 1;	
+	int32 TimingId = 2;	
+	string Reward = 3;	
+}
+
+message MSG_ZR_ADD_CROSS_CHALLENGE_CHALLENGER_INFO 0x5601784
+{
+	ZR_BattlePlayerMsg Info1 = 1;
+	ZR_BattlePlayerMsg Info2 = 2;
+}
+
+// ============================================================
+// ============================ warehouse 0x5601790 - 0x5601799
+// ============================================================
+message MSG_ZR_ADD_WAREHOUSE_ITEMINFO 0x5601790
+{
+    int32 Uid = 1;							
+    int32 MainId = 2;
+	int32 Type = 3;
+    string Reward = 4;
+    string Param = 5;
+}
+
+// ============================================================
+// ============================ space time tower 0x5601800 - 0x5601800
+// ============================================================
+message MSG_ZR_SPACETIME_MONSTER_INFO 0x5601800
+{
+    int32 Period = 1;
+    bool Passed = 2;
+}

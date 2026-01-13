@@ -1,0 +1,15 @@
+syntax="proto3";
+
+package Message.Gate.Protocol.GateG;
+// GateG 0x2300000;
+
+// =================================================
+// =============================  Gate -> Global ===
+// =================================================
+
+
+message MSG_GateG_COMMAND_RESULT 0x2300003
+{
+	repeated string info = 1;
+	 bool success = 2;
+}

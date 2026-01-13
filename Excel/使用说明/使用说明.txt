@@ -1,0 +1,61 @@
+CSV导出工具使用说明：
+
+一.配置运行环境
+不需要配置环境,Python已经整合到工具目录中
+
+二.工具目录说明
+1.Client:客户端配置文件目录
+2.Server:服务端配置文件目录（部分配置表客户端也需要用，查看【标准格式参考.xlsx】中的第一行配置）
+3.tools:导表工具目录
+
+三.表格式
+1.参考【标准格式参考.xlsx】
+ Sheet名：与导出CSV文件名保持一致，以"_"开头的Sheet不会被导出
+
+ Sheet内容:
+ 第一行:表格属性 		 [A列]id:固定写法 [B列]TestConfig:表名（和文件名保持一致） [C列]ServerOnly:固定写法（Excel/Server中的Excel才需要配置，不填写客户端默认会读取）  [D列]0/1:1表示服务端专属表 0表示服务端和客户端公用用表
+ 第二行:表格列名 		 [A列]id:固定写法(使用默认自增id,可删除，下面配置不能为空) [B列]name:固定写法(不需要通过name索引,可删除，下面配置不能为空) [C列] Col1:数据列1 [D列] Col2:数据列2
+ 第三行:表格列的数据类型 [A列]int:固定写法(id只能为int类型) [B列]name:固定写法(name只能为string类型) [C列] Col1:数据列1数据类型 [D列] Col2:数据列2数据类型
+
+ 数据类型说明：
+	int---整数
+	string---字符串
+	float---小数
+	bool---0/1 （0:否(false) 1:是(true)）
+ 其他：
+	表格中可以允许空行
+	第二行有效列名之间不能有空列名
+	不在第二行配置列名的数据列，不会被导出到最终的Csv中
+	每个Excel默认导出一个对应的csv文件
+
+
+四.导出方法
+1.执行“导出【所有】配置.bat”,等待执行完毕，输出 ”全部配置文件导出成功...“ 表示导出成功
+Client目录中的文件导入到Unity3D工程目录的Resources/XML/ClientCSV或Resources/XML/l10n中
+Server目录中的文件导入到Bin/Data/CSV中
+
+批处理脚本说明：
+导出【本地化】配置.bat  只导出Excel/l10n/中的Excel
+导出【服务端】配置.bat  只导出Excel/Server/中的Excel
+导出【客户端】配置.bat  只导出Excel/Client/中的Excel
+导出【全部】配置.bat  全部导出
+
+
+修改完一个Excel文件后，重新导出后可能需要提交的文件：
+客户端表：
+1.Excel/Client和Excel/l10n中的Excel文件和CSV文件
+2.Resources/XML/ClientCSV和Resources/XML/l10n中的文件
+
+服务端表：
+1.Excel/Server中的Excel文件和CSV文件
+2.Bin/Data/CSV中的文件
+
+
+五.注意事项
+1.导出的Csv文件编码为utf-8,使用Excel打开中文会出现乱码，需要使用其他文本编辑器查看
+2.导出操作执行之前，如果有Excel打开的Csv文件需要全部关闭，否则会出现导出失败
+3.原始xlsx文件不需要关闭，可以正常导出
+4.xlsx文件名、xlsx第一个Sheet名、xlsx文件中的第一行配置的id要相同，否则不能读取
+5.文件名已~$开头的文件（例如：~$TestConfig.xlsx）为Excel生成的临时文件，不需要提交
+6.xlsx不能通过SVN进行Merge,所以修改前需要更新到最新，修改完成后及时提交。
+7.如果提交时出现Excel冲突，建议先另存本地版本，以线上的版本为主，手动将本地修改提交到SVN

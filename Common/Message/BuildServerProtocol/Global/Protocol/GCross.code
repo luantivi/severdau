@@ -1,0 +1,19 @@
+syntax="proto3";
+package Message.Global.Protocol.GCross;
+//module Server.Global.Protocol GCross 0x3C00000;
+
+// =================================================
+// ============================= Global-> Cross
+// =================================================
+
+
+message MSG_GCross_UPDATE_XML  0x3C00001
+{
+	int32 Type = 1;
+}
+
+message MSG_GCross_MERGE_SERVER_REWARD 0x3C00002
+{
+	int32 StartServerId = 1;
+	int32 EndServerId = 2;
+}

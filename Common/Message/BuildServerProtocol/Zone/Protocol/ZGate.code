@@ -1,0 +1,63 @@
+syntax="proto3";
+package Message.Zone.Protocol.ZGate;
+//module Server.Zone.Protocol ZGate 0x5200000;
+
+// =================================================
+// ============================= Zone <-> Gate
+// =================================================
+
+message MSG_ZGate_ENTER_OTHER_ZONE 0x5200002
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+	 int32 mapId = 3;
+	 int32 channel = 4;
+}
+
+//message MSG_ZGate_ENTER_ZONE 0x5200003
+//{
+//	 int32 mainId = 1;
+//	 int32 mapId = 2;
+//	 int32 channel = 3;
+//	 float posX = 4;
+//	 float posY = 5;
+//	 int32 instanceId =6;
+//	 int32 result = 7;
+//}
+
+//message MSG_ZGate_EnterWorld 0x5200004
+//{
+	// int32 Result = 1;
+	// string Sex = 2;
+	// string Name = 3;
+	// int32 Level = 4;
+	// int32 MainId = 5;
+	// int32 MapId = 6;
+	// int32 Channel = 7;
+	// float PosX =8;
+	// float PosY = 9;
+//	 int32 InstanceId =10;
+//}
+
+message MSG_ZGate_LeaveWorld 0x5200005
+{
+}
+
+
+message MSG_ZGate_BROADCAST_ANNOUNCEMENT 0x5200010
+{
+	 int32 Type = 1;
+	repeated string List = 2;
+}
+
+message MSG_ZGate_LOGIN_OTHER_MANAGER 0x5200015
+{
+	 int32 destMainId = 1;
+	 int32 mapId = 2;
+	 int32 channel = 3;
+}
+
+message MSG_ZGate_GM 0x5200016
+{
+	 int32 IsGm = 1;
+}

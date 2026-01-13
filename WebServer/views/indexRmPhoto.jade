@@ -1,0 +1,7 @@
+extends layout
+block content
+    form(method='post', action='/rmPhoto')
+        input(name='uid', type='text', value='uid')
+        input(name='token', type='text', value='token')
+        input(name='fileName', type='text' value='fileName')
+        input(name='btnUp', type='submit',value='send')

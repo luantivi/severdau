@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Gate">
+      <UniqueIdentifier>{c2176e7e-d61e-45d9-9fdf-ab095f72437f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gate\Protocol">
+      <UniqueIdentifier>{9c4b6188-245a-492c-834c-041bc43f4dd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Client">
+      <UniqueIdentifier>{f78242c1-6577-4882-8f92-264d5168cc11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Client\Protocol">
+      <UniqueIdentifier>{ce2da20d-abc3-4ed2-87b7-5ba4d6d05452}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Barrack">
+      <UniqueIdentifier>{e60a63d3-c109-4de1-9d99-7eddf3b3cdc0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Barrack\Protocol">
+      <UniqueIdentifier>{be2e5b4b-76ba-4238-96c1-e4e2aed7754c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IdGenerator">
+      <UniqueIdentifier>{d35cdcd9-bc38-4ccf-9668-2fc155dd1aab}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Client\Protocol\CBarrack.code">
+      <Filter>Client\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Barrack\Protocol\BarrackC.code">
+      <Filter>Barrack\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="IdGenerator\Id.code">
+      <Filter>IdGenerator</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateC.code">
+      <Filter>Gate\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Client\Protocol\CGate.code">
+      <Filter>Client\Protocol</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+syntax="proto3";
+
+package Message.Battle.Protocol.BattleBM;
+// 0x09800000;
+
+// =================================================
+// ==============================Battle->BM=========
+// =================================================
+
+message MSG_BattleBM_CPU_FPS_INFO 0x9800003
+{
+	 int32 frameCount = 1;
+	 int32 sleepTime = 2;
+	 int64 memory = 3;
+	 int32 mapCount =4;
+}
+
+// =============================================================
+// ============================= Battle   0x09801000 - 0x09801999
+// =============================================================
+//message MSG_BattleBM_REMOVE_FIGHTING_LIST 0x9801010
+//{
+//    repeated int32 PcUids = 1;
+//}

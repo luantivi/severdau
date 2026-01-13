@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{FD04D7CA-70FD-4E85-969D-A7BF5CF9F032}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ScriptFighting</RootNamespace>
+    <AssemblyName>ScriptFighting</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|AnyCPU'">
+    <OutputPath>bin\x64\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Buff\BuffParamCalculator.cs" />
+    <Compile Include="Buff\BuffParam_CalcC.cs" />
+    <Compile Include="Buff\BuffParam_CalcM.cs" />
+    <Compile Include="Buff\BuffParam_CalcN.cs" />
+    <Compile Include="Buff\BuffParam_CalcR.cs" />
+    <Compile Include="Buff\BuffParam_CalcS.cs" />
+    <Compile Include="Buff\BuffParam_CalcX.cs" />
+    <Compile Include="Buff\BuffParam_SpecCalc.cs" />
+    <Compile Include="Skill\MixSkillDamage.cs" />
+    <Compile Include="Skill\SkillEffectParamCalculator_MaxTargetCnt.cs" />
+    <Compile Include="Skill\SkillEffectParamCalculator_Probability.cs" />
+    <Compile Include="Trigger\TriggerCreatedBySkillCalc_Param.cs" />
+    <Compile Include="Trigger\TriggerCreatedBySkillCalc_Probability.cs" />
+    <Compile Include="Trigger\TriggerCreatedBySkillCalculator.cs" />
+    <Compile Include="Interface\IFightingObject.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Skill\DefaultSkillEffectHandler.cs" />
+    <Compile Include="Skill\SkillEffectHandlerFactory.cs" />
+    <Compile Include="Skill\SkillEffectParamCalculator.cs" />
+    <Compile Include="Skill\SkillDamage.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ServerModels\ServerModels.csproj">
+      <Project>{a4275003-1647-409e-a05f-3532f4ff80e6}</Project>
+      <Name>ServerModels</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonUtility\CommonUtility.csproj">
+      <Project>{3b8be3a0-7253-4d5a-91b9-da0407f62e28}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Skill\SpecSkillEffectHandler\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

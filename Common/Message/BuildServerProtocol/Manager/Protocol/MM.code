@@ -1,0 +1,32 @@
+syntax="proto3";
+package Message.Manager.Protocol.MM;
+//module Server.Manager.Protocol MM 0x4800000;
+
+// =================================================
+// ============================= Manager to Manager
+// =================================================
+
+message MSG_MAP_BALLENCE_INFO 0x4800003
+{
+	 int32 mapId = 1;
+	 int32 uniformLeft = 2;
+	 int32 maxLeft = 3;
+	 int32 minChannel = 4;
+	 int32 maxChannel = 5;
+	repeated string fullChannelList = 6;
+}
+message MSG_MM_ONLINE_INFO 0x4800004
+{
+	 int32 mainId = 1;
+	 int32 onlineCount = 2;
+	repeated MSG_MAP_BALLENCE_INFO mapList = 3;
+}
+
+message MSG_MM_RECHARGE_GET_REWARD 0x4800005
+{
+	 int32 Uid = 1;
+	 int32 RechargeType = 2;
+	 float Money = 3;
+	 string Time = 4;
+	 string OrderId = 6;
+}

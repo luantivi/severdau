@@ -1,0 +1,8 @@
+syntax="proto3";
+package Message.Relation.Protocol.RG;
+//module Server.Relation.Protocol RG 0x6300000;
+
+// =================================================
+// ========================== Relation -> Globle ===
+// =================================================
+

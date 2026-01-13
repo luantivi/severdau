@@ -1,0 +1,145 @@
+syntax="proto3";
+package Message.BattleManager.Protocol.BMZ;
+// 0x8500000;
+
+// =================================================
+// ====================== BattleManager->Zone ======
+// =================================================
+
+
+message MSG_BMZ_ERROR_CODE 0x8500002
+{
+	 int32 ErrorCode = 1;
+	 int32 PcUid = 2;
+}
+
+// =============================================================
+// ============================= Battle   0x8501000 - 0x8501999
+// =============================================================
+message MSG_BMZ_CHALLENGE_PLAYER_FIND_INFO 0x8501010
+{
+	 int32 AttackerUid = 1;
+     int32 DefenderUid = 2;
+}
+
+message MSG_BMZ_CHALLENGE_PLAYER_FAILED 0x8501011
+{
+     int32 AttackerUid = 1;
+	 int32 DefenderUid = 2;
+	 int32 result = 3;
+}
+
+message MSG_BMZ_TEAM_CHALLENGE_PLAYER_INFO 0x8501012
+{
+	 int32 attackerUid = 1;
+	 int32 mateUid = 2;
+     int32 defenderUid_1 = 3;
+     int32 defenderUid_2 = 4;
+}
+
+message MSG_BMZ_FIND_PLAYER_INFO 0x8501013
+{
+	 int32 ToUid = 1;
+	 MSG_BMZ_PLAYER_INFO Attacker = 2;
+	 MSG_BMZ_PLAYER_INFO Defender = 3;
+}
+
+message MSG_BMZ_LEAVE_MATCHING 0x8501014
+{
+	 int32 Uid = 1;
+}
+
+message MSG_BMZ_TEAM_FIND_PLAYER_INFO 0x8501015
+{
+	 int32 ToUid = 1;
+	 MSG_BMZ_PLAYER_INFO Attacker1 = 2;
+	 MSG_BMZ_PLAYER_INFO Attacker2 = 3;
+	 MSG_BMZ_PLAYER_INFO Defender1 = 4;
+	 MSG_BMZ_PLAYER_INFO Defender2 = 5;
+	 int32 BattleType = 6;
+}
+
+message MSG_BMZ_INVITE_FRIGHTING_ERROR 0x8501016
+{
+	 int32 ErrorCode = 1;
+	 MSG_BMZ_PLAYER_INFO Info = 2;
+	 int32 RequesterUid = 3;
+}
+
+message MSG_BMZ_CHALLENGE_FRIGHTING_ERROR 0x8501017
+{
+	 int32 ErrorCode = 1;
+	 int32 PcUid = 2;
+	 int32 ToUid = 3;
+}
+
+message MSG_BMZ_CHALLENGE_PLAYER_RESPONSE 0x8501018
+{
+	 int32 DefenderUid = 1;
+	 int32 AttackerUid = 2;
+	 bool Agree = 3;
+	 int32 Result = 4;
+	 string DefenderName = 5;
+	 int32 PcUid = 6;
+}
+
+message MSG_BMZ_MATCHING_BATTLE_SERVER 0x8501019
+{
+	 int32 MainId = 1;
+	 int32 SubId = 2;
+	 int32 PcUid = 3;
+}
+
+message MSG_BMZ_PLAYER_INFO 0x8501020
+{
+	 int32 Uid = 1;
+	 string Name = 2;
+	 int32 FaceIcon =3;
+	 bool ShowFaceJpg =4;
+	 int32 FaceFrame =5;
+	 int32 Level =6;
+	 int32 Sex =7;
+	 int32 LadderScore =8;
+	 bool IsOnline =9;
+	 int32 LogOutTime =10;
+	 int32 PopScore =11;
+	 int32 LadderLevel =12;
+	 int32 Rank =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+}
+
+message MSG_BMZ_TEAM_ROOM 0x8501021
+{
+	 MSG_BMZ_PLAYER_INFO Player1 = 1;
+	 MSG_BMZ_PLAYER_INFO Player2 = 2;
+	 int32 PcUid = 3;
+	 int32 BattleType = 4;
+}
+
+message MSG_BMZ_AGREE_FRIGHTING_ERROR 0x8501022
+{
+	 int32 ErrorCode = 1;
+	 int32 RequesterUid = 2;
+	 int32 PcUid = 3;
+}
+
+message MSG_BMZ_LEAVE_TEAM 0x8501023
+{
+	 int32 Uid = 1;
+}
+
+//message MSG_BMZ_INVITE_ITEM_GL_FRIGHTING_ERROR 0x8501024
+//{
+//	 int32 ErrorCode = 1;
+//	 MSG_BMZ_PLAYER_INFO Info = 2;
+//	 int32 RequesterUid = 3;
+//}
+
+message MSG_BMZ_ENTER_GL_MAP 0x8501025
+{
+	 int32 BattleType = 1;
+	 int32 GameLevelId = 2;
+	 int32 PcUid = 3;
+}

@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3B8BE3A0-7253-4D5A-91B9-DA0407F62E28}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>CommonUtility</RootNamespace>
+    <AssemblyName>CommonUtility</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|AnyCPU'">
+    <OutputPath>bin\x64\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ARSortMap.cs" />
+    <Compile Include="Buff\BuffType.cs" />
+    <Compile Include="CommonConst.cs" />
+    <Compile Include="CommonType.cs" />
+    <Compile Include="Domain\DomainType.cs" />
+    <Compile Include="GodPath\HighEventType.cs" />
+    <Compile Include="Job\JobUtil.cs" />
+    <Compile Include="Map\MapType.cs" />
+    <Compile Include="Mark\MarkType.cs" />
+    <Compile Include="Math\WeightRandom.cs" />
+    <Compile Include="Math\GeoHash.cs" />
+    <Compile Include="Math\Line.cs" />
+    <Compile Include="Math\MATH.cs" />
+    <Compile Include="Math\NormalDistribution.cs" />
+    <Compile Include="Math\Polygon\Polygon.cs" />
+    <Compile Include="Math\Rect.cs" />
+    <Compile Include="Math\Vector.cs" />
+    <Compile Include="Math\Rand.cs" />
+    <Compile Include="Math\WeightRandom.cs" />
+    <Compile Include="Nature\Nature.cs" />
+    <Compile Include="Nature\NatureType.cs" />
+    <Compile Include="Parse\ExtendClass.cs" />
+    <Compile Include="Parse\Parse.cs" />
+    <Compile Include="Math\Path.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Parse\StringSplit.cs" />
+    <Compile Include="RobotAI\PositionParam.cs" />
+    <Compile Include="SecretArea\SecretArea.cs" />
+    <Compile Include="Shop\ChestParam.cs" />
+    <Compile Include="Shop\ParamItem.cs" />
+    <Compile Include="Skill\SkillType.cs" />
+    <Compile Include="Time\TaskTimerManager.cs" />
+    <Compile Include="Time\TaskTimerQuery.cs" />
+    <Compile Include="Time\Time.cs" />
+    <Compile Include="Time\Timer\CrossTimerQuery.cs" />
+    <Compile Include="Time\Timer\RechargeTimerQuery.cs" />
+    <Compile Include="Time\Timer\WelfareTimerQuery.cs" />
+    <Compile Include="Time\Timer\CrossBattleTimerQuery.cs" />
+    <Compile Include="Time\Timer\CounterTimerQuery.cs" />
+    <Compile Include="Time\Timestamp.cs" />
+    <Compile Include="Trigger\TriggerEnum.cs" />
+    <Compile Include="Unmanaged\JPSExt.cs" />
+    <Compile Include="WordChecker.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\EnumerateUtility\EnumerateUtility.csproj">
+      <Project>{746F516C-A4F5-4E19-ACB7-F42103EA1114}</Project>
+      <Name>EnumerateUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

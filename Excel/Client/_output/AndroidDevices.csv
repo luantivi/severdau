@@ -1,0 +1,6 @@
+id,AndroidDevices
+name,value
+string,string
+RawSize,"2,4"
+MaxCpu,"1000000,1500000"
+SDKVersion,23

@@ -1,0 +1,98 @@
+syntax="proto3";
+package Message.BattleManager.Protocol.BMBattle;
+// 0x08900000;
+
+// =================================================
+// ================= BattleManager->Battle =========
+// =================================================
+
+
+message MSG_BMBattle_SHUTDOWN_BATTLE 0x8900002
+{
+}
+
+message MSG_BMBattle_BATTLE_INFO 0x8900003
+{
+}
+
+message MSG_BMBattle_SET_FPS 0x8900004
+{
+	 double FPS=1;
+}
+
+
+// =============================================================
+// ============================= Battle   0x08901000 - 0x08901999
+// =============================================================
+
+message MSG_BMBattle_BATTLE_HERO 0x8901001
+{
+	 int32 Id = 1;
+	 int32 Level = 2;
+	 int32 SkinId = 3;
+	 int32 PVELevel = 4;
+}
+
+message MSG_BMBattle_BATTLE_SKILL 0x8901002
+{
+	 int32 Id = 1;
+	 int32 Level = 2;
+}
+
+message ROBOT_CONFIG_CALL_HERO 0x8901009
+{
+	 int32 Id = 1;
+	 float PosX = 2;
+	 float PosY = 3;
+}
+
+message CharacterModel 0x8901010
+{
+	 int32 Head =1;
+	 int32 Body =2;
+	repeated int32 FashionIds =3;
+}
+
+message MSG_BMBattle_PlAYER_BATTLE_INFO 0x8901011
+{
+     int32 PcUid = 1;
+	 int32 MainId = 2;
+	 int32 SubId = 3;
+	 int32 Level = 4;
+	 string Name = 5;
+	repeated MSG_BMBattle_BATTLE_HERO HeroList = 6;
+	repeated MSG_BMBattle_BATTLE_SKILL SkillList = 7;
+	repeated MSG_BMBattle_BATTLE_HERO BackHeroList = 8;
+	 bool IsAttacker = 9;
+	 int32 RankingValue = 10;
+	 int32 faceIcon = 11;
+	 bool showFaceJpg = 12;
+	 CharacterModel Model = 13;
+	 bool IsRobot = 14;
+	 int32 LadderLevel = 15;
+	 bool UseHardRobot = 16;
+	 string AI = 17;
+	repeated ROBOT_CONFIG_CALL_HERO ConfigCallHeros = 18;
+	 int32 GuildId = 19;
+	 string GuildName = 20;
+	 int32 GuildIcon = 21;
+	 int32 FaceFrame = 22;
+	 int32 PVELevel = 23;
+	 int32 BossId = 24;
+}
+
+message MSG_BMBattle_ENTER_NORMAL_BATTLE_MAP 0x8901020
+{
+	repeated MSG_BMBattle_PlAYER_BATTLE_INFO List = 1;
+	 int32 MapId = 2;
+	 int32 BattleType = 3;
+	 string Victory = 4;
+	 string Failed = 5;
+	 int32 GameLevelId = 6;
+	 int32 PieceId = 7;
+}
+
+message MSG_BMBattle_UPDATE_XML  0x8901021
+{
+	 int32 mainId = 1;
+}

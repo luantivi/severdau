@@ -1,0 +1,8 @@
+id,DontDestroyPanel
+name
+string
+Panel_Chat(Clone)
+Panel_Loading(Clone)
+Panel_Cultivation(Clone)
+Panel_WorldMap(Clone)
+Panel_Formation(Clone)

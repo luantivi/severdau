@@ -1,0 +1,28 @@
+syntax="proto3";
+package Message.ChatManager.Protocol.CMGate;
+// CMGate 0xA200000;
+
+// =================================================
+// =============================  Gate -> Global ===
+// =================================================
+
+//message MSG_CMGate_GET_WORLD_ROOM 0xA200005
+//{
+//	 int32 PcUid = 1;
+//	 int32 RoomId = 2;
+//	 int32 State = 3;
+//}
+
+//message MSG_CMGate_GET_NEARBY_ROOM 0xA200010
+//{
+//	 int32 PcUid = 1;
+//	 int32 RoomId = 2;
+//	 string Encode = 3;
+//}
+
+//message MSG_CMGate_CHANGE_WORLD_ROOM 0xA200015
+//{
+//	 int32 PcUid = 1;
+//	 int32 RoomId = 2;
+//	 int32 State = 3;
+//}

@@ -1,0 +1,384 @@
+syntax="proto3";
+package Message.Manager.Protocol.MZ;
+//module Server.Manager.Protocol MZ 0x4500000;
+
+// =================================================
+// ============================= Manager -> Zone ===
+// =================================================
+
+message MSG_MZ_SHUTDOWN 0x4500002
+{
+
+}
+
+message MSG_MZ_SET_FPS 0x4500003
+{
+	 double FPS=1;
+}
+
+message MSG_MZ_CLIENT_ENTER 0x4500004
+{
+	 int32 Uid = 1;
+	 int32 DestMapId = 2;
+	 int32 DestChannel = 3;
+	 float DestPosX = 4;
+	 float DestPosY = 5;
+	 int32 OriginSubId = 6;
+	 int32 OriginMapId = 7;
+	 int32 OriginChannel = 8;
+	 float OriginPosX = 9;
+	 float OriginPosY = 10;
+
+     bool NeedAnim = 11;
+}
+
+message MSG_MZ_KICK_CLIENT 0x4500005
+{
+	 int32 characterUid = 1;
+}
+
+message MSG_MZ_ANSWER_FOR_MAP 0x4500006
+{
+	int32 Result = 1;
+	int32 Uid = 2;
+	int32 SubId = 3;
+	int32 DestMapId = 4;
+	int32 DestChannel = 5;
+	float DestPosX = 6;
+	float DestPosY = 7;
+}
+
+message MAP_CHANNEL_COUNT 0x4500011
+{
+	 int32 mapId = 1;
+	 int32 channelCount = 2;
+}
+
+message MSG_ZM_MAP_CHANNEL_COUNT 0x4500012
+{
+	repeated MAP_CHANNEL_COUNT mapChannelCount = 1;
+}
+
+message MSG_MZ_MAP_CHANNEL_COUNT 0x4500013
+{
+	repeated MAP_CHANNEL_COUNT mapChannelCount = 1;
+}
+
+message MSG_MZ_CHANGE_CHANNEL 0x4500014
+{
+	 int32 result = 1;	
+	 int32 uid = 2;
+	 int32 mapId = 3;
+	 int32 fromChannel = 4;
+	 int32 toChannel = 5;
+	 int32 toMainId = 6; 
+}
+
+message MSG_MZ_CLIENT_ENTER_TRANSFORM 0x4500020
+{
+	int32 Result = 1;
+	int32 Uid = 2;
+}
+
+message MSG_MZ_NEED_TRANSFORM_DATA_TAG 0x4500021
+{
+	 int32 characterUid = 1;
+	 int32 tag = 2;
+}
+
+message MSG_MZ_TRANSFORM_DONE 0x4500022
+{
+	 int32 characterUid = 1;
+	 int32 mainId = 2;
+	 int32 subId = 3;
+}
+
+message MSG_MZ_ADD_MAP 0x4500023
+{
+	 int32 mapId = 1;
+	 int32 channel = 2;
+}
+
+message MSG_MZ_CLOSE_MAP 0x4500024
+{
+	 int32 mapId = 1;
+}
+
+message MSG_MZ_KICK_PLAYER 0x4500025
+{
+	 int32 Uid = 1;
+}
+
+message MSG_MZ_PULL_PLAYER 0x4500026
+{
+	 int32 uid = 1;
+	 float beginPosX = 2;
+	 float beginPosY = 3;
+	 bool teamLimit = 4;
+	 int32 mapId = 5;
+	 int32 channel = 6;
+}
+
+message MSG_MZ_BROADCAST_ANNOUNCEMENT 0x4500027
+{
+	 int32 type = 1;
+	 repeated string list = 2;
+}
+
+message MSG_MZ_UPDATE_RECHARGE 0x4500028
+{
+	 int32 uid = 1;
+	 int64 orderId = 2;
+	 float money = 3;
+	 int32 rechargeId = 4;
+     int32 way = 5;
+	 string orderInfo = 6;
+	 int32 num = 7;
+	 string payCurrency = 8;
+	 string IsSandbox = 9;
+	 string PayMode = 10;
+
+//	 int32 addDiamond = 4;
+//	 int32 dinamndExt = 5;
+//	 int32 num = 6;
+//	 int32 mainId = 7;
+//	 int32 normalDiamond = 8;
+//	 int32 total = 9;
+//   string orderId = 10;
+//	 string rewards = 11;
+//	 uint64 rechargeUid = 12;
+
+}
+
+message MSG_MZ_UNVOICE 0x4500029
+{
+	 int32 Uid = 1;
+	 string Time = 2;
+	 string Reason = 3;
+}
+
+message MSG_MZ_VOICE 0x4500030
+{
+	 int32 Uid = 1;
+}
+
+message MSG_MZ_MOVE_PLAYER 0x4500031
+{
+	 int32 uid = 1;
+	 int32 mapId = 2;
+	 float posX = 3;
+	 float posY = 4;
+}
+
+message MSG_MZ_VIRTUAL_RECHARGE 0x4500032
+{
+	 int32 uid = 1;
+	 int32 money = 2;
+}
+
+message MSG_MZ_BAD_WORDS 0x4500033
+{
+	 string content = 1;
+}
+
+message MSG_MZ_KICK_ALL_PLAYER 0x4500034
+{
+}
+
+message MSG_MZ_CLOSE_DOOR 0x4500035
+{
+}
+
+message MSG_MZ_PLAYER_LEVEL 0x4500048
+{
+	 int32 uid = 1;
+	 int32 level = 2;
+}
+
+message MSG_MZ_REPEAT_LOGIN 0x4500049
+{
+	 int32 characterUid = 1;
+}
+
+message MSG_MZ_UPDATE_XML 0x4500050
+{
+	int32 Type = 1;
+}
+
+message MSG_MAP_CHANNEL_INFO 0x4500060
+{
+	 int32 mapId = 1;
+	 int32 minChannel = 2;
+	 int32 maxChannel = 3;
+}
+
+message MSG_MZ_MAP_CHANNEL_INFO 0x4500061
+{
+	repeated MSG_MAP_CHANNEL_INFO infoList = 1;
+}
+
+message MSG_MZ_RECHARGE_GET_REWARD 0x4500062
+{
+	 int32 Uid = 1;
+	 int32 RechargeType = 2;
+	 float Money = 3;
+	 string Time = 4;
+	 string OrderId = 6;
+}
+
+message MSG_MZ_GET_RECHARGE_ID 0x4500063
+{
+	 int32 uid = 1;
+	 int32 orderId = 2;
+	 int32 giftId = 3;
+}
+
+message MSG_MZ_ADDICTION_KICK_PLAYER 0x4500064
+{
+	 int32 Uid = 1;
+}
+
+message MSG_MZ_GET_SPECIAL_ACTIVITY_ITEM 0x4500065
+{
+	 int32 Uid = 1;
+	 int32 Id = 2;
+	 int32 TotalCount = 3;
+	 int32 UseCount = 4;
+	 map<string,string> Items = 5;
+}
+
+message MSG_MZ_GET_RUNAWA_TYPE 0x4500066
+{
+	 int32 Uid = 1;
+	 int32 RunAwayType = 2;
+	 string InterveneId = 3;
+	 string DataBox = 4;
+}
+
+message MSG_MZ_GET_SDK_GIFT 0x4500067
+{
+	 int32 Uid = 1;
+	 int32 ActionId = 2;
+	 int32 SdkActionType = 3;
+	 int32 Param = 4;
+	 int32 GiftId = 5;
+	 string DataBox = 6;
+}
+
+// ============================================================
+// =========================Dunegon 0x4500200 - 0x4500299
+// ============================================================
+message MSG_MZ_CREATE_DUNGEON 0x4500201
+{
+	int32 OriginZoneSubId = 1;
+	int32 Uid = 2;
+	int32 DestDunegonId = 3;
+	int32 OriginMapId = 4;
+	int32 OriginChannel = 5;
+	float OriginPosX = 6;
+	float OriginPosY = 7;
+	int32 TheoryMemberCount = 8;
+	int32 TeamId = 9;
+	int32 GodHeroCount = 10;
+	bool HuntingHelp = 11;
+} 
+
+message MSG_MZ_NEED_DUNGEON_FAILED 0x4500202
+{
+	int32 Uid = 1;
+	int32 Result = 2;
+	int32 DestDungeonId = 3;
+}
+
+message MSG_ZM_NEW_MAP_RESPONSE 0x4500203
+{
+    int32 DungeonId = 1;
+    int32 Channel = 2;
+    int32 Uid = 3;
+}
+
+// ============================================================
+// =========================GM 0x4500300 - 0x4500399
+// ============================================================
+message MSG_MZ_ADD_REWARD 0x4500300
+{
+	string Reward = 1;
+}
+
+message MSG_MZ_EQUIP_HERO 0x4500301
+{	
+	int32 HeroId = 1;
+	bool Equip = 2;
+}
+
+message MSG_MZ_ABSORB_SOULRING 0x4500302
+{
+	int32 HeroId = 1;
+	int32 Slot = 2;
+}
+
+message MSG_MZ_ABSORB_FINISH 0x4500303
+{
+	int32 HeroId = 1;
+}
+
+message MSG_MZ_ADD_HEROEXP 0x4500304
+{	
+	int32 Exp = 1;
+}
+
+message MSG_MZ_HERO_AWAKEN 0x4500305
+{
+	int32 HeroId = 1;
+}
+
+message MSG_MZ_ALL_CHAT 0x4500306
+{
+	int32 Channel = 1;
+	string Words = 2;
+	int32 Param = 3;
+}
+
+message MSG_MZ_HERO_LEVELUP 0x4500307
+{
+	int32 HeroId = 1;
+}
+
+message MSG_MZ_UPDATE_HERO_POS 0x4500308
+{
+	string HeroPos = 1;
+}
+
+message MSG_MZ_ZONE_TRANSFORM 0x4500309
+{
+	 int32 mainId = 1;
+	 repeated int32 fromZones = 2;
+	 repeated int32 toZones = 3;
+	 bool isForce = 4;
+}
+
+message MSG_MZ_NOTIFY_SERVER_STATE_INFO 0x4500310
+{
+	 int32 InGameCount = 1;
+	 int32 ServerCount = 2;
+}
+
+message MSG_MZ_GIFT_OPEN 0x4500311
+{
+	int32 GiftItemId = 1;
+}
+
+message MSG_MZ_CREATE_MAP 0x4500312
+{
+	 int32 MapId = 1;
+	 int32 Channel = 2;
+}
+
+
+// ============================================================
+// =========================学院 0x4500400 - 0x4500409
+// ============================================================
+message MSG_MZ_GET_SCHOOL_ID 0x4500400
+{
+	int32 SchoolId = 1;
+}

@@ -1,0 +1,3360 @@
+syntax="proto3";
+package Message.Gate.Protocol.GateZ;
+// GateZ 0x2500000;
+
+// =================================================
+// ============================  Gate -> Zone ===
+// =================================================
+
+
+message MSG_GateZ_EnterWorld 0x2500003
+{
+	string accountName = 1;
+	int32 characterUid = 2;
+	int32 mapId = 3;
+	int32 channel = 4;
+	string clientIp = 5;
+	bool syncData = 6;
+	string registerId = 7;
+	string channelName =8;
+	string deviceId =9;
+	string sdkUuid = 10;
+	bool isRebate = 11;
+
+	string channelId = 13;	
+	string idfa = 14;		//苹果设备创建角色时使用
+	string idfv = 15;		//苹果设备创建角色时使用
+	string imei = 16;		//安卓设备创建角色时使用
+	string imsi = 17;		//安卓设备创建角色时使用
+	string anid = 18;		//安卓设备创建角色时使用
+	string oaid = 19;		//安卓设备创建角色时使用
+	string packageName = 20;//包名
+	string extendId = 21;	//广告Id，暂时不使用
+	string caid = 22;		//暂时不使用
+
+	int32 tour = 23;        //是否是游客账号（0:非游客，1：游客）
+	string platform = 24;   //平台名称	统一：ios|android|windows
+	string clientVersion = 25;   //游戏的迭代版本，例如1.0.3
+	string deviceModel = 26;     //设备的机型，例如Samsung GT-I9208
+	string osVersion = 27;  //操作系统版本，例如13.0.2	
+    string network = 28;    //网络信息	4G/3G/WIFI/2G
+	string mac = 29;        //局域网地址	
+	int32 gameId = 30;
+}
+
+message MSG_GateZ_LeaveWorld 0x2500004
+{
+	 int32 uid = 1;
+}
+
+message MSG_GateZ_MAP_LOADING_DONE 0x2500005
+{
+	 int32 uid = 1;
+	 int32 mapId = 2;
+	 int32 channel = 3;
+}
+
+message MSG_GateZ_MOVE_ZONE 0x2500006
+{
+	 int32 uid = 1;
+	 int32 mapId = 2;
+}
+
+message MSG_GateZ_CHARACTER_MOVE 0x2500007
+{
+	 int32 uid = 1;
+	 float x = 2;
+	 float y = 3;
+}
+
+message MSG_GateZ_AUTOPATHFINDING 0x2500008
+{
+	 int32 targetId = 1;
+	 int32 targetType = 2;
+}
+
+message MSG_GateZ_GEOGRAPHY 0x2500009
+{
+	 int32 PcUid = 1;
+	 double Longitude = 2;
+	 double Latitude = 3;
+}
+
+message MSG_GateZ_RECONNECT_LOGIN 0x2500010
+{
+	 int32 uid = 1;
+	 int32 token = 2;
+	 string ip = 3;
+}
+
+message MSG_GateZ_CROSS_PORTAL 0x2500011
+{
+	 int32 PortalId = 2;
+}
+
+message MSG_GateZ_SUGGEST 0x2500012
+{
+	 int32 Uid = 1;
+	 string Suggest = 2;
+}
+
+message MSG_GateZ_LOGOUT 0x2500013
+{
+	 int32 uid = 1;
+}
+
+message MSG_GateZ_SAVE_GUIDE_ID 0x2500014
+{
+	 int32 GuideId=1;
+	 int32 PcUid = 2;
+	 int32 Time = 3;
+}
+
+message MSG_GateZ_SAVE_MAIN_LINE_ID 0x2500015
+{
+	 int32 MainLineId=1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_SAVE_GAME_COMMENT 0x2500016
+{
+	 int32 PcUid = 1;
+	 int32 ThumbsUp = 2;
+}
+
+message MSG_GateZ_CHANGE_CHANNEL 0x2500017
+{
+	 int32 uid = 1;
+	 int32 channel = 2;
+}
+
+// ============================================================
+// =========================Bag 0x2500200 - 0x2500249
+// ============================================================
+
+message MSG_GateZ_ITEM_USE 0x2500201
+{
+	 int32 PcUid = 1;
+	 uint64 Uid = 2;
+	 int32 Num = 3;
+}
+
+message MSG_GateZ_ITEM_SELL 0x2500202
+{
+	int32 PcUid = 1;
+	int32 MainType = 2;
+	repeated MSG_GateZ_ITEM_ID_NUM Items = 3;
+}
+
+message MSG_GateZ_ITEM_BUY 0x2500203
+{
+	 int32 PcUid = 1;
+	 int32 Id = 2;
+	 int32 Num = 3;
+}
+
+message MSG_GateZ_USE_FIREWORKS 0x2500204
+{
+	 int32 Id = 1;
+}
+
+//道具信息
+message MSG_GateZ_ITEM_ID_NUM 0x2500205
+{
+	 uint64 Uid = 1;
+	 int32 Num = 2;
+}
+
+//道具合成
+message MSG_GateZ_ITEM_COMPOSE 0x2500206
+{
+	int32 PcUid = 1;
+	int32 MainType = 2;
+	int32 Id = 3;
+	int32 Num = 4;
+}
+
+//道具合分解
+message MSG_GateZ_ITEM_RESOLVE 0x2500207
+{
+	 int32 PcUid = 1;
+	int32 MainType = 2;
+	uint64 Uid = 3;
+	int32 Num = 4;
+}
+
+message MSG_GateZ_SMELT_SOULBONE 0x2500208
+{
+    int32 PcUid = 1;
+    repeated MSG_GateZ_SOULBONE MainBones=2;
+    repeated MSG_GateZ_SOULBONE SecBones =3;
+}
+message MSG_GateZ_SOULBONE 0x2500209
+{
+    uint64 Uid = 1;
+}
+
+message MSG_GateZ_EQUIP_SOULBONE 0x2500210
+{
+    int32 PcUid = 1;
+    int32 Hero = 2;
+    uint64 Uid = 3;
+}
+
+//道具打造
+message MSG_GateZ_ITEM_FORGE 0x2500211
+{
+	int32 PcUid = 1;
+	int32 MainType = 2;
+	int32 Id = 3;
+	int32 Num = 4;
+}
+
+message MSG_GateZ_BAGSPACEINC 0x2500212
+{
+	int32 PcUid = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_ITEM_BATCH_RESOLVE 0x2500213
+{
+	int32 MainType = 1;
+	repeated GateZ_ITEM_RESOLVE Items = 2;
+}
+
+message GateZ_ITEM_RESOLVE
+{
+	uint64 Uid = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_ITEM_USE_BATCH 0x2500214
+{
+	repeated MSG_ITEM_USER_INFO Items = 1;
+}
+
+message MSG_ITEM_USER_INFO
+{
+	 uint64 Uid = 1;
+	 int32 Num = 2;
+}
+
+message MSG_GateZ_RECEIVE_ITEM 0x2500215
+{
+	int32 ItemId = 1;
+}
+
+message MSG_GateZ_SOULBONE_QUENCHING 0x2500216
+{
+	uint64 MainBone = 1;
+	uint64 SubBone = 2;
+	repeated int32 LockIndex = 3;
+}
+
+message MSG_GateZ_ITEM_EXCHANGE_REWARD 0x2500217
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_OPEN_CHOOSE_BOX 0x2500218
+{
+	map<int32, GateZ_CHOOSE_BOX_ITEM> Items = 1;
+	uint64 ItemUid = 2;
+}
+
+message GateZ_CHOOSE_BOX_ITEM
+{
+	map <int32, int32> List = 1;
+}
+// ============================================================
+// ============================Email 0x2500250 - 0x2500299
+// ============================================================
+
+message MSG_GZ_EMAIL_READ 0x2500251
+{
+	 uint64 Uid = 1;
+	 int32 Id = 2;
+	 int32 SendTime = 3;
+	 int32 PcUid = 4;
+	 int32 Language = 5;
+}
+
+message MSG_GZ_PICKUP_ATTACHMENT 0x2500252
+{
+	 uint64 Uid = 1;
+	 int32 Id = 2;
+	 int32 SendTime = 3;
+	 int32 PcUid = 4;
+	 bool IsAll = 5;
+}
+
+message MSG_GZ_EMAIL_OPENE_BOX 0x2500253
+{
+	 int32 PcUid = 1;
+	 int32 Language = 2;
+}
+
+// ============================================================
+// ============================Shop 0x2500300 - 0x2500349
+// ============================================================
+
+message MSG_GateZ_SHOP_INFO 0x2500300
+{
+	 int32 ShopType = 1;
+}
+
+message MSG_GateZ_SHOP_BUY_ITEM 0x2500301
+{
+	 int32 ItemId = 1;
+	 int32 ShopType = 2;
+	 int32 BuyNum = 3;
+}
+
+message MSG_GateZ_SHOP_REFRESH 0x2500302
+{
+	 int32 ShopType = 1;
+}
+
+message MSG_GateZ_SHOP_SOULBONE_BONUS 0x2500303
+{
+}
+
+message MSG_GateZ_SHOP_SOULBONE_REWARD 0x2500304
+{
+}
+
+message MSG_GateZ_BUY_SHOP_ITEM 0x2500305
+{
+	int32 ShopItemId = 1;
+	int32 BuyCount = 2;
+	int32 CouponId = 3;
+}
+
+// ============================================================
+// ============================Recharge 0x2500350 - 0x2500399
+// ============================================================
+
+message MSG_GateZ_SAVE_ORDER 0x2500351
+{
+	 string OrderId = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_GET_RECHARGE_HISTORY 0x2500352
+{
+	 int32 Page = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_DELETE_RECHARGE_HISTORY 0x2500353
+{
+	 string OrderId = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_DEBUG_RECHARGE 0x2500354
+{
+	 int32 RechargeId = 1;
+}
+
+message MSG_GateZ_BUY_RECHARGE_GIFT 0x2500355
+{
+	int32 GiftId = 1;
+	uint64 Uid = 2;
+}
+
+//message MSG_GateZ_TEST_RECHARGE 0x2500356
+//{
+//	int32 RechargeId = 1;
+//}
+
+message MSG_GateZ_RECEIVE_RECHARGE_REWARD 0x2500357
+{
+	int32 RechargeItemId = 1;
+}
+
+message MSG_GateZ_USE_RECHARGE_TOKEN 0x2500358
+{
+	uint64 Uid = 1;
+	int32 GiftItemId = 2;
+	uint64 GiftUid = 3;
+}
+
+message MSG_GateZ_GET_ORDER_ID 0x2500359
+{
+	 int32 GiftId = 1;
+}
+
+message MSG_GateZ_OPEN_RECHARGE_GIFT 0x2500360
+{
+	int32 GiftId = 1;
+	uint64 Uid = 2;
+}
+
+message MSG_GateZ_BUY_CULTIVATE_GIFT 0x2500361
+{
+	int32 GiftId = 1;
+}
+
+message MSG_GateZ_FREE_PETTY_GIFT 0x2500362
+{
+	int32 GiftId = 1;
+}
+
+message MSG_GateZ_GET_DAILY_RECHARGE_REWARD 0x2500363
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_GET_HERO_DAYS_REWARD 0x2500364
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_GET_ACCUMULATE_RECHARGE_REWARD 0x2500365
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_GET_NEWSERVER_PROMOTION_REWARD 0x2500366
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_GET_LUCKY_FLIP_CARD_REWARD 0x2500367
+{
+	int32 Id = 1;
+	int32 Index = 2;
+}
+
+message MSG_GateZ_GET_LUCKY_FLIP_CARD_CUMULATE_REWARD 0x2500368
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_GET_NEW_RECHARGE_GIFT_REWARD 0x2500369
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_GET_TREASURE_FLIP_CARD_REWARD 0x2500371
+{
+	int32 Id = 1;
+	int32 Index = 2;
+}
+
+message MSG_GateZ_GET_TREASURE_FLIP_CARD_CUMULATE_REWARD 0x2500372
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_FLIP_CARD_RECHARGE_GIFT 0x2500373
+{
+	int32 GiftId = 1;
+	uint64 Uid = 2;
+}
+// =============================================================
+// ============================= Friend 0x2500400 - 0x2500499
+// =============================================================
+
+message MSG_GateZ_FRIEND_SEARCH 0x2500401
+{
+	 int32 PcUid = 1;
+	 string KeyWord = 2;
+}
+
+message MSG_GateZ_FRIEND_RECOMMEND 0x2500402
+{
+	 int32 PcUid = 1;
+}
+
+message MSG_GateZ_FRIEND_ADD 0x2500411
+{
+	 int32 PcUid = 1;
+	 int32 FriendUid = 2;
+	 int32 Flag = 3;
+}
+
+message MSG_GateZ_FRIEND_DELETE 0x2500412
+{
+	 int32 PcUid = 1;
+	 int32 FriendUid = 2;
+	 int32 Flag = 3;
+}
+
+message MSG_GateZ_FRIEND_RECENT_LIST 0x2500413
+{
+	int32 PcUid = 1;
+	repeated int32 Ids = 2;
+}
+
+message MSG_GateZ_FRIEND_BLACK_LIST 0x2500414
+{
+	 int32 PcUid = 1;
+}
+
+message MSG_GateZ_FRIEND_LIST 0x2500415
+{
+	 int32 PcUid = 1;
+}
+
+message MSG_GateZ_FRIEND_BLACK_ADD 0x2500416
+{
+	 int32 PcUid = 1;
+	 int32 FriendUid = 2;
+}
+
+message MSG_GateZ_FRIEND_BLACK_DEL 0x2500417
+{
+	 int32 PcUid = 1;
+	 int32 FriendUid = 2;
+}
+
+message MSG_GateZ_FRIEND_HEART_GIVE 0x2500430
+{
+	 int32 PcUid = 1;
+	 int32 FriendUid = 2;
+}
+
+message MSG_GateZ_FRIEND_HEART_COUNT_BUY 0x2500431
+{
+	int32 PcUid = 1;
+	bool IsGiveCount = 3;
+}
+
+message MSG_GateZ_REPAY_FRIENDS_HEART 0x2500432
+{
+	int32 PcUid = 1;
+	repeated int32 FriendUids = 2;
+}
+
+// =============================================================
+// =========================== Guild 0x2500500 - 0x2500599
+// =============================================================
+
+message MSG_GateZ_CREATE_GUILD 0x2500501
+{
+	 int32 PcUid = 1;
+	 string GuildName = 2;
+	 int32 GuildIcon = 3;
+	 string GuildSignature = 4;
+}
+
+// ============================================================
+// ============================Chat 0x2500600 - 0x2500699
+// ============================================================
+
+message MSG_GateZ_CHAT 0x2500601
+{
+	int32 PcUid = 1;
+	int32 ChatChannel = 2;	
+	string Content = 3;
+	int32 Param = 4;
+	int32 EmojiId = 5;	
+}
+
+message MSG_GateZ_CHAT_TRUMPET 0x2500602
+{
+	 int32 Type = 1;
+	 string Words = 2;
+	 int32 EffId = 3;
+	 bool UseDiamond = 4;
+	 int32 PcUid = 5;
+}
+
+//message MSG_GateZ_CHAT_REPORT 0x2500603
+//{
+//	 int32 Type = 1;
+//	 string Words = 2;
+//	 int32 PcUid = 3;
+//	 int32 Uid = 4;
+//}
+
+message MSG_GateZ_NEARBY_EMOJI 0x2500604
+{
+	 int32 EmojiId = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_TIP_OFF 0x2500605
+{
+	 int32 SourceUid = 1;
+	 int32 DestUid = 2;
+	 string DestName = 3;
+	 int32 Type = 4;
+	 repeated string Content = 5;
+	 string Detail = 6;
+}
+
+message MSG_GateZ_ACTIVITY_CHAT_BUBBLE 0x2500606
+{
+	 int32 BubbleId = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_USE_CHAT_TRUMPET 0x2500607
+{
+	 int32 Id = 1;
+	 string Words = 2;
+	 bool UseItem = 3;
+	 int32 PcUid = 4;
+}
+
+message MSG_GateZ_CHECK_CHATLIMIT 0x2500608
+{
+	int32 ChatChannel = 1;
+	int32 PcUid = 2;
+}
+
+message MSG_GateZ_BUY_TRUMPET 0x2500609
+{
+	int32 PcUid = 1;
+	int32 ItemId = 2;
+	int32 Num = 3;
+}
+
+message MSG_GateZ_CLEAR_BUBBLE_REDPOINT 0x2500610
+{
+	int32 ItemId = 1;
+}
+// ============================================================
+// ============================Task 0x2500700 - 0x2500799
+// ============================================================
+
+message MSG_GateZ_TASK_COMPLETE 0x2500701
+{	
+	 int32 TaskId = 1;	
+	 int32 ZoneNpcId = 2;	
+}
+
+message MSG_GateZ_OPENE_EMAIL_TASK 0x2500703
+{
+	 int32 PcUid = 1;
+	 uint64 Uid = 2;
+	 int32 Id = 3;
+	 int32 SendTime = 4;
+}
+
+message MSG_GateZ_TASK_COLLECT 0x2500705
+{
+	 int32 ZoneGoodsId = 1;	
+}
+
+message MSG_GateZ_TASK_SELECT 0x2500706
+{
+	 int32 TaskId = 1;	
+	 int32 Index = 2;
+	 int32 PcUid = 3;	
+}
+
+message MSG_GateZ_TASK_MAKE 0x2500707
+{
+	 int32 TaskId = 1;	
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_TASKFLY_FLY_DONE 0x2500708
+{
+	 int32 pcUid = 1;
+}
+
+message MSG_GateZ_TASKFLY_STARTPATHFINDING 0x2500709
+{
+	 int32 pcUid = 1;
+
+}
+
+message MSG_GateZ_TASK_FINISH_STATE_REWARD 0x2500710
+{
+	int32 RewardType = 1;
+	int32 Index = 2;
+}
+
+// ============================================================
+// ============================Activity 0x2500800 - 0x2500899
+// ============================================================
+
+message MSG_GateZ_ACTIVITY_COMPLETE 0x2500801
+{	
+	 int32 ActivityId = 1;	
+}
+
+message MSG_GateZ_ACTIVITY_TYPE_COMPLETE 0x2500802
+{	
+	 int32 ActivityType = 1;	
+}
+
+message MSG_GateZ_ACTIVITY_RELATED_COMPLETE 0x2500803
+{	
+	 int32 ActivityId = 1;	
+}
+
+message MSG_GateZ_RECHARGE_REBATE_GET_REWARD 0x2500804
+{
+}
+
+message MSG_GateZ_SPECIAL_ACTIVITY_COMPLETE 0x2500805
+{	
+	 int32 ActivityId = 1;	
+}
+
+message MSG_GateZ_RUNAWAY_ACTIVITY_COMPLETE 0x2500806
+{	
+	 int32 ActivityId = 1;	
+}
+
+message MSG_GateZ_LOGIN_GET_SOFTWARES 0x2500807
+{	
+	 repeated string List = 1;	
+}
+
+message MSG_GateZ_GET_WEBPAY_REBATE_REWARD 0x2500808
+{
+	int32 Id = 1;
+}
+
+// =============================================================
+// =========================== ShowInfo 0x2501000 - 0x2501099
+// =============================================================
+
+message MSG_GateZ_SHOW_PLAYER 0x2501001
+{
+	int32 PlayerUid = 1;
+	bool SyncPlayer = 2;
+	int32 MainId = 3;
+}
+
+message MSG_GateZ_CHANGE_NAME 0x2501002
+{
+	 int32 PcUid = 1;
+	 string Name =2;
+}
+
+message MSG_GateZ_SHOW_FACEICON 0x2501003
+{
+	 int32 PcUid = 1;
+	 int32 FaceIcon = 2;
+}
+
+message MSG_GateZ_SHOW_FACEJPG 0x2501004
+{
+	 int32 PcUid = 1;
+	 bool ShowFaceJpg = 2;
+}
+
+message MSG_GateZ_SET_SEX 0x2501005
+{
+	 int32 PcUid = 1;
+	 int32 Sex = 2;
+}
+
+message MSG_GateZ_SET_BIRTHDAY 0x2501006
+{
+	 int32 PcUid = 1;
+	 string Birthday = 2;
+}
+
+message MSG_GateZ_SET_SIGNATURE 0x2501007
+{
+	 int32 PcUid = 1;
+	 string Signature = 2;
+}
+
+message MSG_GateZ_SHOW_VOICE 0x2501008
+{
+	 int32 PcUid = 1;
+	 bool ShowVoice =2;
+}
+
+message MSG_GateZ_PRESENT_GIFT 0x2501009
+{
+	 int32 PcUid = 1;
+	 int32 CharacterId =2;
+	 int32 Id =3;
+	 int32 Num =4;
+}
+
+message MSG_GateZ_GET_GIFTRECORD 0x2501010
+{
+	 int32 PcUid = 1;
+	 int32 Page =2;
+}
+
+message MSG_GateZ_SET_SOCIAL_NUM 0x2501011
+{
+	 int32 PcUid = 1;
+	 string WNum = 2;
+	 string QNum = 3;
+	 int32 InfoShowType =4;
+}
+
+message MSG_GateZ_GET_SOCIAL_NUM 0x2501012
+{
+	 int32 PcUid = 1;
+	 int32 CharacterId =2;
+}
+
+message MSG_GateZ_SHOW_CAREER 0x2501013
+{
+	 int32 ChapterId = 1;
+	 int32 PcUid = 2;
+	 int32 ShowUid = 3;
+}
+
+message MSG_GateZ_GET_RANKING_FRIEND_LIST 0x2501014
+{
+		 int32 PcUid = 1;
+}
+
+message MSG_GateZ_GET_RANKING_ALL_LIST 0x2501015
+{
+	 int32 Index = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_GET_RANKING_NEARBY_LIST 0x2501016
+{
+	 int32 Index = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_CHANGE_TITLE 0x2501017
+{
+	 int32 Title = 1;
+	 int32 PCUid = 2;
+}
+
+message MSG_GateZ_TITLE_CONDITION_COUNT 0x2501018
+{
+	int32 TitleId = 1;
+}
+
+message MSG_GateZ_LOOK_TITLE 0x2501019
+{
+	int32 TitleId = 1;
+}
+// ============================================================
+// ============================Photo 0x2501200 - 0x2501299
+// ============================================================
+message MSG_GateZ_UPLOAD_PHOTO 0x2501201
+{
+	 int32 uid = 1;
+	 string photoName = 2;
+}
+
+message MSG_GateZ_REMOVE_PHOTO 0x2501202
+{
+	 int32 uid = 1;
+	 string photoName = 2;
+}
+
+message MSG_GateZ_PHOTO_LIST 0x2501203
+{
+	 int32 ownerUid = 1;
+	 int32 requestUid = 2;
+}
+
+
+
+message MSG_GateZ_POP_RANK 0x2501205
+{
+	 int32 uid = 1;
+	 int32 page = 2;
+}
+
+
+// ============================================================
+// =======================Questionnaire 0x2501300 - 0x2501399
+// ============================================================
+
+
+message MSG_GateZ_QUESTIONNAIRE_COMPLETE 0x2501301
+{	
+	 int32 QuestionnaireId = 1;	
+	 int32 PcUid = 2;
+	repeated MSG_GateZ_QUESTION_COMPLETE Questions=3;
+}
+
+message MSG_GateZ_QUESTION_COMPLETE 0x2501302
+{
+	 int32 QuestionId = 1;
+	 int32 QuestionType = 2;
+	repeated int32 Answers = 3;
+	 string Input = 4;
+}
+
+message MSG_GateZ_DAILY_QUESTION_COUNTER 0x2501303
+{
+	 int32 uid = 1;
+}
+
+message MSG_GateZ_DAILY_QUESTION_REWARD 0x2501304
+{
+	 int32 uid = 1;
+	 int32 correctAnswers = 2;
+	 int32 costDiamond = 3;
+}
+
+// ============================================================
+// ============================Radio 0x2501400 - 0x2501499
+// ============================================================
+
+message MSG_GateZ_RADIO_GET_ALL_ANCHOR_RANK 0x2501401
+{
+	 int32 PcUid = 1;
+}
+
+message MSG_GateZ_RADIO_GET_ANCHOR_CONTRIBUTION_RANK 0x2501402
+{
+	 int32 AnchorId = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_RADIO_GET_ALL_CONTRIBUTION_RANK 0x2501403
+{
+	 int32 PcUid = 1;
+}
+
+message MSG_GateZ_RADIO_GET_CONTRIBUTION_REWARD 0x2501404
+{
+	 int32 RewardId = 1;
+	 int32 PcUid = 2;
+}
+
+message MSG_GateZ_RADIO_GIVE_GIFT 0x2501405
+{
+	 int32 ItemId = 1;
+	 int32 Num = 2;
+	 int32 PcUid = 3;
+	 int32 AnchorId = 4;
+}
+
+// ============================================================
+// ============================Pet 0x2501500 - 0x2501599
+// ============================================================
+
+message MSG_GateZ_CALL_PET 0x2501501
+{
+	 uint64 Uid = 1;
+}
+
+message MSG_GateZ_RECALL_PET 0x2501502
+{
+	 uint64 Uid = 1;
+}
+
+message MSG_GateZ_HATCH_PET_EGG 0x2501503
+{
+	 uint64 Uid = 1;
+}
+
+message MSG_GateZ_FINISH_HATCH_PET_EGG 0x2501504
+{
+	 uint64 Uid = 1;
+}
+
+message MSG_GateZ_RELEASE_PET 0x2501505
+{
+	repeated uint64 Uids = 1;
+}
+
+message MSG_GateZ_SHOW_PET_NATURE 0x2501506
+{
+	 uint64 Uid = 1;
+}
+
+message MSG_GateZ_PET_LEVEL_UP 0x2501507
+{
+	uint64 Uid = 1;
+	bool Multi = 2;
+}
+
+message MSG_GateZ_UPDATE_MAINQUEUE_PET 0x2501508
+{
+	int32 QueueNum = 1;
+	uint64 Uid = 2;
+	bool Remove = 3;
+}
+
+message MSG_GateZ_PET_INHERIT 0x2501509
+{
+	uint64 FromUid = 1;
+	uint64 ToUid = 2;
+}
+
+message MSG_GateZ_PET_SKILL_BAPTIZE 0x2501510
+{
+	uint64 Uid = 1;
+	int32 Slot = 2;
+	bool UseItem = 3;
+}
+
+message MSG_GateZ_PET_BREAK 0x2501511
+{
+	uint64 Uid = 1;
+	repeated uint64 ConsumeUids = 2;
+}
+
+message MSG_GateZ_ONE_KEY_PET_BREAK 0x2501512
+{
+	repeated MSG_GateZ_PET_BREAK List = 1;
+}
+
+message MSG_GateZ_PET_BLEND 0x2501513
+{
+	uint64 MainUid = 1;
+	uint64 BlendUid = 2;
+}
+
+message MSG_GateZ_PET_FEED 0x2501514
+{
+	uint64 Uid = 1;
+	int32 ItemId = 2;
+}
+
+message MSG_GateZ_UPDATE_PET_DUNGEON_QUEUE 0x2501515
+{
+	int32 QueueType = 1;
+	int32 QueueNum = 2;
+	uint64 Uid = 3;
+	bool Remove = 4;
+}
+// ============================================================
+// ============================Hero 0x2501600 - 0x2501699
+// ============================================================
+
+// 召唤伙伴 
+message MSG_GateZ_CALL_HERO 0x2501601 
+{
+	 int32 HeroId = 1;
+}
+
+// 召回伙伴
+message MSG_GateZ_RECALL_HERO 0x2501602
+{
+	 int32 HeroId = 1;
+}
+
+// 武魂升级 
+message MSG_GateZ_HERO_LEVEL_UP 0x2501603 
+{
+	 int32 HeroId = 1;
+}
+
+// 武魂觉醒 
+message MSG_GateZ_HERO_AWAKEN 0x2501604 
+{
+	 int32 HeroId = 1;
+}
+
+// 称号认证 
+message MSG_GateZ_HERO_TITLE_UP 0x2501605
+{
+	 int32 HeroId = 1;
+}
+
+// 天赋加点 
+message MSG_GateZ_HERO_CLICK_TALENT 0x2501606 
+{
+	 int32 HeroId = 1;
+	 int32 Strength = 2;		//力量
+	 int32 Physical = 3;		//体质
+	 int32 Agility = 4;			//敏捷
+	 int32 Outburst = 5;		//爆发
+}
+
+// 重置天赋加点 
+message MSG_GateZ_HERO_RESET_TALENT 0x2501607
+{
+	 int32 HeroId = 1;
+}
+
+message MSG_GateZ_HERO_CHANGE_FOLLOWER 0x2501608
+{
+	 int32 HeroId = 1;
+}
+
+
+message MSG_GateZ_EQUIP_HERO 0x2501609
+{
+	 int32 HeroId = 1;
+     bool Equip = 2;
+}
+
+// 进阶 
+message MSG_GateZ_HERO_STEPS_UP 0x2501610
+{
+	 int32 HeroId = 1;
+}
+
+// 武魂返还
+message MSG_GateZ_HERO_REVERT 0x2501611 
+{
+	 int32 HeroId = 1;
+}
+
+message MSG_GateZ_MAIN_HERO_CHANGE 0x2501612
+{
+	 int32 HeroId = 1;
+}
+
+message MSG_GateZ_UPDATE_HERO_POS 0x2501613
+{
+    repeated MSG_GateZ_HERO_POS HeroPos = 1;
+}
+message MSG_GateZ_HERO_POS 0x2501614
+{
+    int32 HeroId = 1;
+    int32 PosId = 2;
+    bool Delete = 3;
+    int32 Queue = 4;
+}
+
+message MSG_GateZ_HERO_GOD_UNLOCK 0x2501615
+{
+    int32 HeroId = 1;
+    int32 GodType = 2;
+}
+
+//装备神位
+message MSG_GateZ_HERO_GOD_EQUIP 0x2501616
+{
+    int32 HeroId = 1;
+    int32 GodType = 2;
+}
+
+// 一键进阶 
+message MSG_GateZ_ONEKEY_HERO_STEPS_UP 0x2501617
+{
+	 repeated int32 HeroIds = 1;
+}
+
+// 进阶 
+message MSG_GateZ_HERO_GOD_STEPS_UP 0x2501618
+{
+	int32 HeroId = 1;
+}
+
+// =============================================================
+// ============================= Skill   0x2501700 - 0x2501799
+// =============================================================
+
+// 释放技能
+message MSG_GateZ_CAST_SKILL 0x2501700 
+{
+	int32 Uid = 1;
+	int32 TargetId = 2; // 目标instance id
+	int32 SkillId = 3;	// 释放的技能id
+	float AngleX = 4;	// 当前朝向 x
+	float AngleY = 5;	// 当前朝向 y
+	float TargetPosX = 6; // 目标坐标点 x
+	float TargetPosY = 7; // 目标坐标点 y
+}
+
+message MSG_GateZ_CAST_HERO_SKILL 0x2501701
+{
+	int32 Uid = 1;
+	int32 HeroId = 2;
+	int32 SkillId = 3;
+}
+
+// =============================================================
+// ============================= Camp   0x2501800 - 0x2501899
+// =============================================================
+
+message MSG_GateZ_CHOOSE_CAMP 0x2501800
+{
+    int32 Uid=1;
+    int32 Camp = 2;//阵营选择，3为随机，0不处理
+}
+
+message MSG_GateZ_SHOW_CAMP_PANEL_INFO 0x2501801
+{
+    int32 Uid = 1;
+}
+
+message MSG_GateZ_SHOW_CAMP_INFO 0x2501802
+{
+    int32 Uid = 1;
+    int32 CampId = 2;
+    int32 Page = 3;
+}
+
+message MSG_GateZ_SHOW_CAMP_ELECTION_INFO 0x2501803
+{
+    int32 Uid = 1;
+    int32 Page = 2;
+}
+
+message MSG_GateZ_GET_CAMP_REWARD 0x2501804
+{
+    int32 Uid = 1;
+}
+
+message MSG_GateZ_WORSHIP 0x2501805 //膜拜
+{
+    int32 ToRank = 1;
+    int32 PcUid = 2;
+}
+
+message MSG_GateZ_VOTE 0x2501806 //投票
+{
+    int32 ToPcUid = 1;
+    int32 ItemId = 2;
+    int32 Num = 3;
+    int32 PcUid = 4;
+}
+
+message MSG_GateZ_RUN_IN_ELECTION 0x2501807 //参与竞选
+{
+}
+
+message MSG_GateZ_CAMP_GATHER 0x2501808 //采集
+{
+}
+
+message MSG_GateZ_GATHER_DIALOGUE_COMPLETE 0x2501809 //采集对话完成
+{
+	int32 Id = 1;
+	bool Refuse = 2;
+}
+// =====================================================================
+// ============================= CampCultivation   0x2501900 - 0x2501999
+// =====================================================================
+
+message MSG_GateZ_GET_STARLEVEL 0x2501900
+
+{
+	int32 Uid = 1;
+}
+
+message MSG_GateZ_STAR_LEVELUP 0x2501901
+{
+	int32 Uid = 1;
+	int32 StarId = 2;
+}
+
+//==============================================================
+//			Team   0x2502000 --- 0x2502099
+//==============================================================
+
+message MSG_GateZ_TEAM_TYPE_LIST 0x2502000
+{
+	int32 TeamType = 1;
+	int32 Page = 2;
+}
+
+message MSG_GateZ_CREATE_TEAM 0x2502001
+{
+	int32 TeamType = 1;
+}
+
+message MSG_GateZ_JOIN_TEAM 0x2502002
+{
+	int32 TeamId = 1;
+}
+
+message MSG_GateZ_QUIT_TEAM 0x2502003
+{
+	int32 TeamId = 1;
+}
+
+message MSG_GateZ_KICK_TEAM_MEMBER 0x2502004
+{
+	int32 KickUid = 1;
+}
+
+message MSG_GateZ_TRANSFER_CAPTAIN 0x2502005
+{
+	int32 NewCapUid = 1;
+}
+
+message MSG_GateZ_ASK_JOIN_TEAM 0x2502006
+{
+	int32 AskUid = 1;
+}
+
+message MSG_GateZ_INVITE_JOIN_TEAM 0x2502007
+{
+	int32 InviteUid = 1;
+	bool InviteMirror = 2;
+}
+
+message MSG_GateZ_ANSWER_INVITE_JOIN_TEAM 0x2502008
+{
+	int32 CapUid = 1;
+	bool Agree =2;
+}
+
+message MSG_GateZ_ASK_FOLLOW_CAPTAIN 0x2502009
+{
+}
+
+message MSG_GateZ_CHANGE_TEAM_TYPE  0x2502018
+{
+	int32 TeamType = 1;
+}
+
+message MSG_GateZ_TEAM_RELIVE_TEAMMEMBER 0x2502019
+{
+	 int32 ReliveUid = 1;
+}
+
+message MSG_GateZ_NEED_TEAM_HELP 0x2502020
+{
+	 int32 FriendUid = 1;
+}
+
+message MSG_GateZ_RESPONSE_TEAM_HELP 0x2502021
+{
+	 int32 TeamId = 1;
+	 bool Result = 2;
+}
+
+message MSG_GateZ_RELIVE_HERO 0x2502022
+{
+	 int32 InstanceId = 1;
+}
+
+message MSG_GateZ_TRY_ASK_FOLLOW_CAPTAIN 0x2502023
+{
+}
+
+//邀请好友入队
+message MSG_GateZ_INVITE_FRIEND_JOIN_TEAM 0x2502024
+{
+	int32 InviteUid = 1;
+}
+
+message MSG_GateZ_QUIT_TEAM_INDUNGEON 0x2502025
+{
+}
+//==============================================================
+//			Dungeon   0x2502100 --- 0x2502199
+//==============================================================
+message MSG_GateZ_CREATE_DUNGEON 0x2502101
+{
+	int32 Uid = 1;
+	int32 DungeonId = 2;
+	bool HuntingHelp = 3;
+}
+
+message MSG_GateZ_LEAVE_DUNGEON 0x2502102
+{
+	int32 Uid = 1;
+}
+
+message MSG_GateZ_DUNGEON_STOP_BATTLE 0x2502103
+{
+	int32 Uid = 1;
+}
+
+// 上传副本结果
+message MSG_GateZ_DUNGEON_RESULT 0x2502104
+{
+	int32 Result = 1;//1失败 2 平局 3 胜利
+}
+
+message MSG_GateZ_DUNGEON_BATTLE_DATA 0x2502105
+{
+	int32 InviteUid = 1;
+}
+
+//确认队友退出
+message MSG_GateZ_VERIFY_QUIT_DUNGEON  0x2502106
+{
+	 int32 RequestUid = 1;
+	 bool Verifyed = 2;
+}
+
+//跳过战斗
+message MSG_GateZ_DUNGEON_SKIP_BATTLE  0x2502107
+{
+}
+
+message MSG_GateZ_DUNGEON_SPEED_UP  0x2502108
+{
+}
+
+// =====================================================================
+// ============================= soul_ring   0x2502200 - 0x2502299
+// =====================================================================
+
+message MSG_GateZ_ABSORB_SOULRING 0x2502200
+{
+	int32 HeroId = 1;
+	uint64 SoulRingUid = 2;
+	int32 Slot = 3;
+}
+
+message MSG_GateZ_HELP_ABSORB_SOULRING 0x2502201
+{
+	int32 HeroId = 1;
+	repeated int32 PcUids = 2;
+}
+
+message MSG_GateZ_GET_ABSORBINFO 0x2502202
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_CANCEL_ABSORB 0x2502203
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_ABSORB_FINISH 0x2502204
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_GET_HELP_THANKS_LIST 0x2502205
+{
+	repeated int32 Uids = 1;
+}
+
+message MSG_GateZ_THANK_FRIEND 0x2502206
+{
+	int32 FriendUid =1;
+	uint64 ItemUid = 2;
+}
+
+message MSG_GateZ_ENHANCE_SOULRING 0x2502207
+{
+	int32 HeroId = 1;
+	uint64 SoulRingUid = 2;
+	int32 Type = 3; // 0-升一级，1-升十级，2-提升到当前可以提升的最高等级
+}
+
+message MSG_GateZ_GET_All_ABSORBINFO 0x2502208
+{
+}
+
+message MSG_GateZ_GET_FRIEND_INFO 0x2502209
+{
+	repeated int32 FriendUids = 1;
+	int32 HeroId = 2;
+}
+
+message MSG_GateZ_ONEKEY_ENHANCE_SOULRING 0x2502210
+{
+	int32 HeroId = 1;
+	uint64 SoulRingUid = 2;
+}
+
+message MSG_GateZ_SHOW_HERO_SOULRING 0x2502211
+{
+}
+
+message MSG_GateZ_REPLACE_BETTER_SOULRING 0x2502212
+{
+	int32 HeroId = 1;
+	repeated GateZ_SOULRING_ITEM SoulRings = 2;
+}
+
+message GateZ_SOULRING_ITEM
+{
+	uint64 SoulRingUid = 1;
+	int32 Slot = 2;
+}
+
+message MSG_GateZ_SELECT_SOULRING_ELEMENT 0x2502213
+{
+	int32 HeroId = 1;
+	int32 Pos = 2;
+	int32 ElementId = 3;
+}
+
+// =====================================================================
+// ============================= equipment   0x2502300 - 0x2502399
+// =====================================================================
+
+message MSG_GateZ_EQUIP_EQUIPMENT 0x2502300
+{
+    int32 HeroId = 1;
+    uint64 Uid = 2;
+}
+
+message MSG_GateZ_UPGRADE_EQUIPMENT 0x2502301
+{
+    int32 Slot = 1;
+    repeated MSG_GateZ_ITEM_USE Items=2;
+    int32 HeroId = 3;
+    bool CrackChecked=4;
+	bool IsAdvanced=5;
+}
+
+message MSG_GateZ_INJECTION_EQUIPMENT 0x2502302
+{
+    int32 HeroId = 1;
+    int32 Slot = 2;
+    repeated int32 InjectionSlots=3;
+    MSG_GateZ_ITEM_USE Jewel = 4;
+}
+
+message MSG_GateZ_EQUIP_BETTER_EQUIPMENT 0x2502303
+{
+	 int32 HeroId = 1;
+     repeated uint64 Uids = 2;
+}
+
+message MSG_GateZ_RETURN_UPGRADE_EQUIPMENT_COST 0x2502304
+{
+	int32 Num = 1;
+}
+
+message MSG_GateZ_UPGRADE_EQUIPMENT_DIRECTLY 0x2502305
+{
+    int32 HeroId = 1;
+    int32 Slot = 2;
+    uint64 ItemUid =3;
+}
+
+message MSG_GateZ_EQUIPMENT_ADVANCE 0x2502306
+{
+	int32 HeroId = 1;
+	int32 Slot = 2;
+	repeated uint64 Uids = 3;
+}
+
+message MSG_GateZ_EQUIPMENT_ADVANCE_ONE_KEY 0x2502307
+{
+	repeated int32 CostIdList = 1;
+	int32 AdvanceOnce = 2;
+}
+
+message MSG_GateZ_JEWEL_ADVANCE 0x2502308
+{
+    int32 Id = 1;
+    int32 Num = 2;
+}
+
+message MSG_GateZ_EQUIPMENT_ENCHANT 0x2502309
+{
+	uint64 EquipUid = 1;
+    int32 ItemId =2;
+}
+
+// =====================================================================
+// ============================= nature   0x2502400 - 0x2502499
+// =====================================================================
+message MSG_GateZ_HERO_NATURE 0x2502400
+{
+	int32 HeroId = 1;
+	int32 PcUid = 2;
+}
+
+message MSG_GateZ_GET_HERO_POWER 0x2502401
+{
+	int32 HeroId = 1;
+}
+
+// =====================================================================
+// ============================= Counter   0x2502500 - 0x2502500
+// =====================================================================
+message MSG_GateZ_COUNTER_BUY_COUNT 0x1203000
+{
+	int32 Uid = 1;
+	int32 CounterType = 2;
+	int32 Count = 3;//购买次数
+}
+
+message MSG_GateZ_GET_SPECIAL_COUNT 0x2502501
+{
+	int32 Uid = 1;
+}
+// =====================================================================
+// ============================= delegation   0x2502600 - 0x2502699
+// =====================================================================
+message MSG_GateZ_DELEGATION_LIST 0x2502600
+{
+	int32 PcUid = 1;
+}
+
+message MSG_GateZ_DELEGATE_HEROS 0x2502601
+{
+	int32 PcUid = 1;
+	int32 DelegationId = 2;
+	int32 NameId = 3;
+	repeated int32 HeroIds = 4;
+}
+
+message MSG_GateZ_COMPLETE_DELEGATION 0x2502602
+{
+	int32 PcUid = 1;
+	int32 DelegationId = 2;	
+	int32 NameId = 3;	
+}
+
+message MSG_GateZ_DELEGATION_REWARDS 0x2502603
+{
+	int32 PcUid = 1;
+	int32 DelegationId = 2;
+	int32 NameId = 3;
+}
+
+message MSG_GateZ_REFRESH_DELEGATION 0x2502604
+{
+	int32 PcUid = 1;
+	int32 DelegationId = 2;
+	int32 NameId = 3;
+}
+
+message MSG_GateZ_BUY_DELEGATION_COUNT 0x2502605
+{
+	int32 PcUid = 1;
+}
+
+// =====================================================================
+// ============================= hunting   0x2502700 - 0x2502799
+// =====================================================================
+
+message MSG_GateZ_HUNTING_INFO 0x2502700
+{	
+	int32 Uid = 1;
+}
+
+message MSG_GateZ_CONTINUE_HUNTING 0x2502701
+{
+	bool Continue = 1;
+}
+
+message MSG_GateZ_HUNTING_HELP 0x2502702
+{	
+	int32 DungeonId = 1;
+}
+
+message MSG_GateZ_HUNTING_HELP_ANSWER 0x2502703
+{	
+	bool Agree = 1;
+	int32 AskHelpUid = 2;
+}
+
+message MSG_GateZ_HUNTING_INTRUDE_CHALLENGE 0x2502704
+{	
+    uint64 Id = 1;
+}
+
+message MSG_GateZ_HUNTING_INTRUDE_HERO_POS 0x2502705
+{
+    repeated MSG_GateZ_HERO_POS HeroPos = 1;
+}
+
+// =====================================================================
+// ============================= integral boss   0x2502800 - 0x2502899
+// =====================================================================
+
+message MSG_GateZ_INTERGRAL_BOSS_INFO 0x2502800
+{	
+	int32 Uid = 1;
+}
+
+message MSG_GateZ_INTERGRAL_BOSS_KILLINFO 0x2502801
+{	
+	int32 Uid = 1;
+	int32 DungeonId = 2;
+}
+
+message MSG_GateZ_HUNTING_SWEEP 0x2502802
+{	
+	int32 Id = 1;
+}
+
+message MSG_GateZ_HUNTING_ACTICITY_SWEEP 0x2502803
+{	
+	int32 Id = 1;
+	int32 Type = 2;
+}
+
+message MSG_GateZ_HUNTING_ACTICITY_UNLOCK 0x2502804
+{	
+	int32 Id = 1;
+}
+
+// =====================================================================
+// ============================= arena   0x2502900 - 0x2502999
+// =====================================================================
+
+//保存防守阵容
+message MSG_GateZ_SAVE_DEFEMSIVE 0x2502901 
+{
+	 repeated int32 HeroIds = 1;					//伙伴id列表	
+     repeated int32 HeroPoses = 2;
+}
+
+//重置挑战时间
+message MSG_GateZ_RESET_ARENA_FIGHT_TIME 0x2502902
+{
+}
+
+//领取段位奖励
+message MSG_GateZ_GET_RANK_LEVEL_REWARD 0x2502903
+{
+	int32 level = 1;								//领取段位
+}
+
+//刷新挑战信息
+message MSG_GateZ_GET_ARENA_CHALLENGERS 0x2502904
+{
+}
+
+//排行榜
+message MSG_GateZ_SHOW_ARENA_RANK_INFO 0x2502905
+{
+    int32 Page = 1;
+}
+
+//查看挑战者信息
+message MSG_GateZ_SHOW_ARENA_CHALLENGER 0x2502906
+{
+    int32 Index = 1;								//位置
+}
+
+//开始战斗
+message MSG_GateZ_ENTER_ARENA_MAP 0x2502907
+{
+    int32 Index = 1;								//选择的对手
+}
+
+//开始切磋
+message MSG_GateZ_VERSUS_PLAYER 0x2502908
+{
+    int32 ChallengerUid = 1;								//选择的对手
+}
+// =====================================================================
+// ============================= secret area   0x2503000 - 0x2503099
+// =====================================================================
+
+message MSG_GateZ_SECRET_AREA_INFO 0x1203501
+{
+}
+
+message MSG_GateZ_SECRET_AREA_SWEEP 0x1203502
+{
+    int32 Id = 1;//扫荡管卡id					
+}
+
+message MSG_GateZ_SECRET_AREA_RANK_INFO 0x1203503
+{
+    int32 RankType = 1;
+    int32  Page = 2;
+}
+
+message MSG_GateZ_SECRET_AREA_CONT_FIGHT 0x1203504
+{
+	bool ContinueFight = 1;
+}
+// =====================================================================
+// ============================= secret area   0x2503100 - 0x2503199
+// =====================================================================
+message MSG_GateZ_GET_PASSCARD_LEVEL_REWARD 0x2503100
+{
+    bool GetAll = 1;
+    repeated int32 RewardLevels = 2;
+    bool IsSuper = 3;
+}
+
+message MSG_GateZ_GET_PASSCARD_DAILY_REWARD 0x2503101
+{
+}
+
+message MSG_GateZ_GET_PASSCARD_PANEL_INFO 0x2503102
+{
+}
+
+message MSG_GateZ_GET_PASSCARD_RECHARGED_LEVEL 0x2503103
+{
+    int32 rechargeId = 1;
+    int32 Level = 2 ;
+}
+
+message MSG_GateZ_GET_PASSCARD_RECHARGED 0x2503104
+{
+    int32 rechargeId = 1;
+}
+
+message MSG_GateZ_GET_PASSCARD_TASK_EXP 0x2503105
+{
+    bool GetAll = 1;
+    int32 TaskId = 2;
+}
+
+
+// =====================================================================
+// ============================= draw   0x2503200 - 0x2503299
+// =====================================================================
+
+message MSG_GateZ_DRAW_HERO 0x2503201
+{
+    bool IsFree = 1;
+    bool IsItem = 2;
+    bool IsSingle = 3;
+	int32 DrawType = 4;
+}
+
+message MSG_GateZ_ACTIVATE_HERO_COMBO 0x2503202
+{
+    int32 ComboId = 1;
+}
+
+// =====================================================================
+// ============================= chapter   0x2503300 - 0x2503399
+// =====================================================================
+
+message MSG_GateZ_CHAPTER_INFO 0x2503300
+{
+    int32 ChapterId = 1;
+}
+
+message MSG_GateZ_CHAPTER_REWARD 0x2503301
+{
+    int32 RewardType = 1;//1 宝箱奖励 2故事线奖励
+    int32 Id = 2;//奖励对应的表id
+    int32 ChapterId = 3;
+}
+
+message MSG_GateZ_CHAPTER_SWEEP 0x2503302
+{
+    int32 DungeonId = 1;
+    int32 SweepCount = 2;
+}
+
+message MSG_GateZ_CHAPTER_BUY_POWER 0x2503303
+{
+    int32 Count = 1;//购买次数
+}
+
+message MSG_GateZ_CHAPTER_NEXT_PAGE 0x2503304
+{
+    int32 ChapterId = 1;//章节id
+}
+
+// =====================================================================
+// ============================= 魂师试炼   0x2503400 - 0x1203499
+// =====================================================================
+
+message MSG_GateZ_BENEFIT_INFO 0x2503400
+{
+}
+
+message MSG_GateZ_BENEFIT_SWEEP 0x2503401
+{
+	int32 Id = 1;//扫荡副本id
+}
+
+// =====================================================================
+// ============================= 成神之路   0x2503501 - 0x2503599
+// =====================================================================
+
+message MSG_GateZ_GOD_HERO_INFO 0x2503501
+{
+}
+
+message MSG_GateZ_GOD_PATH_BUY_POWER 0x2503502
+{
+    int32 Count = 1;//购买次数
+    int32 HeroId = 2;
+}
+
+message MSG_GateZ_GOD_PATH_SEVEN_FIGHT_START 0x2503503
+{
+    int32 HeroId = 1;
+    int32 CardType = 2;
+}
+
+message MSG_GateZ_GOD_PATH_USE_ITEM 0x2503504
+{
+	int32 HeroId = 1;
+    uint64 ItemId = 2;
+    int32 Count = 3;
+}
+
+//成神之路 炼体 买盾
+message MSG_GateZ_GOD_PATH_TRAIN_BODY_BUY 0x2503505
+{
+    int32 HeroId = 1;
+}
+
+//成神之路 炼体
+message MSG_GateZ_GOD_PATH_TRAIN_BODY 0x2503506
+{
+    int32 HeroId = 1;
+}
+
+//完成某一考
+message MSG_GateZ_GOD_FINISH_STAGE_TASK 0x2503507
+{
+    int32 HeroId = 1;
+}
+
+//对弈七斗罗下一阶段
+message MSG_GateZ_GOD_PATH_SEVEN_FIGHT_NEXT_STAGE 0x2503509
+{
+    int32 HeroId = 1;
+}
+
+//购买海洋之心次数
+message MSG_GateZ_GOD_PATH_BUY_OCEAN_HEART 0x2503510
+{
+    int32 HeroId = 1;
+}
+
+//重塑海洋之心
+message MSG_GateZ_GOD_PATH_REPAINT_OCEAN_HEART 0x2503511
+{
+    int32 HeroId = 1;
+}
+
+//海洋之心翻牌
+message MSG_GateZ_GOD_PATH_OCEAN_HEART_DRAW 0x2503512
+{
+    int32 HeroId = 1;
+	int32 Index = 2;
+}
+
+
+//购买三叉戟次数
+message MSG_GateZ_GOD_PATH_BUY_TRIDENT 0x2503513
+{
+    int32 HeroId = 1;
+}
+
+//使用三叉戟次数
+message MSG_GateZ_GOD_PATH_USE_TRIDENT 0x2503514
+{
+    int32 HeroId = 1;
+	bool StrategyBuy = 2;
+}
+
+//翻倍三叉戟
+message MSG_GateZ_GOD_PATH_TRIDENT_RESULT 0x2503515
+{
+    int32 HeroId = 1;
+	bool RandomBuy = 2;
+	bool IsSuccess = 3;
+}
+
+//拔出三叉戟
+message MSG_GateZ_GOD_PATH_PUSH_TRIDENT 0x2503516
+{
+    int32 HeroId = 1;
+}
+
+
+//穿越海洋点亮拼图
+message MSG_GateZ_GOD_PATH_LIGHT_PUZZLE 0x2503517
+{
+    int32 HeroId = 1;
+    int32 PuzzleIndex = 2;
+}
+
+message MSG_GateZ_GOD_PATH_ACROSS_OCEAN_SWEEP 0x2503518
+{
+    int32 Id = 1;//扫荡管卡id					
+}
+
+
+// =====================================================================
+// ============================= 福利活动   0x2503601 - 0x2503699
+// =====================================================================
+
+//福利邮件状态修改
+message MSG_GateZ_WELFARE_TRIGGER_STATE 0x2503602
+{
+    int32 Id = 1;//福利触发ID
+    int32 State = 2;//修改状态
+}
+
+// =====================================================================
+// ============================= cross battle   0x2503701 - 0x2503799
+// =====================================================================
+
+//保存防守阵容
+message MSG_GateZ_SAVE_CROSS_BATTLE_DEFEMSIVE 0x2503701 
+{
+	 repeated int32 HeroIds = 1;					//伙伴id列表	
+}
+
+
+//领取活跃奖励
+message MSG_GateZ_GET_CROSS_BATTLE_ACTIVE_REWARD 0x2503702
+{
+}
+
+
+//领取海选奖励
+message MSG_GateZ_GET_CROSS_BATTLE_PRELIMINARY_REWARD 0x2503703
+{
+}
+
+//开始战斗
+message MSG_GateZ_ENTER_CROSS_BATTLE_MAP 0x2503704
+{
+}
+
+
+//查看挑战者信息
+message MSG_GateZ_SHOW_CROSS_BATTLE_CHALLENGER 0x2503706
+{
+    int32 Uid = 1;								//玩家ID
+	int32 MainId = 2;
+}
+
+//决赛信息
+message MSG_GateZ_SHOW_CROSS_BATTLE_FINALS 0x2503707
+{
+	int32 TeamId = 1;							//分组情况
+}
+
+//高手殿堂
+message MSG_GateZ_SHOW_CROSS_LEADER_INFO 0x2503708
+{
+}
+
+
+//保存阵容
+message MSG_GateZ_UPDATE_CROSS_QUEUE 0x2503709
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+//获取录像名
+message MSG_GateZ_GET_CROSS_VIDEO 0x2503710
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;							
+}
+
+//领取全服奖励
+message MSG_GateZ_GET_CROSS_BATTLE_SERVER_REWARD 0x2503711
+{
+}
+
+//打开竞猜
+message MSG_GateZ_GET_GUESSING_INFO 0x2503712
+{
+}
+
+//选择
+message MSG_GateZ_CROSS_GUESSING_CHOOSE 0x2503713
+{
+	int32 Choose = 1;	
+}
+// =====================================================================
+// ============================= 许愿池   0x2503800 - 0x2503899
+// =====================================================================
+
+message MSG_GateZ_GET_WISHPOOL_UPDATE 0x2503800
+{
+}
+
+message MSG_GateZ_USINIG_WISHPOOL 0x2503801
+{
+}
+
+
+// =====================================================================
+// ============================= 阵营建设  0x2503900 - 0x2503999
+// =====================================================================
+
+message MSG_GateZ_CAMPBUILD_GO 0x2503901
+{
+}
+
+message MSG_GateZ_BUY_CAMPBUILD_GO_COUNT 0x2503902
+{
+	int32 Count = 1;
+}
+
+message MSG_GateZ_CAMPBUILD_RANK_LIST 0x2503903
+{
+	int32 Page = 1;
+}
+
+
+message MSG_GateZ_OPEN_CAMPBUILD_BOX 0x2503904
+{
+	int32 BoxType =1;
+}
+
+message MSG_GateZ_GET_CAMPBUILD_INFO 0x2503905
+{
+	
+}
+
+
+// =====================================================================
+// ============================= 阵营战  0x2504100 - 0x2504199
+// =====================================================================
+
+message MSG_GateZ_GET_CAMPBATTLE_INFO 0x2504101
+{
+	
+}
+
+message MSG_GateZ_FORT_INFO 0x2504102
+{
+	int32 FortId = 1;
+}
+
+message MSG_GateZ_GET_CAMPBATTLE_RANK_LIST 0x2504103
+{
+	int32 Type = 1;
+	int32 Page = 2;
+	int32 Camp = 3;
+}
+
+message MSG_GateZ_CAMP_CREATE_DUNGEON 0x2504104
+{
+	int32 FortId = 1;
+	int32 DungeonId = 2;
+}
+
+message MSG_GateZ_OPEN_CAMP_BOX 0x2504105
+{
+
+}
+
+message MSG_GateZ_CHECK_IN_BATTLE_RANK 0x2504106
+{
+	
+}
+
+message MSG_Gate_USE_NATURE_ITEM 0x2504107
+{
+	int32 FortId =1;
+	int32 ItemId = 2;
+}
+
+message MSG_GateZ_UPDATE_DEFENSIVE_QUEUE 0x2504108
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+message HERO_DEFENSIVE_DATA 
+{
+    int32 HeroId = 1;
+	int32 QueueNum = 2;
+    int32 PositionNum = 3;
+}
+
+message MSG_GateZ_GIVEUP_FORT 0x2504109
+{
+	int32 FortId = 1;
+}
+
+message MSG_GateZ_HOLD_FORT 0x2504110
+{
+	int32 FortId = 1;
+}
+
+message MSG_GateZ_GET_CAMPBATTLE_ANNOUNCE 0x2504111
+{
+}
+
+// =====================================================================
+// ============================= 爬塔 0x2504000 - 0x2504099
+// =====================================================================
+
+message MSG_GateZ_TOWER_INFO 0x2504000
+{
+}
+
+message MSG_GateZ_TOWER_REWARD 0x2504001
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_TOWER_EXECUTE_TASK 0x2504002
+{
+	int32 TaskId = 1;
+	int32 Param = 2;
+}
+
+message MSG_GateZ_TOWER_SELECT_BUFF 0x2504003
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_TOWER_BUFF 0x2504004
+{
+}
+
+message MSG_GateZ_UPDATE_TOWER_HERO_POS 0x2504005
+{
+    repeated MSG_GateZ_HERO_POS HeroPos = 1;
+}
+
+message MSG_GateZ_TOWER_HERO_REVIVE 0x2504006
+{
+}
+
+message MSG_GateZ_TOWER_SHOP_ITEM 0x2504007
+{
+	int32 TaskId = 1;
+}
+
+// =====================================================================
+// ============================= 排行 0x2504200 - 0x2504299
+// =====================================================================
+
+message MSG_GateZ_GET_RANK_LIST_BY_TYPE 0x2504201
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+	int32 ParamId = 3;
+}
+
+//获取奖励列表
+message MSG_GateZ_RANK_REWARD_LIST 0x2504202
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+}
+//领取奖励
+message MSG_GateZ_GET_RANK_REWARD 0x2504203
+{
+    int32 RankType = 1;
+	int32 Id = 2;
+}
+
+//跨服排行奖励
+message MSG_GateZ_GET_CROSS_RANK_REWARD 0x2504204
+{
+	int32 RankType = 1;
+}
+// =====================================================================
+// ============================= 传送进图 0x2504300 - 0x2504399
+// =====================================================================
+message MSG_GateZ_TRANSFER_ENTER_MAP 0x2504300
+{
+	int32 MapId = 1;
+}
+
+
+// =====================================================================
+// ============================= 挂机 0x2504400 - 0x2504499
+// =====================================================================
+
+message MSG_GateZ_ONHOOK_INFO 0x2504400
+{
+}
+
+message MSG_GateZ_ONHOOK_GET_REWARD 0x2504401
+{
+	int32 RewardType = 1;
+}
+
+// =====================================================================
+// ============================= 推图 0x2504500 - 0x2504599
+// =====================================================================
+
+message MSG_GateZ_PUSHFIGURE_FINISHTASK 0x2504500
+{
+	int32 Id = 1;
+}
+
+// =====================================================================
+// ============================= 武魂共鳴 0x2504600 - 0x2504600
+// =====================================================================
+
+message MSG_GateZ_OPEN_RESONANCE_GRID 0x2504600
+{
+}
+
+message MSG_GateZ_ADD_RESONANCE 0x2504601
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_SUB_RESONANCE 0x2504602
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_RESONANCE_LEVEL_UP 0x2504603
+{
+}
+
+// =====================================================================
+// ============================= 礼包 0x2504700 - 0x2504799
+// =====================================================================
+message MSG_GateZ_GIFT_CODE_REWARD 0x2504701
+{
+	string GiftCode = 1;
+}
+
+message MSG_GateZ_CHECK_CODE_UNIQUE 0x2504702
+{
+	string GiftCode = 1;
+}
+
+
+
+// =====================================================================
+// ============================= 金兰 0x2504800 - 0x2504859
+// =====================================================================
+
+message MSG_GateZ_BROTHERS_INVITE 0x2504801
+{
+	int32 FriendUid = 1;
+}
+
+message MSG_GateZ_BROTHERS_RESPONSE 0x2504802
+{
+	int32 InviterUid = 1;
+	bool Agree = 2;
+}
+
+message MSG_GateZ_BROTHERS_REMOVE 0x2504803
+{
+	int32 BrotherUid = 1;
+}
+
+message MSG_GateZ_FRIEND_RESPONSE 0x2504811
+{
+	int32 InviterUid = 1;
+	bool Agree = 2;
+}
+
+message MSG_GateZ_ONEKEY_IGNORE_INVITER 0x2504812
+{
+}
+
+
+
+// =====================================================================
+// ============================= 挖宝 0x2504900 - 0x2504949
+// =====================================================================
+message MSG_GateZ_SHOVEL_GAME_REWARDS 0x2504901
+{
+	int32 CheckPointId = 1;
+	int32 CollideCount = 2;
+	int32 Blood = 3;
+	bool Pass = 4;
+}
+
+message MSG_GateZ_SHOVEL_GAME_START 0x2504902
+{
+}
+
+message MSG_GateZ_LIGHT_TREASURE_PUZZLE 0x2504903
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_TREASURE_FLY_START 0x2504904
+{
+}
+
+message MSG_GateZ_TREASURE_FLY_DONE 0x2504905
+{
+}
+
+message MSG_GateZ_LOOK_PUZZLE_INFO 0x2504906
+{
+}
+
+message MSG_GateZ_SHOVEL_GAME_REVIVE 0x2504907
+{
+}
+// =====================================================================
+// ============================= 全服贡献 0x2504950 - 0x2504999
+// =====================================================================
+
+message MSG_GateZ_CONTRIBUTION_INFO 0x2504951
+{
+}
+
+message MSG_GateZ_GET_CONTRIBUTION_REWARD 0x2504952
+{
+}
+
+// =====================================================================
+// ============================= 主题通行证 0x2505000 - 0x2505049
+// =====================================================================
+message MSG_GateZ_GET_THEMEPASS_REWARD 0x2505001
+{
+	int32 ThemeType = 1;
+	bool GetAll = 2;
+	bool IsSuper = 3;
+    repeated int32 RewardLevels = 4;
+}
+
+// =====================================================================
+// ============================= 主题Boss 0x2505050 - 0x2505099
+// =====================================================================
+message MSG_GateZ_THEMEBOSS_DUNGEON 0x2505050
+{
+	int32 DungeonId = 1;
+}
+
+message MSG_GateZ_GET_THEMEBOSS_REWARD 0x2505051
+{
+	int32 RewardId = 1;
+}
+
+message MSG_GateZ_THEMEBOSS_UPDATE_DEFENSIVE_QUEUE 0x2505052
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+
+// ============================================================
+// ============================ 暗器 0x2505100 - 0x2505149
+// ============================================================
+
+message MSG_GateZ_GET_HIDDER_WEAPON_VALUE 0x2505101
+{
+}
+
+message MSG_GateZ_GET_HIDDER_WEAPON_REWARD 0x2505102
+{
+	int32 Id = 1;
+	bool IsConsecutive = 2;
+	bool UseDiamond = 3;
+	int32 RingNum = 4;
+}
+
+message MSG_GateZ_BUY_HIDDER_WEAPON_ITEM 0x2505103
+{
+	int32 Id = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_NOTES_LIST_BY_TYPE 0x2505104
+{
+	int32 Type = 1;
+}
+
+
+message MSG_GateZ_GET_SEA_TREASURE_VALUE 0x2505105
+{
+}
+
+message MSG_GateZ_GET_SEA_TREASURE_REWARD 0x2505106
+{
+	int32 Id = 1;
+	bool UseDiamond = 2;
+	bool IsConsecutive = 3;
+}
+
+message MSG_GateZ_BUY_SEA_TREASURE_ITEM 0x2505107
+{
+	int32 Id = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_GET_SEA_TREASURE_BLESSING 0x2505108
+{
+	
+}
+
+message MSG_GateZ_CLOSE_SEA_TREASURE_BLESSING 0x2505109
+{
+	
+}
+
+message MSG_GateZ_GET_HIDDER_WEAPON_NUM_REWARD 0x2505110
+{
+	int32 Id = 1;
+	int32 RewardNum = 2;
+}
+
+message MSG_GateZ_GET_SEA_TREASURE_NUM_REWARD 0x2505111
+{
+	int32 Id = 1;
+	int32 RewardNum = 2;
+}
+// ============================================================
+// ============================ 跨服boss  cross boss 0x2505150 - 0x2505199
+// ============================================================
+
+message MSG_GateZ_GET_CROSS_BOSS_INFO 0x2505151
+{
+}
+
+//保存阵容
+message MSG_GateZ_UPDATE_CROSS_BOSS_QUEUE 0x2505152
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+message MSG_GateZ_GET_CROSS_BOSS_PASS_REWARD 0x2505153
+{
+	int32 DungeonId = 1;
+}
+
+//开始战斗
+message MSG_GateZ_ENTER_CROSS_BOSS_MAP 0x2505154
+{
+}
+
+//显示挑战者信息
+message MSG_GateZ_CROSS_BOSS_CHALLENGER 0x2505155
+{
+
+}
+
+//开始挑战战斗
+message MSG_GateZ_CHALLENGE_CROSS_BOSS_MAP 0x2505156
+{
+
+}
+
+//领取排行宝箱
+message MSG_GateZ_GET_CROSS_BOSS_RANK_REWARD 0x2505157
+{
+	int32 DungeonId = 1;
+}
+
+// ============================================================
+// ============================ 幽香百草园 garden 0x2505200 - 0x2505219
+// ============================================================
+
+message MSG_GateZ_GARDEN_INFO 0x2505200
+{
+}
+
+message MSG_GateZ_GARDEN_PLANTED_SEED 0x2505201
+{
+	int32 Pit = 1;
+	int32 SeedId = 2;
+}
+
+message MSG_GateZ_GARDEN_REAWARD 0x2505202
+{
+	int32 Type = 1;
+	int32 Pit = 2;
+	bool UseDiamond = 3;
+}
+
+message MSG_GateZ_GARDEN_BUY_SEED 0x2505203
+{
+	int32 SeedId = 1;//种子Id
+	int32 Num = 2;
+}
+
+message MSG_GateZ_GARDEN_SHOP_EXCHANGE 0x2505204
+{
+	int32 Id = 1;
+}
+
+// ============================================================
+// ============================ 乾坤问情 DivineLove 0x2505250 - 0x2505299
+// ============================================================
+message MSG_GateZ_GET_DIVINE_LOVE_VALUE 0x2505250
+{
+}
+
+message MSG_GateZ_GET_DIVINE_LOVE_REWARD 0x2505251
+{
+	int32 Id = 1;
+	bool UseDiamond = 2;
+	int32 Index = 3;
+}
+
+//领取翻牌累计奖励
+message MSG_GateZ_GET_DIVINE_LOVE_CUMULATE_REWARD 0x2505252
+{
+	int32 Id = 1;
+	int32 HeartNum = 2;
+}
+
+//领取情缘奖励
+message MSG_GateZ_GET_DIVINE_LOVE_FETTER_REWARD 0x2505253
+{
+	int32 Id = 1;
+	int32 FetterId = 2;
+}
+
+//购买翻牌道具
+message MSG_GateZ_BUY_DIVINE_LOVE_ITEM 0x2505254
+{
+	int32 Id = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_CLOSE_DIVINE_LOVE_ROUND 0x2505255
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_OPEN_DIVINE_LOVE_ROUND 0x2505256
+{
+	int32 Id = 1;
+}
+
+
+// ============================================================
+// ============================ 海岛登高 IslandHigh 0x2505300 - 0x2505320
+// ============================================================
+
+message MSG_GateZ_ISLAND_HIGH_INFO 0x2505300
+{
+}
+
+message MSG_GateZ_ISLAND_HIGH_ROCK 0x2505301
+{
+    int32 Type = 1;				
+    int32 Num = 2;		
+}
+
+message MSG_GateZ_ISLAND_HIGH_BUY_ITEM 0x2505302
+{
+    int32 ItemId = 1;				
+}
+
+message MSG_GateZ_ISLAND_HIGH_REWARD 0x2505303
+{
+    int32 Type = 1; //1-阶段奖励 2-累计奖励				
+    int32 RewardId = 2;				
+}
+
+// ============================================================
+// ============================ 三叉戟 Trident 0x2505321 - 0x2505329
+// ============================================================
+message MSG_GateZ_TRIDENT_REWARD 0x2505321
+{
+    int32 Type = 1; //1-解锁奖励 2-累计奖励				
+    int32 RewardId = 2;//累计奖励Id				
+}
+message MSG_GateZ_TRIDENT_USE_SHOVEL 0x2505322
+{
+	int32 GiftId = 1;
+	uint64 Uid = 2;
+}
+
+// ============================================================
+// ============================ 端午活动 DragonBoat 0x2505331 - 0x2505339
+// ============================================================
+message MSG_GateZ_DRAGON_BOAT_GAME_START 0x2505331
+{
+}
+
+message MSG_GateZ_DRAGON_BOAT_GAME_END 0x2505332
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_DRAGON_BOAT_BUY_TICKET 0x2505333
+{
+	int32 Id = 1;
+	int32 Count = 2;
+}
+
+message MSG_GateZ_DRAGON_BOAT_FREE_TICKET 0x2505334
+{
+}
+
+// ============================================================
+// ============================ 昊天石壁 stone_wall 0x2505341 - 0x2505349
+// ============================================================
+message MSG_GateZ_GET_STONE_WALL_VALUE 0x2505341
+{
+}
+
+message MSG_GateZ_GET_STONE_WALL_REWARD 0x2505342
+{
+	int32 Id = 1;
+	int32 Line = 2;
+	int32 Column = 3;
+	bool UseDiamond = 4;
+}
+
+message MSG_GateZ_BUY_STONE_WALL_ITEM 0x2505343
+{
+	int32 Id = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_RESET_STONE_WALL 0x2505344
+{
+	int32 Id = 1;
+}
+
+// ============================================================
+// ============================ 嘉年华Boss carnival_boss 0x2505351 - 0x2505359
+// ============================================================
+message MSG_GateZ_ENTER_CARNIVAL_BOSS_DUNGEON 0x2505351
+{
+	int32 DungeonId = 1;
+}
+
+message MSG_GateZ_GET_CARNIVAL_BOSS_REWARD 0x2505352
+{
+	int32 Degree = 1;
+}
+
+message MSG_GateZ_UPDATE_CARNIVAL_BOSS_QUEUE 0x2505353
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+// =====================================================================
+// ============================= 海岛挑战 0x2505361 - 0x2504079
+// =====================================================================
+
+message MSG_GateZ_ISLAND_CHALLENGE_INFO 0x2505361
+{
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_REWARD 0x2505362
+{
+	int32 Id = 1;
+	int32 Type = 2;
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_EXECUTE_TASK 0x2505363
+{
+	int32 TaskId = 1;
+	int32 Param = 2;
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_UPDATE_HERO_POS 0x2505364
+{
+    repeated MSG_GateZ_HERO_POS HeroPos = 1;
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_HERO_REVIVE 0x2505365
+{
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_SHOP_ITEM 0x2505366
+{
+	int32 TaskId = 1;
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_RESET 0x2505367
+{
+}
+
+message MSG_GateZ_ISLAND_CHALLENGE_SWAP_QUEUE 0x2505368
+{
+	int32 Queue1 = 1;
+	int32 Queue2 = 2;
+}
+
+// =====================================================================
+// ============================= 嘉年华 0x2505381 - 0x2505399
+// =====================================================================
+message MSG_GateZ_GET_CARNIVAL_RECHARGE_REWARD 0x2505381
+{
+	int32 Id = 1;
+}
+
+message MSG_GateZ_BUY_CARNIVAL_MALL_GIFT_ITEM 0x2505382
+{
+	int32 Id = 1;
+}
+
+// =====================================================================
+// ============================= 漫游记 0x2505400 - 0x2505449
+// =====================================================================
+
+//激活
+message MSG_GateZ_ACTIVATE_HERO_TRAVEL 0x2505401
+{
+	int32 HeroId = 1;
+}
+
+
+//增加亲和度
+message MSG_GateZ_ADD_HERO_TRAVEL_AFFINITY 0x2505402
+{
+	int32 HeroId = 1;
+	int32 ItemId = 2;
+	int32 ItemNum = 3;
+}
+
+message MSG_GateZ_START_HERO_TRAVEL_EVENT 0x2505403
+{
+	int32 HeroId = 1;
+	int32 Slot = 2;
+}
+
+message MSG_GateZ_GET_HERO_TRAVEL_EVENT 0x2505404
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_BUY_HERO_TRAVEL_SHOP_ITEM 0x2505405
+{
+	int32 HeroId = 1;
+	int32 ItemIndex = 2;
+}
+
+// =====================================================================
+// ============================= hidden weapon   0x2505450 - 0x2505499
+// =====================================================================
+
+message MSG_GateZ_HIDENWEAPON_EQUIP 0x1205950
+{
+    int32 HeroId = 1;
+    uint64 Uid = 2;
+}
+
+message MSG_GateZ_HIDENWEAPON_UPGRADE 0x1205951
+{
+    int32 HeroId = 1;
+}
+
+message MSG_GateZ_HIDENWEAPON_STAR 0x1205952
+{
+    int32 HeroId = 1;
+}
+
+message MSG_GateZ_HIDENWEAPON_WASH 0x1205953
+{
+    int32 HeroId = 1;
+    int32 WashCount = 2;
+	repeated int32 LockIndex = 3;
+}
+
+message MSG_GateZ_HIDENWEAPON_WASH_CONFIRM 0x1205954
+{
+    int32 HeroId = 1;
+    int32 Index = 2;//确认选择的条目
+}
+
+//粉碎
+message MSG_GateZ_HIDENWEAPON_SMASH 0x1205955
+{
+    repeated uint64 SmashList = 1;
+}
+
+// =====================================================================
+// ============================= shrek invitation   0x2505500 - 0x2505510
+// =====================================================================
+message MSG_GateZ_GET_SHREK_INVITAION_REWARD 0x2505500
+{
+	int32 Id = 1;
+	int32 Type = 2;
+}
+
+// =====================================================================
+// ============================= Roulette 轮盘   0x2505511 - 0x2505519
+// =====================================================================
+message MSG_GateZ_ROULETTE_GET_INFO 0x2505511
+{
+}
+
+message MSG_GateZ_ROULETTE_RANDOM 0x2505512
+{
+	int32 Num = 1;
+}
+
+message MSG_GateZ_ROULETTE_REWARD 0x2505513
+{
+}
+
+message MSG_GateZ_ROULETTE_REFRESH 0x2505514
+{
+}
+
+message MSG_GateZ_ROULETTE_BUY_ITEM 0x2505515
+{
+	int32 Num = 1;
+}
+
+// =====================================================================
+// ============================= canoe   0x2505520 - 0x2505529
+// =====================================================================
+message MSG_GateZ_GET_CANOE_INFO 0x2505520
+{
+}
+
+message MSG_GateZ_CANOE_GAME_START 0x2505521
+{
+	int32 Type = 1;
+}
+
+message MSG_GateZ_CANOE_GAME_END 0x2505522
+{
+	int32 Type = 1;
+	int32 Index = 2; 
+}
+
+message MSG_GateZ_CANOE_GET_REWARD 0x2505523
+{
+	int32 RewardId = 1;
+}
+
+// =====================================================================
+// ============================= main queue   0x2505530 - 0x2505539
+// =====================================================================
+//更新主阵容
+message MSG_GateZ_UPDATE_MAINQUEUE_HEROPOS 0x2505530
+{
+	int32 QueueNum = 1;
+	repeated GateZ_MAINQUEUE_HEROPOS HeroPos = 2;
+}
+
+message GateZ_MAINQUEUE_HEROPOS
+{
+	int32 HeroId = 1;
+    int32 PosId = 2;
+}
+
+//解锁新阵容
+message MSG_GateZ_UNLOCK_MAINQUEUE 0x2505531
+{
+	int32 QueueNum = 1;
+}
+
+//阵容改名
+message MSG_GateZ_CHANGE_MAINQUEUE_NAME 0x2505532
+{
+	int32 QueueNum = 1;
+	string Name = 2;
+}
+
+//出战
+message MSG_GateZ_MAINQUEUE_DISPATCH_BATTLE 0x2505533
+{
+	int32 QueueNum = 1;
+}
+
+//传承
+message MSG_GateZ_HERO_INHERIT 0x2505534
+{
+	int32 FromHeroId = 1;
+	int32 ToHeroId = 2;
+}
+
+// =====================================================================
+// ============================= mid autumn 0x2505540 - 0x2505549
+// =====================================================================
+message MSG_GateZ_GET_MIDAUTUMN_INFO 0x2505540
+{
+}
+
+message MSG_GateZ_DRAW_MIDAUTUMN_REWARD 0x2505541
+{
+	bool Free = 1;         //是否免费
+	bool Consecutive = 2;  //是否连抽
+}
+
+message MSG_GateZ_GET_MIDAUTUMN_SCORE_REWARD 0x2505542
+{
+	int32 RewardId = 1;
+}
+
+// =====================================================================
+// ============================= theme firework 0x2505550 - 0x2505559
+// =====================================================================
+message MSG_GateZ_THEME_FIREWORK_INFO 0x2505550
+{
+}
+
+message MSG_GateZ_THEME_FIREWORK_SCORE_REWARD 0x2505551
+{
+	int32 RewardId = 1;
+}
+
+message MSG_GateZ_THEME_FIREWORK_USECOUNT_REWARD 0x2505552
+{
+	int32 RewardId = 1;
+}
+
+// =====================================================================
+// ============================= cross challenge   0x2505560 - 0x2505599
+// =====================================================================
+
+//保存防守阵容
+message MSG_GateZ_SAVE_CROSS_CHALLENGE_DEFEMSIVE 0x2505560 
+{
+    repeated MSG_GateZ_HERO_POS HeroPos = 1;
+}
+
+
+//领取活跃奖励
+message MSG_GateZ_GET_CROSS_CHALLENGE_ACTIVE_REWARD 0x2505561
+{
+}
+
+
+//领取海选奖励
+message MSG_GateZ_GET_CROSS_CHALLENGE_PRELIMINARY_REWARD 0x2505562
+{
+}
+
+//开始战斗
+message MSG_GateZ_ENTER_CROSS_CHALLENGE_MAP 0x2505563
+{
+}
+
+//查看挑战者信息
+message MSG_GateZ_SHOW_CROSS_CHALLENGE_CHALLENGER 0x2505564
+{
+    int32 Uid = 1;								//玩家ID
+	int32 MainId = 2;							//服务器ID
+}
+
+//决赛信息
+message MSG_GateZ_SHOW_CROSS_CHALLENGE_FINALS 0x2505565
+{
+	int32 TeamId = 1;							//分组情况
+}
+
+//高手殿堂
+message MSG_GateZ_SHOW_CROSS_CHALLENGE_LEADER_INFO 0x2505566
+{
+}
+
+//保存阵容
+message MSG_GateZ_UPDATE_CROSS_CHALLENGE_QUEUE 0x2505567
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+//获取录像名
+message MSG_GateZ_GET_CROSS_CHALLENGE_VIDEO 0x2505568
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;							
+   int32 Index = 3;						//战斗场次	
+}
+
+//领取全服奖励
+message MSG_GateZ_GET_CROSS_CHALLENGE_SERVER_REWARD 0x2505569
+{
+}
+
+
+//打开竞猜
+message MSG_GateZ_GET_CROSS_CHALLENGE_GUESSING_INFO 0x2505570
+{
+}
+
+//竞猜
+message MSG_GateZ_CROSS_CHALLENGE_GUESSING_CHOOSE 0x2505571
+{
+	int32 Choose = 1;	
+}
+
+message MSG_GateZ_CROSS_CHALLENGE_SWAP_QUEUE 0x2505572
+{
+	int32 Queue1 = 1;
+	int32 Queue2 = 2;
+}
+
+message MSG_GateZ_CROSS_CHALLENGE_SWAP_HERO 0x2505573
+{
+	repeated GateZ_CROSS_CHALLENGE_SWAP_HERO SwapHero = 1;
+}
+
+message  GateZ_CROSS_CHALLENGE_SWAP_HERO
+{
+	int32 Queue = 1;
+	int32 HeroId = 2;
+}
+
+// =====================================================================
+// ============================= nine test   0x2505600 - 0x2505609
+// =====================================================================
+message MSG_GateZ_GET_NINETEST_INFO 0x2505600
+{
+}
+
+message MSG_GateZ_NINETEST_CLICK_GRID 0x2505601
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_NINETEST_SCORE_REWARD 0x2505602
+{
+	int32 RewardId = 1;
+}
+
+message MSG_GateZ_NINETEST_RESET 0x2505603
+{
+	bool Free = 1;
+}
+
+// =====================================================================
+// ============================= 仓库   0x2505610 - 0x2505619
+// =====================================================================
+message MSG_GateZ_GET_WAREHOUSE_CURRENCIES 0x2505610
+{
+	int32 CurrencyType = 1;
+}
+
+message MSG_GateZ_SHOW_WAREHOUSE_ITEMS 0x2505611
+{
+	int32 Type = 1;
+	int32 Page = 2;
+}
+
+message MSG_GateZ_BATCH_GET_WAREHOUSE_ITEMS 0x2505612
+{
+	int32 Type = 1;
+}
+
+// =====================================================================
+// ============================= 钻石返利   0x2505661 - 0x2505665
+// =====================================================================
+message MSG_GateZ_GET_DIAMOND_REBATE_REWARDS 0x2505661
+{
+	int32 Id = 1;
+}
+
+// =====================================================================
+// ============================= XuanBox 玄天宝箱   0x2505670 - 0x2505679
+// =====================================================================
+message MSG_GateZ_XUANBOX_GET_INFO 0x2505670
+{
+}
+
+message MSG_GateZ_XUANBOX_RANDOM 0x2505671
+{
+	int32 Num = 1;
+}
+
+message MSG_GateZ_XUANBOX_REWARD 0x2505672
+{
+	int32 Id = 1;
+}
+
+// =====================================================================
+// ============================= WishLantern 九笼祈愿   0x2505680 - 0x2505689
+// =====================================================================
+message MSG_GateZ_WISH_LANTERN_SELECT_REWARD 0x2505680
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_WISH_LANTERN_LIGHT 0x2505681
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_WISH_LANTERN_RESET 0x2505682
+{
+}
+
+// =====================================================================
+// ============================= 学院   0x2505620 - 0x2505649
+// =====================================================================
+//加入学院
+message MSG_GateZ_ENTER_SCHOOL 0x2505620
+{
+	int32 SchoolId = 1;
+}
+
+
+//推出学院
+message MSG_GateZ_LEAVE_SCHOOL 0x2505621
+{
+}
+
+//学院任务完成奖励
+message MSG_GateZ_GET_SCHOOLTASK_FINISH_REWARD 0x2505622
+{
+	bool GetAll = 1;
+	int32 TaskId = 2;
+}
+
+//学院任务箱子奖励
+message MSG_GateZ_GET_SCHOOLTASK_BOX_REWARD 0x2505623
+{
+	int32 RewardType = 1;
+	int32 Index = 2;
+}
+
+message MSG_GateZ_SCHOOL_POOL_USE_ITEM 0x2505630
+{
+	int32 ItemId = 1;
+}
+
+message MSG_GateZ_SCHOOL_POOL_LEVEL_UP 0x2505631
+{
+}
+
+message MSG_GateZ_ANSWER_QUESTION_START 0x2505632
+{
+	int32 Type = 1;
+}
+
+message MSG_GateZ_ANSWER_QUESTION_SUBMIT 0x2505633
+{
+	int32 Type = 1;
+	int32 QuestionNum = 2;
+	int32 AnswerNum = 3;
+	bool IsEnd = 4;
+}
+
+// =====================================================================
+// ============================= Shrekland 史莱克乐园   0x2505690 - 0x2505699
+// =====================================================================
+message MSG_GateZ_SHREKLAND_USE_ROULETTE 0x2505690
+{
+	int32 Type = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_SHREKLAND_REFRESH_REWARDS 0x2505691
+{
+}
+
+message MSG_GateZ_SHREKLAND_GET_SCORE_REWARD 0x2505692
+{
+	int32 RewardId = 1;
+}
+
+// ============================================================
+// ============================ DevilTraining 魔鬼训练 0x2505700 - 0x2505709
+// ============================================================
+
+message MSG_GateZ_GET_DEVIL_TRAINING_INFO 0x2505700
+{
+}
+
+message MSG_GateZ_GET_DEVIL_TRAINING_REWARD 0x2505701
+{
+	int32 Id = 1;
+	bool IsConsecutive = 2;
+	bool UseDiamond = 3;
+	int32 Period = 4;
+}
+
+message MSG_GateZ_BUY_DEVIL_TRAINING_ITEM 0x2505702
+{
+	int32 Id = 1;
+	int32 Num = 2;
+}
+
+message MSG_GateZ_GET_DEVIL_TRAINING_POINT_REWARD 0x2505703
+{
+	int32 Id = 1;
+	int32 Period = 2;
+}
+
+message MSG_GateZ_CHANGE_DEVIL_TRAINING_BUFF 0x2505704
+{
+	int32 Id = 1;
+}
+
+// ============================================================
+// ============================ SpaceTimeTower 时空塔 0x2505711 - 0x2505730
+// ============================================================
+message MSG_GateZ_SPACE_TIME_JOIN_TEAM 0x2505711
+{
+	int32 Index = 1;
+}
+
+message MSG_GateZ_SPACE_TIME_QUIT_TEAM 0x2505712
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GateZ_SPACETIME_HERO_STEPUP 0x2505714
+{
+	repeated int32 IndexList = 1;
+}
+
+// 客户端手动刷新卡池
+message MSG_GateZ_SPACETIME_REFRESH_CARD_POOL 0x2505715
+{
+}
+
+message MSG_GateZ_UPDATE_SPACETIME_HERO_QUEUE 0x2505716
+{
+    repeated HERO_DEFENSIVE_DATA HeroDefInfos = 1;
+}
+
+message MSG_GateZ_SPACETIME_EXECUTE_EVENT 0x2505717
+{
+	int32 Type = 1;
+	int32 Param = 2;
+	repeated int32 ArrParam = 3; //动态参数
+}
+
+// 客户端请求领取阶段奖励
+message MSG_GateZ_SPACETIME_GET_STAGE_AWARD 0x2505718
+{
+    int32 Page = 1; //页签 （好比5个一组）
+}
+
+message MSG_GateZ_SPACETIME_RESET 0x2505719
+{
+}
+
+message MSG_GateZ_SELECT_GUIDESOUL_ITEM 0x2505720
+{
+    int32 ItemId = 1;
+}
+
+message MSG_GateZ_SPACETIME_ENTER_NEXTLEVEL 0x2505721
+{
+}
+
+message MSG_GateZ_SPACETIME_BEAST_SETTLEMENT 0x2505722
+{
+}
+
+message MSG_GateZ_SPACETIME_HOUSE_RANDOM_PARAM 0x2505723
+{
+}
+
+message MSG_GateZ_ENTER_SPACETIME_TOWER 0x2505724
+{
+}
+
+message MSG_GateZ_SPACETIME_GET_PAST_REWARDS 0x2505725
+{
+}
+
+// ============================================================
+// ============================ DomainBenediction 神域赐福 0x2505731 - 0x2505740
+// ============================================================
+//领取积分奖励（阶段奖励）
+message MSG_GateZ_DOMAIN_BENEDICTION_GET_STAGE_AWARD 0x2505732
+{
+    int32 Id = 1; //表id
+}
+
+//领取祈愿币奖励
+message MSG_GateZ_DOMAIN_BENEDICTION_GET_BASE_CURRENCY_AWARD 0x2505733
+{
+}
+
+//进行祈福操作
+message MSG_GateZ_DOMAIN_BENEDICTION_PRAY_OPERATION 0x2505734
+{
+}
+
+//进行抽取操作
+message MSG_GateZ_DOMAIN_BENEDICTION_DRAW_OPERATION 0x2505735
+{
+    int32 Id = 1; //表id (抽取类型)
+}
+
+// ============================================================
+// ============================ GrowthPath成长之路 0x2505741 - 0x2505750
+// ============================================================
+//成长之路领取任务奖励
+message MSG_GateZ_GROWTH_PATH_TASK_REWARD 0x2505741
+{
+    int32 TaskId = 1;
+}
+
+//成长之路领取积分奖励
+message MSG_GateZ_GROWTH_PATH_TOTAL_REWARD 0x2505742
+{
+	int32 Index = 1;
+}
+
+// ============================================================
+// ============================ DriftExplore漂流探宝 0x2505751 - 0x2505760
+// ============================================================
+//漂流探宝领取任务奖励
+message MSG_GateZ_DRIFT_EXPLORE_TASK_REWARD 0x2505751
+{
+    int32 TaskId = 1;
+}
+
+//漂流探宝领取最终奖励
+message MSG_GateZ_DRIFT_EXPLORE_REWARD 0x2505752
+{
+}

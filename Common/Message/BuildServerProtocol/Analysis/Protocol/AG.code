@@ -1,0 +1,83 @@
+syntax="proto3";
+package Message.Analysis.Protocol.AG;
+//package Message.Analysis.Protocol AG 0xD300000;
+
+// =================================================
+// ============================= Analysis-> Global
+// =================================================
+
+message AG_ITEM_INFO
+{
+	int32 uid = 1;
+	string time = 2;
+	int32 level = 3;
+	string way = 4;
+	string channel = 5;
+	string type = 6;
+	int32 currNum = 7;
+	int32 changeNum = 8;
+	string modelId = 9;
+	string extraparam = 10;
+}
+
+message MSG_AG_ITEM_PRODUCE 0xD300001
+{
+	repeated AG_ITEM_INFO ItemList = 1;
+	bool IsLast = 2;
+	int32 page = 3;
+	int32 uid = 4;
+}
+
+message MSG_AG_ITEM_CONSUME 0xD300002
+{
+	repeated AG_ITEM_INFO ItemList = 1;
+	bool IsLast = 2;
+	int32 page = 3;
+	int32 uid = 4;
+}
+
+message MSG_AG_CURRENCY_PRODUCE 0xD300003
+{
+	repeated AG_ITEM_INFO ItemList = 1;
+	bool IsLast = 2;
+	int32 page = 3;
+	int32 uid = 4;
+}
+
+message MSG_AG_CURRENCY_CONSUME 0xD300004
+{
+	repeated AG_ITEM_INFO ItemList = 1;
+	bool IsLast = 2;
+	int32 page = 3;
+	int32 uid = 4;
+}
+
+message MSG_AG_LOGINORLOGOUT  0xD300005
+{
+	repeated AG_LOGIN_LOGOUT_INFO ItemList = 1;
+	bool IsLast = 2;
+	int32 page = 3;
+	int32 uid = 4;
+}
+
+message AG_LOGIN_LOGOUT_INFO
+{
+	int32 uid = 1;
+	string accountId = 2;
+	string name = 3;
+	string serverId = 4;
+	int32 level = 5;
+	string channel = 6;
+	string time = 7;
+	bool isLogin = 8;
+	string ip = 9;
+	int32 exp = 10;
+	int32 diamond = 11;
+	int32 gold = 12;
+}
+
+message MSG_AG_COMMAND_RESULT 0xD300006
+{
+	repeated string info = 1;
+	bool success = 2;
+}

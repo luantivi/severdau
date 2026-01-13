@@ -1,0 +1,24 @@
+syntax="proto3";
+
+package Message.Gate.Protocol.GateB;
+// GateB 0x2700000;
+
+// =================================================
+// =============================  Gate ->Barrack ===
+// =================================================
+
+message MSG_GateB_FPS_INFO 0x2700003
+{
+	 int32 mainId = 1;
+	 int32 gateId = 2;
+	 int32 fps = 3;
+	 int32 clientCount = 4;
+	 int32 sleepTime = 5;
+	 int32 inGameCount = 6;
+}
+
+message MSG_GateB_GATE_IP_INFO 0x2700004
+{
+	 string IP = 1;
+	 string Port = 2;
+}

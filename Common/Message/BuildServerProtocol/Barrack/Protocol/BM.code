@@ -1,0 +1,45 @@
+syntax="proto3";
+
+package Message.Barrack.Protocol.BM;
+// BM 0x07400000;
+
+// =================================================
+// ============================= Barrack to manager
+// =================================================
+
+message MSG_BM_HEART_BEAT 0x7400001
+{
+	 int32 mainId = 1;
+}
+
+message MSG_BM_NOTIFY_ADDICTION_INFO 0x7400003
+{
+	int32 serverTime = 1;
+	string accountId = 2;
+	int32 accountUid = 3;
+	bool removeUnderAge = 4;
+}
+
+message MSG_BM_NOTIFY_SERVER_STATE_INFO 0x7400004
+{
+	int32 InGameCount = 1;
+	int32 ServerCount = 2;
+}
+
+message MSG_BM_GET_RUNAWA_TYPE 0x7400105
+{
+	 int32 Uid = 1;
+	 int32 RunAwayType = 2;
+	string InterveneId = 3;
+	string DataBox = 4;
+}
+
+message MSG_BM_GET_SDK_GIFT 0x7400106
+{
+	 int32 Uid = 1;
+	 int32 ActionId = 2;
+	 int32 SdkActionType = 3;
+	 int32 Param = 4;
+	 int32 GiftId = 5;
+	 string DataBox = 6;
+}

@@ -1,0 +1,98 @@
+syntax="proto3";
+package Message.Global.Protocol.GB;
+//module Server.Global.Protocol GB 0x3700000;
+
+// =================================================
+// ============================= Global-> Barrack
+// =================================================
+
+message MSG_GB_SHUTDOWN 0x3700002
+{
+}
+
+message MSG_GB_SET_FPS 0x3700003
+{
+	 double FPS=1;
+}
+
+message MSG_GB_FPS_INFO 0x3700004
+{
+	 double FPS=1;
+}
+
+message MSG_GB_REFRESH_ANNOUNCEMENT 0x3700005
+{
+}
+
+message MSG_GB_CHECK_AUTH 0x3700006
+{
+	 bool check = 1;
+}
+
+message MSG_GB_BLACKLIST_RELOAD 0x3700008
+{
+}
+
+message MSG_GB_VERSION_RELOAD 0x3700009
+{
+}
+
+message MSG_GB_RECOMMEND_SERVERS 0x3700010
+{
+	repeated int32 servers = 1;
+}
+
+message MSG_GB_ALL_GATE_INFO 0x3700011
+{
+}
+
+message MSG_GB_SHUTDOWN_GATE 0x3700012
+{
+	 int32 gateId = 1;
+}
+
+message MSG_GB_WHITE_LIST 0x3700013
+{
+	 bool open = 1;
+}
+
+message MSG_GB_UPDATE_XML  0x3700014
+{
+	int32 Type = 1;
+}
+
+message MSG_GB_UPDATE_LINEUP_SERVER  0x3700015
+{
+	repeated int32 servers = 1;
+}
+
+message MSG_GB_UPDATE_RECOMMEND_SERVER  0x3700016
+{
+	repeated int32 servers = 1;
+}
+
+message MSG_GB_UPDATE_NEW_SERVER  0x3700017
+{
+	repeated int32 servers = 1;
+	int32 page = 2;
+}
+
+message MSG_GB_GET_SERVER_STATE  0x3700018
+{
+	int32 uid = 1;
+	int32 page = 2;
+	int32 pageCount = 3;
+	int32 serverBegin = 4;
+	int32 serverEnd = 5;
+}
+
+message MSG_GB_SET_SERVER_STATE  0x3700019
+{
+	int32 uid = 1;
+	int32 Open = 2;//新开服务器Id
+	int32 Recommend = 3;//推荐服务器Id
+	int32 Mintain = 4;//维护服务器Id
+	int32 New = 5;//新服务器Id
+	bool MaintainAll = 6;
+	bool CancelMaintainAll = 7;
+}

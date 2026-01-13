@@ -1,0 +1,7 @@
+{
+  "dbConfig": {
+    "uri": "mongodb://webUser:ruaf001@192.168.30.245:21011/yyzj",
+    "options": { "useMongoClient": true,
+      "autoIndex": false   }
+  }
+}

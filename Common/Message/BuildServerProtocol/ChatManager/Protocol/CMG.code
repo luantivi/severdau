@@ -1,0 +1,31 @@
+syntax="proto3";
+
+package Message.ChatManager.Protocol.CMG;
+// CMG 0xA300000;
+
+// =================================================
+// =============================  Gate -> Global ===
+// =================================================
+
+//message MSG_CMG_WORLD_CHAT_INFO 0xA300003
+//{
+//	repeated MSG_CMG_ROOM_INFO List = 1;
+//}
+
+//message MSG_CMG_NEARBY_CHAT_INFO 0xA300004
+//{
+//	repeated MSG_CMG_NEARBY_ROOM_INFO List = 1;
+//}
+
+//message MSG_CMG_ROOM_INFO 0xA300005
+//{
+//	 int32 Id = 1;
+//	 int32 Count = 2;
+//}
+
+//message MSG_CMG_NEARBY_ROOM_INFO 0xA300006
+//{
+//	 string Id = 1;
+//	 int32 RoomCount = 2;
+//	 int32 PlayerCount = 3;
+//}

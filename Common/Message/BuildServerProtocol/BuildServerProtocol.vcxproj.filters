@@ -1,0 +1,250 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Barrack">
+      <UniqueIdentifier>{62d201f6-31e9-4434-b886-64120b2cbd16}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Barrack\Protocol">
+      <UniqueIdentifier>{bfe63f71-6e2b-4bd2-8e46-e5a039ad0564}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Global">
+      <UniqueIdentifier>{b3df50cf-fb6f-454a-a3dc-569794f5c1a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Global\Protocol">
+      <UniqueIdentifier>{349cb39b-8bc6-41a7-abe2-10ca41298994}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Manager">
+      <UniqueIdentifier>{75914830-acdf-4a7b-b8f4-3817714fe1a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Manager\Protocol">
+      <UniqueIdentifier>{1b3a3352-efe0-404c-b3ea-641c778ef1c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Relation">
+      <UniqueIdentifier>{bd4adcb4-8314-4de4-aecf-e404b5af6ff0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Relation\Protocol">
+      <UniqueIdentifier>{30146e35-d8f9-45b8-b1d5-6deaaee55425}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gate">
+      <UniqueIdentifier>{c2176e7e-d61e-45d9-9fdf-ab095f72437f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Gate\Protocol">
+      <UniqueIdentifier>{9c4b6188-245a-492c-834c-041bc43f4dd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BattleManager">
+      <UniqueIdentifier>{a17e55d8-703f-464d-9234-2e7dd58bfa7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="BattleManager\Protocol">
+      <UniqueIdentifier>{bb618dee-0fc1-4341-89f1-aa4b2b9f04b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Battle">
+      <UniqueIdentifier>{c7d98c68-41eb-40e7-b05c-974bea57929c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Battle\Protocol">
+      <UniqueIdentifier>{fc325118-e8b8-44f6-84ba-8de2ffe3f0c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Zone">
+      <UniqueIdentifier>{f5b146fa-1c46-474d-bf32-f21c02de7da9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Zone\Protocol">
+      <UniqueIdentifier>{a8ec67e0-a7c4-4a53-9501-b3860c00a324}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ChatManager">
+      <UniqueIdentifier>{99d04218-18a1-4e89-9c9e-b4f958f89261}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ChatManager\Protocol">
+      <UniqueIdentifier>{09306b0d-f28a-4825-8647-3cd53346ec3c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{e7f76dfb-018e-43ee-9ce2-3c523885f8df}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared\Protocol">
+      <UniqueIdentifier>{03b30fd6-4f93-4894-801a-4a57fc80ce91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="IdGenerator">
+      <UniqueIdentifier>{264105b6-db13-4deb-ac88-9e9cf1ea1631}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Corss">
+      <UniqueIdentifier>{db230bdd-e610-4ad7-a3ab-1a04a3ed7953}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Corss\Protocol">
+      <UniqueIdentifier>{8b3e2e55-8bfd-422b-b487-93c1dabfb688}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Analysis">
+      <UniqueIdentifier>{50a18d4f-418f-4b18-acab-fb67661db992}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Analysis\Protocol">
+      <UniqueIdentifier>{762c7b5b-cc75-4be5-8276-dd43e9208596}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pay">
+      <UniqueIdentifier>{598f12eb-377e-4ee6-8718-df351883899a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Pay\Protocol">
+      <UniqueIdentifier>{ed63132b-2b29-4e76-91c3-d8115fb0381f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GB.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MZ.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RZ.code">
+      <Filter>Relation\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GM.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Barrack\Protocol\BM.code">
+      <Filter>Barrack\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MR.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GR.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GZ.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GBM.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="BattleManager\Protocol\BMZ.code">
+      <Filter>BattleManager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Battle\Protocol\BattleZ.code">
+      <Filter>Battle\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Battle\Protocol\BattleBM.code">
+      <Filter>Battle\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Battle\Protocol\BattleG.code">
+      <Filter>Battle\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GBattle.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="BattleManager\Protocol\BMBattle.code">
+      <Filter>BattleManager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="BattleManager\Protocol\BMG.code">
+      <Filter>BattleManager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZBM.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZGate.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MB.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Barrack\Protocol\BGate.code">
+      <Filter>Barrack\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Barrack\Protocol\BG.code">
+      <Filter>Barrack\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateB.code">
+      <Filter>Gate\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateG.code">
+      <Filter>Gate\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GGate.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MG.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MGate.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RM.code">
+      <Filter>Relation\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RG.code">
+      <Filter>Relation\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZBattle.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZG.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZM.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZR.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateZ.code">
+      <Filter>Gate\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateM.code">
+      <Filter>Gate\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="ChatManager\Protocol\CMGate.code">
+      <Filter>ChatManager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateCM.code">
+      <Filter>Gate\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GCM.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="ChatManager\Protocol\CMG.code">
+      <Filter>ChatManager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MM.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RR.code">
+      <Filter>Relation\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Shared\Protocol\Shared.code">
+      <Filter>Shared\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="IdGenerator\Id.code">
+      <Filter>IdGenerator</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Corss\Protocol\CorssR.code">
+      <Filter>Corss\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RC.code">
+      <Filter>Relation\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Corss\Protocol\CorssG.code">
+      <Filter>Corss\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZA.code">
+      <Filter>Zone\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Analysis\Protocol\AZ.code">
+      <Filter>Analysis\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GA.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GCross.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Pay\Protocol\PM.code">
+      <Filter>Pay\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GP.code">
+      <Filter>Global\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MP.code">
+      <Filter>Manager\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Pay\Protocol\PG.code">
+      <Filter>Pay\Protocol</Filter>
+    </CustomBuild>
+    <CustomBuild Include="Analysis\Protocol\AG.code">
+      <Filter>Analysis\Protocol</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

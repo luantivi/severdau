@@ -1,0 +1,17 @@
+syntax="proto3";
+package Message.Msg;
+
+message MSG_Get_Register
+{
+}
+
+message MSG_Register
+{
+	int32 RobotGroupId = 1;
+}
+
+message MSG_Command
+{
+	string commond = 1;
+}
+

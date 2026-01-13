@@ -1,0 +1,479 @@
+syntax="proto3";
+package Message.Manager.Protocol.MG;
+//module Server.Manager.Protocol MG 0x4300000;
+
+// =================================================
+// ============================= Manager to Global
+// =================================================
+
+message MSG_MG_MAIN_SERVER_STATE 0x4300002
+{
+	 int32 mainId = 1;
+	 int32 state = 2;
+}
+
+message MSG_MG_COMMAND_RESULT 0x4300003
+{
+	 repeated string Info = 1;
+	 bool Success = 2;
+}
+
+message MSG_MG_CHARACTER_LIST 0x4300005
+{
+	message CharSimpleInfo
+	{
+		 int32 uid = 1;
+		 string name = 2;
+		 int32 level = 3;
+	}
+	 int32 customUid = 1;
+	repeated CharSimpleInfo list = 2;
+}
+
+message MSG_MG_ALARM_NOTIFY 0x4300006
+{
+	 int32 type = 1;
+	 int32 main = 2;
+	 int32 sub = 3;
+	 string time = 4;
+	 string content = 5;
+}
+
+message MSG_MG_CHARACTER_INFO 0x4300007
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 string name = 3;
+	 int32 level = 4;
+	 int32 prestige = 5;
+	 int32 vip = 6;
+	 int32 sex = 7;
+	 int32 power = 8;
+	 string timeCreated = 9;
+	 int32 camp = 10;
+	 string job = 11;
+	 int32 gold = 12;
+	 int32 usedDiamond = 13;
+	 int32 diamond = 14;
+	 string family = 15;
+	 string lastLoginTime = 16;
+}
+
+message MSG_MG_CUSTOM_RESULT 0x4300008
+{
+	 int32 CustomUid = 1;
+	 int32 Result = 2;
+}
+
+
+message MSG_MG_BAG 0x4300009
+{
+	message Item 
+	{
+		 uint64 itemId = 1;
+		 int32 itemType = 2;
+		 int32 num = 3;
+	}
+	repeated Item list = 1;
+	 int32 customUid = 2;
+}
+
+message MSG_MG_ORDER_STATE 0x4300010
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 string orderId = 3;
+	 string time = 4;
+	 int32 money = 5;
+	 int32 state = 6;
+	 int32 productId = 7;
+}
+
+message MSG_MG_ACCOUNT_ID 0x4300011
+{
+	 int32 customUid = 1;
+	 int32 accountId = 2;
+}
+
+message MSG_MG_CAN_RECEIVE_CHANNEL_TASK 0x4300012
+{
+	 int32 resIndex = 1;
+	 int32 errCode = 2;
+	 string errMsg = 3;
+}
+
+//message MSG_MG_RECEIVE_CHANNEL_TASK 0x4300013
+//{
+//	 int32 resIndex = 1;
+//	 int32 errCode = 2;
+//	 string errMsg = 3;
+//}
+
+message MSG_MG_HK_USER_INFO 0x4300014
+{
+	message UserInfo
+	{
+		 int32 uid = 1;
+		 string name = 2;
+		 int32 level = 3;
+		 int32 power = 4;
+		 int32 gold = 5;
+		 int32 diamond = 6;
+	}
+	 int32 resIndex = 1;
+	 int32 errCode = 2;
+	repeated UserInfo userList = 3;
+}
+
+message MSG_MG_ARENA_INFO 0x4300015
+{
+	 int32 uid = 1;
+	 int32 rank = 2;
+	 int32 yesterdayRank = 3;
+	 int32 highestRank = 4;
+	 string name = 5;
+	 int32 customUid = 6;
+}
+
+
+message MSG_MG_FAMILY_INFO 0x4300016
+{
+	message FAMILY_DUNGEON
+	{
+		 int32 dungeonId = 1;
+		 int32 maxHp = 2;
+		 int32 curHp = 3;
+	} 
+	message FAMILY_MEMBER 
+	{
+		 int32 uid = 1;
+		 string name = 2;
+		 string title = 3;
+	}
+	 int32 customUid = 1;
+	 string familyName = 2;
+	 int32 rank = 3;
+	 int32 contribution = 4;
+	 int32 level = 5;
+	repeated FAMILY_MEMBER memberList = 6;
+	repeated FAMILY_DUNGEON dungeonList = 7;
+}
+
+message MSG_MG_SERVER_INFO 0x4300017
+{
+	message ZONE_INFO
+	{
+		 int32 subId = 1;
+		 uint64 memory = 2;
+		 int32 frame = 3;
+		 int32 sleep = 4;
+		 int32 onlineCount = 5;
+		 int32 mapCount = 6;
+		 int32 dungeonCount = 7;
+
+	}
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 bool managerOn = 3;
+	 bool relationOn = 4;
+	 int32 totalCount = 5;
+	repeated ZONE_INFO zoneList = 6;
+}
+
+message MSG_MG_GIFT_CODE 0x4300018
+{
+	 int32 customUid = 1;
+	 bool received = 2;
+}
+
+message MSG_MG_GAME_COUNTER 0x4300019
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 string name = 3;
+	 int32 coinDungeonCount = 4;
+	 int32 expDungeonCount = 5;
+	 int32 treasureDunegonCount = 6;
+	 int32 teamNormalDungeonCount1 = 7;
+	 int32 teamNormalDunegonCount2 = 8;
+	 int32 teamNormalDunegonCount3 = 9;
+	 int32 teamGuardDungeonCount = 10;
+	 int32 teamBossDungeonCount = 11;
+	 int32 pveExpTime = 12;
+	 int32 pvpExp = 13;
+	 int32 pvpExpTime = 14;
+	 int32 familyBossCount = 15;
+	 int32 weekDiamondObtainFreq = 16;
+	 int32 diamondObtainFreq = 17;
+	 int32 challengeNumber = 18;
+}
+
+message MSG_MG_CHANGE_FAMILY_NAME 0x4300020
+{
+	 int32 result = 1;
+	 int32 customUid = 2;
+	 string oldFamilyName = 3;
+	 string newFamilyName = 4;
+}
+
+message MSG_MG_CHAR_ALL_INFO 0x4300021
+{
+	message FAMILY_PRACTISE
+	{
+		 int32 id = 1;
+		 int32 level = 2;
+	}
+	 int32 uid = 1;
+	 string name = 2;
+	 string accountName = 3;
+	 string job = 4;
+	 int32 level = 5;
+	 int32 customUid = 6;
+	 bool isOnline = 7;
+}
+
+message MSG_MG_ITEM_TYPE_LIST 0x4300022
+{
+	message ITEM_INFO 
+	{
+		 uint64 itemUid = 1;
+		 int32 num = 2;
+	}
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 int32 itemType = 3;
+	repeated ITEM_INFO itemList = 4;
+	 string itemName = 5;
+}
+
+
+message MSG_MG_PET_TYPE_LIST 0x4300023
+{
+	message PET_INFO 
+	{
+		 uint64 petUid = 1;
+		 int32 num = 2;
+		 string petName = 3;
+	}
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 int32 petType = 3;
+	repeated PET_INFO petList = 4;
+	 string petName = 5;
+}
+
+message MSG_MG_PET_MOUNT_LIST 0x4300024
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	repeated int32 petMountList = 3;
+	repeated string petMountNameList = 4;
+	 int32  curPetMount = 5;
+	 string curPetMountName = 6;
+}
+
+message MSG_MG_DELETE_PET 0x4300025
+{
+	 int32 uid = 1;
+	 int32 customUid = 2;
+	 uint64 petUid = 3;
+}
+
+message MSG_MG_DELETE_PET_MOUNT 0x4300026
+{
+	 int32 uid = 1;
+	 int32 customUid = 2;
+	 int32 petMountType = 3;
+}
+
+message MSG_MG_EQUIP_LIST 0x4300027
+{
+	message EquipInfo
+	{
+		 int32 itemType = 1;
+		 int32 strengthLevel = 2;
+		 int32 starLevel = 3;
+		 string mosaics = 4;
+		 string vipMosaics = 5;
+		 string name = 6;
+	}
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	repeated EquipInfo equipList = 3;
+}
+
+message MSG_MG_PET_LIST 0x4300028
+{
+	message PET_INFO
+	{
+		 int32 petType = 1;
+		 uint64 exp = 2;
+		 int32 level = 3;
+		 int32 starLevel = 4;
+		 string name = 5;
+	}
+	 int32 uid = 1;
+	 int32 customUid = 2;
+	repeated PET_INFO petList = 3;
+}
+
+message MSG_MG_PET_MOUNT_STRENGTH 0x4300029
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 int32 exp = 3;
+	 int32 level = 4;
+	 int32 petMountStarLevel = 5;
+}
+
+message MSG_MG_DELETE_ITEM 0x4300030
+{
+	 int32 customUid = 1;
+	 uint64 itemUid = 2;
+}
+
+message MSG_MG_DELETE_CHAR 0x4300031
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+}
+
+message MSG_MG_CHARACTER_LIST_BY_ACCOUNT_NAME 0x4300032
+{
+	message CHARACTER_INFO 
+	{
+		 int32 uid = 1;
+		 string name = 2;
+	}
+	 int32 customUid = 1;
+	 string accountName = 2;
+	repeated CHARACTER_INFO characterList = 3;
+}
+
+message MSG_MG_ORDER_LIST 0x4300033
+{
+	int32 customUid = 1;
+	int32 page = 2;
+	repeated ORDER_INFO orderList = 3;
+	int32 dataCount = 4;
+}
+
+message ORDER_INFO 
+{
+	string orderId = 1;
+	float money = 2;
+	string time = 3;
+	int32 state = 4;
+	int32 procductId = 5;
+	string productIdName = 6;
+	string rechargeWay = 7;
+	string orderInfo = 8;
+	int32 getState = 9;
+}
+
+message MSG_MG_SPEC_ITEM 0x4300034
+{
+	 int32 customUid = 1;
+	 uint64 itemUid = 2;
+	 int32 strengthLevel = 3;
+	 int32 starLevel = 4;
+	 string mosaics = 5;
+	 string vipMosaics = 6;
+	 int32 ownerUid = 7;
+	 int32 itemType = 8;
+}
+
+message MSG_MG_SPEC_PET 0x4300035
+{
+	 int32 customUid = 1;
+	 uint64 petUid = 2;
+	 int32 ownerUid = 3;
+	 uint64 exp = 4;
+	 int32 level = 5;
+	 int32 starLevel = 6;
+	 int32 petType = 7;
+}
+
+message MSG_MG_TIP_OFF_INFO 0x4300036
+{
+	int32 CustomUid = 1;
+	repeated TIP_OFF_INFO List = 2;
+	int32 CurPage = 3;
+	int32 TotalCount = 4;
+}
+
+message TIP_OFF_INFO
+{
+	int32 Id = 1;
+	int32 ServerId = 2;
+	string Name = 3;
+	int32 DestUid = 4;
+	string DestName = 5;
+	int32 Type = 6;
+	string Content = 7;
+	string Description = 8;
+	string Time = 9;
+}
+
+message MSG_MG_IGNORE_TIP_OFF 0x4300037
+{
+	int32 CustomUid = 1;
+}
+
+message MSG_MG_GET_ITEM_INFO 0x4300038
+{
+	int32 UserId = 1;
+	int32 RewardType = 2;
+	repeated MSG_MG_ITEM_INFO ItemList = 3;
+}
+
+message MSG_MG_ITEM_INFO
+{
+	uint64 ItemUid = 1;
+	string ItemName = 2;
+	int32 ItemId = 3;
+	int32 Num = 4;
+
+	int32 Year = 5;
+	int32 MainNature = 6;
+	int32 SpecNature1 = 7;
+	int32 SpecNature2 = 8;
+	int32 SpecNature3 = 9;
+	int32 SpecNature4 = 10;
+	int32 Level = 11;
+	int32 ItemType = 12;
+}
+
+message MSG_MG_DEL_ITEM_NUM 0x4300039
+{
+	int32 Result = 1;
+	uint64 ItemUid = 2;
+	int32 ItemId = 3;
+	int32 Num = 4;
+}
+
+message MSG_MG_DEL_ACTIVITY_PROGRESS  0x4300040
+{
+	int32 Result = 1;
+	int32 ActivityType = 2;
+	int32 CurNum = 3;
+}
+
+// =================================================
+// ================ select http commond ============
+// =================================================
+
+message MSG_MG_RoleInfo 0x4301001
+{
+	int32 errorCode = 1;
+	int32 sessionUid = 2;
+
+	string roleName = 3;
+	int32 roleLevel = 4;
+	string account = 5;
+	int32 roleId = 6;
+	string lastLoginTime = 7;
+	int32 vipLevel = 8;
+	int32 rechargeSum = 9;
+	string partnerId = 10;
+}

@@ -1,0 +1,23 @@
+{
+  "PHOTO_MAX_SIZE": 1048576,
+  "TOKEN":"7M664F6AR96XYI",
+  "USER_TOKEN":"H13bE3P9898ABE33",
+  "SHOT_PHOTO_HEIGHT":"240",
+  "SHOT_PHOTO_WEIGHT":"240",
+  "PHOTO_BASE_DIR":"./public/photo/",
+  "RADIO_BASE_DIR":"./public/radio/",
+  "PHOTO_BACKUP_BASE_DIR":"./public/photoBackUp/",
+  "PHOTO_SHORT_PREFIX":"/short/short_",
+  "PHOTO_TOOL":"ImageMagick",
+  "FACE_BASE_DIR":"./public/face/",
+  "GAME_VIDEO_BASE_DIR":"./public/gameVideo/",
+  "SOUND_BASE_DIR":"./public/sound/",
+  "RECOMMEND_BASE_DIR":"./public/recommendVideo/",
+  "ANNOUNCEMENT_BASE_DIR":"./public/announcement/",
+  "RADIOCASTER_BASE_DIR":"./public/radioCaster/",
+  "GATELIST_BASE_DIR":"./public/gateList/",
+  "GATE_FILE_NAME":"GateList.xml",
+  "CrossBattleVideo":0,
+  "SinlgeRecommend":1,
+  "TeamRecommend":2
+}

@@ -1,0 +1,72 @@
+syntax="proto3";
+package Message.Global.Protocol.GR;
+//module Server.Global.Protocol GR 0x3600000;
+
+// =================================================
+// ============================= Global / Relation
+// =================================================
+
+
+message MSG_GR_MANAGER_INFO 0x3600002
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 relationPort = 3;
+}
+
+message MSG_GR_SHUTDOWN 0x3600003
+{
+}
+
+message MSG_GR_RELATION_INFO 0x3600100
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 relationPort = 3;
+	 bool WatchDog =4;
+}
+
+// =================================================
+// ============================= GM
+// =================================================
+
+message MSG_GR_SPEC_EMAIL 0x3601010
+{
+	 int32 customUid = 1;
+	 int32 serverId = 2;
+	 int32 uid = 3;
+	 string title = 4;
+	 string content = 5;
+	 string reward = 6;
+	 string senderName = 7;
+	 int32 saveTime = 8;
+}
+
+message MSG_GR_SEND_MAIL 0x3601015
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 int32 mailId = 3;
+	 string reward = 4;
+}
+
+message MSG_GR_SEND_ITEM 0x3601020
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 string item = 3;
+}
+
+message MSG_GR_WELFARE_SEND_MAIL 0x3601021
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 int32 mailId = 3;
+	 string reward = 4;
+}
+
+//ºÍ·þ·¢½±Àø
+message MSG_GR_MERGE_SERVE_REWARD 0x3601022
+{
+	 int32 serverId = 2;
+}

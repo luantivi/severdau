@@ -1,0 +1,58 @@
+syntax="proto3";
+package Message.Manager.Protocol.MB;
+//module Server.Manager.Protocol MB 0x4700000;
+
+// =================================================
+// ============================= Manager to Barrack
+// =================================================
+
+message MSG_MB_BLACK_IP 0x4700003
+{
+	 string ip = 1;
+}
+
+
+message MSG_MB_NOTIFY_LOGOUT 0x4700004
+{
+    int32 serverTime = 1;
+	string accountId = 2;
+	int32 addictionType = 3;
+}
+
+message MSG_MB_CHARACTER_COUNT 0x4700005
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+	 int32 RegistCount = 3;
+	 int32 OnlineCount = 4;
+}
+
+message MSG_MB_UPDATE_CHARACTER_INFO 0x4700006
+{
+	int32 uid  = 1;
+	string accountId = 2;
+	string Channel = 3;
+	int32 Level  = 4;
+	int32 HeroId  = 5;
+	int32 GodType  = 6;
+	int32 SourceMain  = 7;
+	string Name  = 8;
+}
+
+message MSG_MB_GET_RUNAWA_TYPE 0x4700105
+{
+	int32 Uid = 1;
+	string Account = 2;
+	string ServerId = 3;
+	int32 GameId = 4;
+}
+
+message MSG_MB_GET_SDK_GIFT 0x4700106
+{
+	 int32 Uid = 1;
+	 int32 ActionId = 2;
+	 int32 SdkActionType = 3;
+	 int32 Param = 4;
+	 string Account = 5;
+	 int32 ServerId = 6;
+}

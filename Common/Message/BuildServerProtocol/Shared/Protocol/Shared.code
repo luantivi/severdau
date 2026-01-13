@@ -1,0 +1,49 @@
+syntax="proto3";
+package Message.Shared.Protocol.Shared;
+//module Server.Shared.Protocol Shared 0xB000000;
+
+// =================================================
+// ============================= Server 集群通用协议
+// =================================================
+
+message MSG_SERVER_BASE_INFO 0xB000001
+{
+	 int32 serverType = 1;
+	 int32 mainId = 2;
+	 int32 subId = 3;
+	 bool watchDog = 4;
+	 string serverIp = 5;
+	 int32 port = 6;
+	 string clientIp = 7;              //外网IP
+	 map<string, int32> serverPort = 8;//内部端口
+}
+
+message MSG_REGIST_SERVER 0xB000002 
+{
+	 MSG_SERVER_BASE_INFO serverInfo = 1;
+}
+
+message MSG_NOTIFY_SERVER 0xB000003
+{
+	 MSG_SERVER_BASE_INFO serverInfo = 1;
+}
+
+message MSG_HEARTBEAT_PING 0xB000004
+{
+}
+
+message MSG_HEARTBEAT_PONG 0xB000005
+{
+}
+
+message MSG_REGIST_SUCCESS 0xB000006
+{
+}
+
+message MSG_KEEPALIVE_PING 0xB000007
+{
+}
+
+message MSG_KEEPALIVE_PONG 0xB000008
+{
+}

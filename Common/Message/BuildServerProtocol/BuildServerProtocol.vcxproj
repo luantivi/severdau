@@ -1,0 +1,694 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="x64|Win32">
+      <Configuration>x64</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="x64|x64">
+      <Configuration>x64</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GA.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\..\ThirdDlls\protobuf\generator --code=all --input_path=$(ProjectDir) --output_path=$(ProjectDir) --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GB.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\..\ThirdDlls\protobuf\generator --code=all --input_path=$(ProjectDir) --output_path=$(ProjectDir) --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Manager\Protocol\MZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Relation\Protocol\RZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Barrack\Protocol\BM.code">
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </ExcludedFromBuild>
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Manager\Protocol\MR.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GR.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GBM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\..\ThirdDlls\protobuf\generator --code=all --input_path=$(ProjectDir) --output_path=$(ProjectDir) --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(Filename).code.cs;%(Outputs)</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="BattleManager\Protocol\BMZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\..\ThirdDlls\protobuf\generator --code=all --input_path=$(ProjectDir) --output_path=$(ProjectDir) --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\..\ThirdDlls\protobuf\generator --code=all --input_path=$(ProjectDir) --output_path=$(ProjectDir) --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">%(Filename).code.cs;%(Outputs)</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Battle\Protocol\BattleZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Battle\Protocol\BattleBM.code">
+      <FileType>Document</FileType>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Battle\Protocol\BattleG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GBattle.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="BattleManager\Protocol\BMBattle.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="BattleManager\Protocol\BMG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Zone\Protocol\ZBM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Zone\Protocol\ZGate.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Manager\Protocol\MB.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Barrack\Protocol\BG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Barrack\Protocol\BGate.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateB.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateG.code">
+      <FileType>Document</FileType>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GGate.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MGate.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Relation\Protocol\RM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZBattle.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Zone\Protocol\ZA.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Zone\Protocol\ZR.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Gate\Protocol\GateZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ChatManager\Protocol\CMGate.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Gate\Protocol\GateCM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Global\Protocol\GCM.code">
+      <FileType>Document</FileType>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="ChatManager\Protocol\CMG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Manager\Protocol\MM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Relation\Protocol\RR.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Shared\Protocol\Shared.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="IdGenerator\Id.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharpId --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharpId --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharpId --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Corss\Protocol\CorssG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Corss\Protocol\CorssR.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Relation\Protocol\RC.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Analysis\Protocol\AZ.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Analysis\Protocol\AG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">%(Filename).proto</Outputs>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Command Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GCross.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Global\Protocol\GP.code">
+      <FileType>Document</FileType>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Manager\Protocol\MP.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Pay\Protocol\PG.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+    <CustomBuild Include="Pay\Protocol\PM.code">
+      <FileType>Document</FileType>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)..\Common\ThirdDlls\google-protobuf\net35\generator --operate_type=CSharp --input_path=$(ProjectDir) --output_path=$(ProjectDir)..\Cache\Server\ --filename=%(FullPath)</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">%(Filename).proto</Outputs>
+    </CustomBuild>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{C7B08B5B-A187-48F9-A71F-72B5121B148A}</ProjectGuid>
+    <RootNamespace>BuildProtocol</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v142</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='x64|x64'">
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ExecutablePath>$(ExecutablePath)</ExecutablePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <TargetExt>lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <BrowseInformation>true</BrowseInformation>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy $(ProjectDir)..\Cache\Server\CSharp\Message.\*.cs $(ProjectDir)..\ServerProtocol\ /s /y /d</Command>
+    </PostBuildEvent>
+    <Bscmake>
+      <PreserveSbr>true</PreserveSbr>
+    </Bscmake>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy .\*.cs $(ProjectDir)..\ServerProtocol\ /s /y /d</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy $(ProjectDir)..\Cache\Server\CSharp\Message.\*.cs $(ProjectDir)..\ServerProtocol\ /s /y /d</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy .\*.cs $(ProjectDir)..\ServerProtocol\ /s /y /d</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='x64|Win32'">
+    <PostBuildEvent>
+      <Command>xcopy $(ProjectDir)..\Cache\Server\CSharp\Message.\*.cs $(ProjectDir)..\ServerProtocol\ /s /y /d</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

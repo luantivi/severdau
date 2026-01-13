@@ -1,0 +1,610 @@
+syntax="proto3";
+package Message.Global.Protocol.GM;
+//module Server.Global.Protocol GM 0x3400000;
+
+// =================================================
+// =========================== Global -> Manager ===
+// =================================================
+
+message MSG_GM_ADD_MAP 0x3400001
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+	 int32 mapId = 3;
+	 int32 count = 4;
+}
+
+message MSG_GM_MAP_INFO 0x3400002
+{
+	 int32 mainId = 1;
+	 int32 mapId = 2;
+}
+
+message MSG_GM_ZONE_INFO 0x3400003
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+}
+
+message MSG_GM_ALL_ZONE_INFO 0x3400004
+{
+	 int32 mainId = 1;
+}
+
+message MSG_GM_KICK_PLAYER 0x3400005
+{
+	 int32 mainId = 1;
+	 int32 uid = 2;
+}
+
+message MSG_GM_FREEZE_PLAYER 0x3400006
+{
+	 int32 mainId = 1;
+	 int32 uid = 2;
+	 int32 freezeType = 3;
+	 int32 hour = 4;
+	 string reason = 5;
+}
+
+message MSG_GM_SHUTDOWN_ZONE 0x3400007
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+}
+
+message MSG_GM_SEND_EMAIL 0x3400008
+{
+	 int32 EmailId = 1;
+	 int32 SaveTime = 2;
+	 int32 mainId = 3;
+	 string SqlConditions = 4;
+}
+
+message MSG_GM_REISSUE_ARENA_EMAIL 0x3400009
+{
+	 string ReissueTime = 1;
+	 int32 MainId = 2;
+}
+
+message MSG_GM_UPDATE_XML  0x3400010
+{
+	 int32 Type = 1;
+}
+
+message MSG_GM_SHUTDOWN_MANAGER 0x3400011
+{
+}
+
+message MSG_GM_SHUTDOWN_RELATION 0x3400012
+{
+}
+
+message MSG_GM_SHUTDOWN_MAIN 0x3400013
+{
+}
+
+message MSG_GM_ECHARGE_TEST 0x3400014
+{
+	 int32 uid = 1;
+	 int32 giftId = 2;
+}
+
+message MSG_GM_CHARACTER_LIST 0x3400015
+{
+	 int32 accountId = 1;
+	 int32 customUid = 2;
+}
+
+message MSG_GM_CHARACTER_INFO 0x3400016
+{
+	 int32 uid = 1;
+	 string name = 2;
+	 int32 customUid = 3;
+}
+
+message MSG_GM_UNVOICE 0x3400017
+{
+	 int32 CustomUid = 1;
+	 int32 Uid = 2;
+	 int32 Minutes = 3;
+	 string Reason = 4;
+	 int32 ServerId = 5;
+}
+
+message MSG_GM_VOICE 0x3400018
+{
+	 int32 CustomUid = 1;
+	 int32 ServerId = 2;
+	 int32 Uid = 3;
+}
+
+message MSG_GM_CUSTOM_ANNOUNCEMENT 0x3400019
+{
+	 int32 serverId = 1;
+	 string content = 2;
+}
+
+message MSG_GM_MOVE_PLAYER_CITY 0x3400020
+{
+	 int32 serverId = 1;
+	 int32 uid = 2;
+}
+
+message MSG_GM_FREEZE 0x3400021
+{
+	 int32 Uid = 1;
+	 int32 Hours = 2;
+	 string Reason = 3;
+	 int32 ServerId = 4;
+}
+
+message MSG_GM_UNFREEZE 0x3400022
+{
+	 int32 Uid = 1;
+	 int32 ServerId = 2;
+}
+
+message MSG_GM_BAG 0x3400023
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 int32 customUid = 3;
+}
+
+message MSG_GM_ORDER_STATE 0x3400024
+{
+	int32 uid = 1;
+	int32 serverId = 2;
+	int32 customUid = 3;
+	string orderId = 4;
+}
+
+message MSG_GM_DELETE_BAG_ITEM 0x3400025
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 int32 customUid = 3;
+	 uint64 itemId = 4;
+}
+
+message MSG_GM_ACCOUNT_ID 0x3400026
+{
+	 int32 uid = 1;
+	 string name = 2;
+	 int32 customUid = 3;
+}
+
+message MSG_GM_REPAIR_ORDER 0x3400027
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 int32 customUid = 3;
+	 string orderInfo = 4;
+	 int32 orderId = 5;
+	 float amount = 6;
+}
+
+message MSG_GM_VIRTUAL_RECHARGE 0x3400028
+{
+	 int32 uid = 1;
+	 int32 serverId = 2;
+	 int32 cash = 3;
+}
+
+//message MSG_GM_SEND_ITEM 0x3400029
+//{
+//	 int32 uid = 1;
+//	 int32 serverId = 2;
+//	 string item = 3;
+//}
+
+//message MSG_GM_SEND_MAIL 0x3400030
+//{
+//	 int32 uid = 1;
+//	 int32 serverId = 2;
+//	 int32 mailId = 3;
+//	 string reward = 4;
+//}
+
+message MSG_GM_CAN_RECEIVE_CHANNEL_TASK 0x3400031
+{
+	 int32 resIndex = 1;
+	 string accountName = 2;
+	 string charName = 3;
+	 int32 taskId = 4;
+}
+
+//message MSG_GM_RECEIVE_CHANNEL_TASK 0x3400032
+//{
+//	 int32 resIndex = 1;
+//	 string accountName = 2;
+//	 string charName = 3;
+//	 int32 taskId = 4;
+//}
+
+message MSG_GM_BAD_WORDS 0x3400033
+{
+	 string content = 1;
+}
+
+message MSG_GM_HK_USER_INFO 0x3400034
+{
+	 int32 mainId = 1;
+	 int32 channelUid = 2;
+	 int32 resIndex = 3;
+}
+
+message MSG_GM_RELOAD_FAMILY 0x3400035
+{
+	 int32 mainId = 1;
+	 int32 familyId = 2;
+}
+
+message MSG_GM_WAIT_COUNT 0x3400036
+{
+	 int32 count = 1;
+}
+
+message MSG_GM_FULL_COUNT 0x3400037
+{
+	 int32 count = 1;
+}
+
+message MSG_GM_ARENA_INFO 0x3400038
+{
+	 int32 mainId = 1;
+	 int32 uid = 2;
+	 int32 customUid = 3;
+}
+
+message MSG_GM_FAMILY_INFO 0x3400039
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 string familyName = 3;
+}
+
+message MSG_GM_SERVER_INFO 0x3400040
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+}
+
+message MSG_GM_GIFT_CODE 0x3400041
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 int32 uid = 3;
+	 string code = 4;
+}
+
+message MSG_GM_GAME_COUNTER 0x3400042
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 int32 uid = 3;
+}
+
+message MSG_GM_CHANGE_FAMLIY_NAME 0x3400043
+{
+	 int32 customUid = 1;
+	 int32 mainId = 2;
+	 string oldFamilyName = 3;
+	 string newFamilyName = 4;
+}
+
+message MSG_GM_CHAR_ALL_INFO 0x3400044
+{
+	 int32 uid = 1;
+	 string name = 2;
+	 int32 customUid = 3;
+	 int32 mainId = 4;
+}
+
+message MSG_GM_ITEM_TYPE_LIST 0x3400045
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 int32 itemType = 3;
+}
+
+message MSG_GM_PET_TYPE_LIST 0x3400046
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 int32 petType = 3;
+}
+
+message MSG_GM_PET_MOUNT_LIST 0x3400047
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+}
+
+message MSG_GM_DELETE_PET 0x3400048
+{
+	 int32 uid = 1;
+	 int32 customUid = 2;
+	 uint64 petUid = 3;
+}
+
+message MSG_GM_DELETE_PET_MOUNT 0x3400049
+{
+	 int32 uid = 1;
+	 int32 customUid = 2;
+	 int32 petMountType = 4;
+}
+
+message MSG_GM_EQUIP_LIST 0x3400050
+{
+	 int32 uid = 1;
+	 int32 customUid = 2;
+}
+
+message MSG_GM_PET_LIST 0x3400051
+{
+	 int32 uid = 1;
+	 int32 customUid = 2;
+}
+
+message MSG_GM_PET_MOUNT_STRENGTH 0x3400052
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+}
+
+message MSG_GM_DELETE_ITEM 0x3400053
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+	 uint64 itemUid = 3;
+}
+
+message MSG_GM_DELETE_CHAR 0x3400054
+{
+	 int32 customUid = 1;
+	 int32 uid = 2;
+}
+
+message MSG_GM_CHARACTER_LIST_BY_ACCOUNT_NAME 0x3400055
+{
+	 int32 customUid = 1;
+	 string accountName = 2;
+}
+
+message MSG_GM_ORDER_LIST 0x3400056
+{
+	int32 customUid = 1;
+	int32 uid = 2;
+	string startTime = 3;
+	string endTime = 4;
+	int32 page = 5;
+	int32 pageSize = 6;
+	string orderId = 7;
+	string orderInfo = 8;
+}
+
+message MSG_GM_SPEC_ITEM 0x3400057
+{
+	 int32 customUid = 1;
+	 uint64 itemUid = 2;
+}
+
+message MSG_GM_SPEC_PET 0x3400058
+{
+	 int32 customUid = 1;
+	 uint64 petUid = 2;
+}
+
+message MSG_GM_UPDATE_ITEM_COUNT 0x3400059
+{
+	 int32 customUid = 1;
+	 uint64 itemUid = 2;
+	 int32 count = 3;
+}
+
+//message MSG_GM_SPEC_EMAIL 0x3400060
+//{
+//	 int32 customUid = 1;
+//	 int32 serverId = 2;
+//	 int32 uid = 3;
+//	 string title = 4;
+//	 string content = 5;
+//	 string reward = 6;
+//	 string senderName = 7;
+//}
+
+message MSG_GM_UPDATE_CHAR_DATA 0x3400061
+{
+	 int32 customUid = 1;
+	 int32 serverId = 2;
+	 int32 uid = 3;
+	 int32 dataType = 4;
+	 int32 dataValue = 5;
+}
+
+
+message MSG_GM_BARRACK_INFO 0x3400063
+{
+	 string ip = 1;
+	 int32 managerPort = 2;
+	 int32 mainId = 3;
+}
+
+message MSG_GM_SET_ZONE_FPS 0x3400064
+{
+	 int32 mainId =1;
+	 int32 subId=2;
+	 double Fps =3;
+}
+
+message MSG_GM_SET_Relation_FPS 0x3400065
+{
+	 int32 mainId =1;
+	 int32 subId=2;
+	 double Fps =3;
+}
+
+message MSG_GM_SET_FPS 0x3400066
+{
+	 double FPS=1;
+}
+
+message MSG_GM_RELATION_FPS_INFO 0x3400067
+{
+	 int32 mainId = 1;
+}
+
+message MSG_GM_FPS_INFO 0x3400068
+{
+	 int32 mainId = 1;
+}
+
+message MSG_GM_PLAYER_LEVEL 0x3400107
+{
+	 int32 mainId = 1;
+	 int32 uid = 2;
+	 int32 level = 3;
+}
+
+message MSG_GM_PLAYER_EXP 0x3400108
+{
+	 int32 mainId = 1;
+	 int32 uid = 2;
+	 uint32 exp = 3;
+}
+
+
+message MSG_GM_MANAGER_INFO 0x3400200
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 managerPort = 3;
+}
+
+message MSG_GM_UPDATE_RANKLIST 0x3400201
+{
+}
+
+message MSG_GM_BUZY_ONLINE_COUNT 0x3400202
+{
+	 int32 count = 1;
+}
+
+message MSG_GM_ADD_REWARD 0x3400203
+{
+	string Reward = 1;
+}
+
+message MSG_GM_EQUIP_HERO 0x3400204
+{	
+	int32 HeroId = 1;
+	bool Equip = 2;
+}
+
+message MSG_GM_ABSORB_SOULRING 0x3400205
+{
+	int32 HeroId = 1;
+	int32 Slot = 2;
+}
+
+
+message MSG_GM_ABSORB_FINISH 0x3400206
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GM_ADD_HEROEXP 0x3400207
+{	
+	int32 Exp = 1;
+}
+
+message MSG_GM_HERO_AWAKEN 0x3400208
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GM_ALL_CHAT 0x3400209
+{
+	int32 Channel = 1;
+	string Words = 2;
+	int32 Param = 3;
+}
+
+message MSG_GM_HERO_LEVELUP 0x3400210
+{
+	int32 HeroId = 1;
+}
+
+message MSG_GM_UPDATE_HERO_POS 0x3400211
+{
+	string HeroPos = 1;
+}
+
+message MSG_GM_ZONE_TRANSFORM 0x3400212
+{
+	 int32 mainId = 1;
+	 repeated int32 fromZones = 2;
+	 repeated int32 toZones = 3;
+	 bool isForce = 4;
+}
+
+message MSG_GM_GIFT_OPEN 0x3400213
+{
+	int32 GiftItemId = 1;
+}
+
+message MSG_GM_TIP_OFF_INFO 0x3400214
+{
+	int32 CustomUid = 1;
+	int32 Type = 2;
+	int32 StartServerId = 3;
+	int32 EndServerId = 4;
+	int32 CurPage = 5;
+	int32 PageSize = 6;
+}
+
+message MSG_GM_IGNORE_TIP_OFF 0x3400215
+{
+	int32 CustomUid = 1;
+	int32 Id = 2;
+}
+
+message MSG_GM_GET_ITEM_INFO 0x3400216
+{
+	int32 ServerId = 1;
+	int32 UserId = 2;
+	int32 RewardType = 3;
+	int32 ItemId = 4;
+}
+
+message MSG_GM_DEL_ITEM_NUM 0x3400217
+{
+	uint64 ItemUid = 1;
+	int32 UserId = 2;
+	int32 RewardType = 3;
+	int32 ItemId = 4;
+	int32 Num = 5;
+}
+
+message MSG_GM_DEL_ACTIVITY_PROGRESS  0x3400218
+{
+	int32 ServerId = 1;
+	int32 UserId = 2;
+	int32 ActivityType = 3;
+	int32 Num = 4;
+	float Price = 5;
+}
+
+// =================================================
+// ================ select http commond ============
+// =================================================
+
+message MSG_GM_queryRoleInfo 0x3401001
+{
+	int32 sessionUid = 1;
+
+	int32 serverId = 2;
+	int32 roleId = 3;
+	int32 channelID = 4;
+}

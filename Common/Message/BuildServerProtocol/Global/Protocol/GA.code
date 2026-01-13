@@ -1,0 +1,56 @@
+syntax="proto3";
+package Message.Global.Protocol.GA;
+//module Server.Global.Protocol GA 0x3D00000;
+
+// =================================================
+// ============================= Global-> Analysis
+// =================================================
+
+message MSG_GA_COMMON_INFO
+{
+    int32 serverId = 1;
+    int32 uid = 2;
+    int32 fromTime = 3;
+    int32 toTime = 4;
+    int32 page = 5;
+    int32 pageSize = 6;
+}
+
+message MSG_GA_ITEM_PRODUCE 0x3D00001
+{
+    MSG_GA_COMMON_INFO Info = 1;
+    string way = 2;
+}
+
+message MSG_GA_ITEM_CONSUME 0x3D00002
+{
+    MSG_GA_COMMON_INFO Info = 1;
+    string way = 2;
+}
+
+message MSG_GA_CURRENCY_PRODUCE 0x3D00003
+{
+    MSG_GA_COMMON_INFO Info = 1;
+    string way = 2;
+}
+
+message MSG_GA_CURRENCY_CONSUME 0x3D00004
+{
+    MSG_GA_COMMON_INFO Info = 1;
+    string way = 2;
+}
+
+message MSG_GA_LOGINORLOGOUT  0x3D00005
+{
+    MSG_GA_COMMON_INFO Info = 1;
+    bool IsLogin = 2;
+}
+
+message MSG_GA_SHUTDOWN_GATE 0x3D00006
+{
+}
+
+message MSG_GA_UPDATE_XML  0x3D00007
+{
+	int32 Type = 1;
+}

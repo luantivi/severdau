@@ -1,0 +1,18 @@
+syntax="proto3";
+
+package Message.Analysis.Protocol.AZ;
+// 0xD500000;
+
+// =================================================
+// ============================= Analysis to Zone
+// =================================================
+
+message MSG_AZ_GET_TIMING_GIFT 0xD500001
+{
+	int32 ActionId = 1;
+	int32 TimingGiftType = 2;
+	int32 Level = 3;
+	int32 ProductId = 4;
+	bool ResetRecentMaxMoney = 5;
+	string DataBox = 6;
+}

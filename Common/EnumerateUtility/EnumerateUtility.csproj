@@ -1,0 +1,149 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{746F516C-A4F5-4E19-ACB7-F42103EA1114}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EnumerateUtility</RootNamespace>
+    <AssemblyName>EnumerateUtility</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|AnyCPU'">
+    <OutputPath>bin\x64\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Activity\ActivityAction.cs" />
+    <Compile Include="Activity\ActivityParamType.cs" />
+    <Compile Include="Activity\OverseasActivityType.cs" />
+    <Compile Include="Arena\ChallengeResult.cs" />
+    <Compile Include="Boss\IntegralBossState.cs" />
+    <Compile Include="Camp\CampActivityType.cs" />
+    <Compile Include="Camp\CampBuildBoxType.cs" />
+    <Compile Include="Camp\CampStarsType.cs" />
+    <Compile Include="Camp\GatherRandomType.cs" />
+    <Compile Include="Chat\ChatBubbleType.cs" />
+    <Compile Include="Chat\ChatType.cs" />
+    <Compile Include="Chat\RoomState.cs" />
+    <Compile Include="CrossBattle\CrossBattle.cs" />
+    <Compile Include="Action\ActionMainType.cs" />
+    <Compile Include="CrossBoss\CrossBoss.cs" />
+    <Compile Include="Cultivate\DevelopType.cs" />
+    <Compile Include="DomainBenediction\EnumDomainBenedictionType.cs" />
+    <Compile Include="DungeonQueueType.cs" />
+    <Compile Include="Enumerates\SpaceTimeEventType.cs" />
+    <Compile Include="Gift\GiftBuyState.cs" />
+    <Compile Include="Gift\GiftType.cs" />
+    <Compile Include="Gift\TriggerGiftType.cs" />
+    <Compile Include="GM\GMOperate.cs" />
+    <Compile Include="GodPath\GodPathTaskType.cs" />
+    <Compile Include="Delegation\DelegationType.cs" />
+    <Compile Include="Email\EmailType.cs" />
+    <Compile Include="Enumerates\ActivateType.cs" />
+    <Compile Include="Enumerates\BattleMapState.cs" />
+    <Compile Include="Enumerates\ColourType.cs" />
+    <Compile Include="Enumerates\ConsumablesType.cs" />
+    <Compile Include="Enumerates\DailyQuestState.cs" />
+    <Compile Include="Enumerates\DailyQuestType.cs" />
+    <Compile Include="Email\EmailUpdateType.cs" />
+    <Compile Include="Enumerates\EquipType.cs" />
+    <Compile Include="Enumerates\LogicCmdType.cs" />
+    <Compile Include="Enumerates\EventType.cs" />
+    <Compile Include="Enumerates\FindPathType.cs" />
+    <Compile Include="Enumerates\ItemsType.cs" />
+    <Compile Include="Enumerates\MonsterGenType.cs" />
+    <Compile Include="Enumerates\MoveType.cs" />
+    <Compile Include="Enumerates\PetTreasureType.cs" />
+    <Compile Include="Enumerates\PetType.cs" />
+    <Compile Include="Hero\HeroQueueType.cs" />
+    <Compile Include="Item\ItemType.cs" />
+    <Compile Include="Limit\LimitType.cs" />
+    <Compile Include="Math\PolygonType.cs" />
+    <Compile Include="Monster\MonsterModelType.cs" />
+    <Compile Include="Npc\NpcParamType.cs" />
+    <Compile Include="PushFigure\PushFigureType.cs" />
+    <Compile Include="Questionnaire\QuestionType.cs" />
+    <Compile Include="Rank\RankType.cs" />
+    <Compile Include="Recharge\RechargeGiftType.cs" />
+    <Compile Include="Recharge\RechargeOpenTimeType.cs" />
+    <Compile Include="Recharge\RechargeWay.cs" />
+    <Compile Include="Redis\HFPlayerInfo.cs" />
+    <Compile Include="Redis\HashField_StatData.cs" />
+    <Compile Include="RobotAI\RobotAIEnum.cs" />
+    <Compile Include="Roulette\RouletteActionType.cs" />
+    <Compile Include="SDK\SdkType.cs" />
+    <Compile Include="Roulette\ShrekRouletteType.cs" />
+    <Compile Include="School\SchoolType.cs" />
+    <Compile Include="Shop\ItemIdType.cs" />
+    <Compile Include="Shop\ShopChestType.cs" />
+    <Compile Include="Shop\ShopType.cs" />
+    <Compile Include="SoulBone\SoulBoneType.cs" />
+    <Compile Include="SoulRing\SoulRingAbsorbState.cs" />
+    <Compile Include="SpaceTimeTower\EnumSpaceTimeProductType.cs" />
+    <Compile Include="SpaceTimeTower\GuideSoulEffectType.cs" />
+    <Compile Include="Tarvel\TravelEventType.cs" />
+    <Compile Include="Task\StoryDifficulty.cs" />
+    <Compile Include="Task\TaskMainType.cs" />
+    <Compile Include="Counter\CounterParamType.cs" />
+    <Compile Include="Task\TaskType.cs" />
+    <Compile Include="Task\TaskParamType.cs" />
+    <Compile Include="Enumerates\TitleType.cs" />
+    <Compile Include="EnumType.cs" />
+    <Compile Include="ErrorCode.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Recharge\RechargeType.cs" />
+    <Compile Include="Timing\TimingType.cs" />
+    <Compile Include="Title\TitleObtainType.cs" />
+    <Compile Include="Tower\TowerBuffLimit.cs" />
+    <Compile Include="Tower\TowerShopItemType.cs" />
+    <Compile Include="Tower\TowerTaskType.cs" />
+    <Compile Include="Welfare\WelfareTrigger.cs" />
+    <Compile Include="WordLengthLimit.cs" />
+    <Compile Include="Wuhun\WuhunEquip.cs" />
+    <Compile Include="Wuhun\WuhunState.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="SoulRing\SoulRingSpecType.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

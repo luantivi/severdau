@@ -1,0 +1,40 @@
+syntax="proto3";
+package Message.Gate.Protocol.GateCM;
+// GateCM 0x2A00000;
+
+// =================================================
+// ============================= Gate  -> CM ===
+// =================================================
+
+//message MSG_GateCM_LEAVE_ROOM 0x2A00003
+//{
+//	 int32 PcUid = 1;
+//	 int32 WorldId = 2;
+//	 int32 NearbyId = 3;
+//	 string NearbyEncode = 4;
+//}
+
+//message MSG_GateCM_GET_WORLD_ROOM 0x2A00004
+//{
+//	 int32 PcUid = 1;
+//}
+
+//message MSG_GateCM_GET_NEARBY_ROOM 0x2A00005
+//{
+//	 int32 PcUid = 1;
+//	 double Latitude = 2;
+//	 double Longitude = 3;
+//}
+
+//message MSG_GateCM_CHANGE_WORLD_ROOM 0x2A00010
+//{
+//	 int32 PcUid = 1;
+//	 int32 NewRoomId = 2;
+//	 int32 OldRoomId = 3;
+//}
+
+//message MSG_GateCM_GET_WORLD_ROOM_LIST 0x2A00015
+//{
+//	 int32 PcUid = 1;
+//	repeated int32 RoomIds = 2;
+//}

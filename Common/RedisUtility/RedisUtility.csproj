@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{2666BA76-B3A4-4DB6-B7DF-DCF230416025}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RedisUtility</RootNamespace>
+    <AssemblyName>RedisUtility</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|AnyCPU'">
+    <OutputPath>bin\x64\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\ThirdDlls\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="StackExchange.Redis">
+      <HintPath>..\ThirdDlls\StackExchange.Redis.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AbstractRedisOperate.cs" />
+    <Compile Include="Operate\HashField\HashField_CrossBattle.cs" />
+    <Compile Include="Operate\OperateCrossBoss.cs" />
+    <Compile Include="Operate\OperateCrossChallenge.cs" />
+    <Compile Include="Operate\OperateCrossChallengeGuessing.cs" />
+    <Compile Include="Operate\OperateDivineLove.cs" />
+    <Compile Include="Operate\OperateHidderWeapon.cs" />
+    <Compile Include="Operate\OperateCrossGuessing.cs" />
+    <Compile Include="Operate\OperateCrossRank.cs" />
+    <Compile Include="Operate\OperateSecretArea.cs" />
+    <Compile Include="Operate\HashField\HashField_CampBuild.cs" />
+    <Compile Include="Operate\HashField\HashField_IntegralBoss.cs" />
+    <Compile Include="Operate\HashField\HashField_SoulRing.cs" />
+    <Compile Include="Operate\HashField\HashField_FriendleyHeart.cs" />
+    <Compile Include="Operate\HashField\HashField_Character.cs" />
+    <Compile Include="Operate\HashField\HashField_Rank.cs" />
+    <Compile Include="Operate\OperateArena.cs" />
+    <Compile Include="Operate\OperateCampBattleAnnoucement.cs" />
+    <Compile Include="Operate\OperateCampBattle.cs" />
+    <Compile Include="Operate\OperateCampRank.cs" />
+    <Compile Include="Operate\OperateCampBuild.cs" />
+    <Compile Include="Operate\OperateBrother.cs" />
+    <Compile Include="Operate\OperateIntegralBoss.cs" />
+    <Compile Include="Operate\OperateCamp.cs" />
+    <Compile Include="Operate\OperateFriend_Heart.cs" />
+    <Compile Include="Operate\OperateCrossBattle.cs" />
+    <Compile Include="Operate\OperateRank.cs" />
+    <Compile Include="Operate\OperateSoulRingAbsorb.cs" />
+    <Compile Include="Operate\OperateOfflinePersonChat.cs" />
+    <Compile Include="Operate\OperateGM.cs" />
+    <Compile Include="Operate\OperateGuild.cs" />
+    <Compile Include="Operate\OperateGift.cs" />
+    <Compile Include="Operate\OperateRadioRank.cs" />
+    <Compile Include="Operate\OperateOnline.cs" />
+    <Compile Include="Operate\OperateRecommentVedio.cs" />
+    <Compile Include="Operate\OperateBlackList.cs" />
+    <Compile Include="Operate\OperateCreatePlayer.cs" />
+    <Compile Include="Operate\OperateCharacter.cs" />
+    <Compile Include="Operate\OperateCharacterShow.cs" />
+    <Compile Include="Operate\OperateCurCardQueue.cs" />
+    <Compile Include="Operate\OperateFriend.cs" />
+    <Compile Include="Operate\OperateGeography.cs" />
+    <Compile Include="Operate\OperatePhoto.cs" />
+    <Compile Include="Operate\OperatePopRank.cs" />
+    <Compile Include="Operate\OperateStoneWall.cs" />
+    <Compile Include="Operate\OperateTeam.cs" />
+    <Compile Include="Operate\OperateHuntingResearch.cs" />
+    <Compile Include="Operate\RedisKeysConst.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RedisConfigOptions.cs" />
+    <Compile Include="RedisManager.cs" />
+    <Compile Include="RedisOperatePool.cs" />
+    <Compile Include="RedisOperateQueue.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ServerModels\ServerModels.csproj">
+      <Project>{a4275003-1647-409e-a05f-3532f4ff80e6}</Project>
+      <Name>ServerModels</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Server\ServerShared\ServerShared.csproj">
+      <Project>{ee41ac96-5eb6-4cf6-9836-1616c887e096}</Project>
+      <Name>ServerShared</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\CommonUtility\CommonUtility.csproj">
+      <Project>{3b8be3a0-7253-4d5a-91b9-da0407f62e28}</Project>
+      <Name>CommonUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataProperty\DataProperty.csproj">
+      <Project>{82386101-5390-4ee9-8a50-8464a7fa3972}</Project>
+      <Name>DataProperty</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EnumerateUtility\EnumerateUtility.csproj">
+      <Project>{746f516c-a4f5-4e19-acb7-f42103ea1114}</Project>
+      <Name>EnumerateUtility</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Logger\Logger.csproj">
+      <Project>{4a3f1bdc-5897-4a06-a348-84587bd74a3e}</Project>
+      <Name>Logger</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

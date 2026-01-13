@@ -1,0 +1,27 @@
+name					num
+Client					 1
+Gate					 2
+Global					 3
+Manager					 4
+Zone					 5
+Relation				 6
+Barrack					 7
+BattleManager			 8
+Battle					 9
+ChatManger				 A
+Shared					 B
+Corss					 C
+Analysis			     D
+Pay			     E
+
+如：
+
+协议文件
+GateZ.code // from gate to zone
+ZGate.code // from zone to gate
+
+协议id 
+0x01200000  表示    from client to gate  对应第二位 为client num  第三位 为 gate num
+0x02100000  则表示  from gate to client
+
+协议内变量命名格式规范 统一以大写字母开头

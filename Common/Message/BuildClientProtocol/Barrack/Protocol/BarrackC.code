@@ -1,0 +1,58 @@
+syntax="proto3";
+package Message.Barrack.Protocol.BarrackC;
+// 0x7100000;
+
+// =================================================
+// ============================= Barrack -> Client
+// =================================================
+
+message MSG_BC_HEARTBEAT 0x7100001
+{
+}
+
+message MSG_BC_USER_LOGIN 0x7100002
+{
+	 int32 result = 1;
+	 string gateIp = 2;
+	 int32 gatePort = 3;
+	 int32 token = 4;
+}
+
+message MSG_BC_LOGIN_SERVERS 0x7100003
+{
+	repeated BC_CHARACTER_SIMPLE_INFO loginServers = 1;
+	repeated BC_SERVER_STATE_INFO RecommendServerInfo = 2;
+	bool InWeight = 3;
+	int32 Timestemp = 4;
+}
+
+message BC_CHARACTER_SIMPLE_INFO
+{
+	int32 ServerId = 1;
+	int32 Level = 2;
+	int32 HeroId = 3;
+	int32 GodType = 4;
+	BC_SERVER_STATE_INFO Info = 5;
+}
+
+message MSG_BC_USER_LOGIN_ERROR 0x7100004
+{
+	 int32 result = 1;
+}
+
+message MSG_BC_SERVER_STATE 0x7100005
+{
+	repeated BC_SERVER_STATE_INFO ServerList = 1;
+	int32 Timestemp = 2;
+}
+
+message BC_SERVER_STATE_INFO
+{
+	int32 ServerId = 1;
+	int32 OnlineCount = 2;
+	int32 RegistCount = 3;
+	bool LineUp = 4;
+	bool Recommend = 5;
+	bool IsNew = 6;
+	bool IsMaintaining = 7;
+}

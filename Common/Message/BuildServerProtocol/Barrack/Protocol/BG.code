@@ -1,0 +1,77 @@
+syntax="proto3";
+
+package Message.Barrack.Protocol.BG;
+// 0x07300000;
+
+// =================================================
+// ============================= Barrack to Global
+// =================================================
+
+message MSG_BG_REGISTER  0x7300001
+{
+	 int32 mainId =1;
+     string ip = 2;
+     int32 managerPort = 3;
+     int32 gatePort = 4;
+}
+
+message MSG_BG_HEARTBEAT 0x7300002
+{
+	 int32 mainId = 1;
+}
+
+message MSG_BG_COMMAND_RESULT 0x7300003
+{
+	repeated string info = 1;
+	 bool success = 2;
+}
+
+message MSG_BG_ALARM_NOTIFY 0x7300010
+{
+	 int32 type = 1;
+	 int32 main = 2;
+	 int32 sub = 3;
+	 string time = 4;
+	 string content = 5;
+}
+
+
+message MSG_BG_ALL_GATE_INFO 0x7300011
+{
+	repeated string infos = 1;
+}
+
+message MSG_BG_KTPLAY_INFOS 0x7300012
+{
+	repeated MSG_BG_KTPLAY_INFO rewards=1;
+	int32 uid=2;
+}
+
+message MSG_BG_KTPLAY_INFO 0x7300013
+{
+	int32 itemId=1;
+	int32 num=2; 
+}
+
+message MSG_BG_GET_SERVER_STATE 0x7300014
+{
+	int32 uid=1; 
+	repeated MSG_SERVER_INFO serverInfos = 2;
+	int32 page=3; 
+	int32 serverCount = 4;
+}
+
+message MSG_SERVER_INFO
+{
+	int32 serverId = 1;
+	bool isOpening = 2;
+	int32 registCount = 3;
+	bool isRecommend = 4;
+	bool isMainTaining = 5;
+}
+
+message MSG_BG_SET_SERVER_STATE 0x7300015
+{
+	int32 uid=1; 
+	int32 Result = 2;
+}

@@ -1,0 +1,24 @@
+syntax="proto3";
+package Message.Global.Protocol.GCM;
+//module Server.Global.Protocol GCM 0x3A00000;
+
+// =================================================
+// =========================== Global -> Chat Manager ===
+// =================================================
+
+
+message MSG_GCM_UPDATE_XML 0x3A00003
+{
+}
+
+message MSG_GCM_WORLD_CHAT_INFO 0x3A00004
+{
+}
+
+message MSG_GCM_NEARBY_CHAT_INFO 0x3A00005
+{
+}
+
+message MSG_GCM_SHUTDOWN 0x3A00006
+{
+}

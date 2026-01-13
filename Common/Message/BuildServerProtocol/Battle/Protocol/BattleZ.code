@@ -1,0 +1,72 @@
+syntax="proto3";
+package Message.Battle.Protocol.BattleZ;
+// 0x09500000;
+
+// =================================================
+// ============================Battle<->Zone========
+// =================================================
+
+
+// ============================================================
+// ============================Battle 0x09501000 - 0x09501999
+// ============================================================
+
+message MANA_INFO 0x9501013
+{
+	 float Value = 1;
+}
+
+message MSG_BattleZ_LOADING_HERO_INFO 0x9501017
+{
+	 int32 heroId = 1;
+	 int32 level = 2;
+	 int32 skinId = 3;
+}
+
+message MSG_BattleZ_LOADING_INFO 0x9501018
+{
+	 int32 uid = 1;
+	 string name = 2;
+	 int32 faceIcon = 3;
+	 bool showFaceJpg = 4;
+	 int32 score = 5;
+	 int32 title = 6;
+	 int32 level = 7;
+	 int32 ladderLevel = 8;
+	repeated MSG_BattleZ_LOADING_HERO_INFO heroList = 9;
+	 int32 FaceFrame = 10;
+	 int32 BossId = 11;
+}
+
+message MSG_BattleZ_UPDATE_BTTLE_MAP 0x9501020
+{
+	 int32 MapId = 1;
+	 int32 MapUid = 2;
+	 int32 BattleType = 3;
+	repeated MSG_BattleZ_LOADING_INFO atteckerList = 4;
+	repeated MSG_BattleZ_LOADING_INFO defenderList = 5;
+	 int32 GameLevelId =6;
+}
+
+message MSG_BattleZ_KICK 0x9501021
+{
+	 int32 MapUid = 1;
+}
+
+message MSG_BattleZ_ERROR_LEAVE_BTTLE_MAP 0x9501022
+{
+	 int32 ErrorCode = 1;
+}
+
+message MSG_BattleZ_CHECK_FIGHTING 0x9501023
+{
+	repeated int32 List = 1;
+}
+
+//message MSG_BattleZ_SURRENDER_RESULT 0x9501024
+//{
+//}
+
+message MSG_BattleZ_CHANGE_OUTSIDESTATE 0x9501025
+{
+}

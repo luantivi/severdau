@@ -1,0 +1,60 @@
+syntax="proto3";
+
+package Message.Gate.Protocol.GateM;
+// GateM 0x2400000;
+
+// =================================================
+// ============================  Gate -> Manager ===
+// =================================================
+
+
+message MSG_GateM_MaxUid 0x2400003
+{
+	 string accountName = 1;
+	 string channelName = 2;
+}
+
+message MSG_GateM_CharacterGetZone 0x2400004
+{
+	int32 uid = 1;
+	int32 mapId = 2;
+	int32 channel = 3;
+	int32 mainId = 4;
+	uint64 createTimeStamp = 5;
+	string accountName = 6;
+	string channelName = 7;
+	int32 camp = 8;
+	bool routed = 9;
+	int32 Token = 10;
+}
+
+message MSG_GateM_FORCE_LOGIN 0x2400020
+{
+	 int32 uid = 1;
+	 int32 mapId = 2;
+	 int32 channel = 3;
+	 int32 mainId = 4;
+	 bool syncData = 5;
+}
+
+message MSG_GateM_REPEAT_LOGIN 0x2400021
+{
+	 int32 uid = 1;
+}
+
+message MSG_GateM_CREATE_NEW_CHARACTER 0x2400022
+{
+	 int32 uid = 1;
+}
+
+message MSG_GateM_LOGOUT 0x2400023
+{
+	int32 uid  = 1;
+	string accountId = 2;
+	int32 Level  = 3;
+	int32 HeroId  = 4;
+	int32 GodType  = 5;
+	string Channel = 6;
+	string Name = 7;
+	int32 SourceMain  = 8;
+}

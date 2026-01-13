@@ -1,0 +1,20 @@
+syntax="proto3";
+package Message.Msg;
+
+// =================================================
+// ============================= Client -> Gate
+// =================================================
+
+message MSG_Get_Register 0x1001000
+{
+}
+
+message MSG_Register 0x1002000
+{
+	int32 RobotGroupId = 1;
+}
+
+message MSG_Command 0x1101000
+{
+	string commond = 1;
+}

@@ -1,0 +1,58 @@
+syntax="proto3";
+package Message.Pay.Protocol.PM;
+//module Server.Pay.Protocol PM 0xE400000;
+
+// =================================================
+// =========================== Pay -> Manager ===
+// =================================================
+
+message MSG_PM_RECHARGE_RESULT 0xE400001
+{
+	 string orderInfo = 1;
+	 float money = 2;
+	 int32 channelId = 3;
+	 int32 serverId = 4;
+	 int32 status = 5;
+	 int32 orderId = 6;
+	 string payTime = 7;
+	 string payCurrency = 8;
+	 string IsSandbox = 9;
+	 string PayMode = 10;
+
+//	 string channelUid = 4;
+//	 int32 uid = 6;
+//	 int32 productId = 9;
+//	 uint64 rechargeUid = 10;
+}
+
+//Œ¢…Ã≥«
+
+message MSG_PM_GET_ROLE_INFO 0xE400002
+{
+	int32 RoleId = 1;
+	int32 SessionUid = 2;
+}
+
+message MSG_PM_RECHAEGE 0xE400003
+{
+	int32 RoleId = 1;
+	int32 SessionUid = 2;
+
+	int32 ItemId =3;
+	int32 Num = 4;
+	int64 OrderNo = 5;
+	string Comment = 6;
+	int32 ServerId = 7;
+}
+
+message MSG_PM_WEB_RECHAEGE 0xE400004
+{
+	int32 RoleId = 1;
+	int32 SessionUid = 2;
+
+	string productId =3;
+	int32 payMode = 4;
+	string gameId = 5;
+	string AccountUid = 6;
+	int32 ServerId = 7;
+}

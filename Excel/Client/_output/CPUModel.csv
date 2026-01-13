@@ -1,0 +1,11 @@
+id,CPUModel
+name,value
+string,string
+MSM8998,Android_High
+MSM8996 Pro,Android_High
+MSM8996,Android_High
+SDM845,Android_High
+MT6757CD,Android_High
+MT6799,Android_High
+universal8895,Android_High
+universal9801,Android_High

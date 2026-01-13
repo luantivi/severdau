@@ -1,0 +1,38 @@
+syntax="proto3";
+package Message.Global.Protocol.GBattle;
+//module Server.Global.Protocol GBattle 0x3900000;
+
+// =================================================
+// ============================= Global ->Battle ===
+// =================================================
+
+message MSG_GBattle_SHUTDOWN_Battle 0x3900002
+{
+}
+
+message MSG_GBattle_ZONE_INFO 0x3900003
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+	 string ip = 3;
+	 int32 battlePort = 4;
+}
+
+message MSG_GBattle_BATTLE_MANAGER_INFO 0x3900004
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 battlePort = 3;
+}
+
+message MSG_GBattle_STOP_FIGHTING 0x3900005
+{
+	 int32 result = 1;
+}
+
+message MSG_GBattle_ADD_BUFF 0x3900006
+{
+	 int32 uid = 1;
+	 int32 buffId = 2;
+	 string paramString = 3;
+}

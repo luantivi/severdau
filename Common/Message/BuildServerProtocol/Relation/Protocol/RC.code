@@ -1,0 +1,571 @@
+syntax="proto3";
+package Message.Relation.Protocol.RC;
+//module Server.Relation.Protocol RC 0x6C00000;
+
+// =================================================
+// ============================= Relation <-> Cross
+// =================================================
+
+
+
+// ============================================================
+// ============================ cross battle 0x6C00000 - 0x6C00099
+// ============================================================
+
+
+message MSG_RC_GET_SHOW_PLAYER 0x6C00001
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 MainId = 3;
+}
+
+
+message MSG_RC_GET_CHALLENGER 0x6C00002
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+
+message MSG_RC_GET_FINALS_PLAYER_LIST 0x6C00005
+{
+    int32 MainId = 1;
+    repeated RC_BattlePlayerMsg RankList = 2;
+}
+
+message RC_BattlePlayerMsg
+{
+	int32 Uid = 1;
+	int32 MainId = 2;
+	RC_RankBaseInfo Rank = 3;
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 4;
+	repeated RC_Hero_Info Heros = 5;
+	int32 Index = 6;
+}
+
+
+message RC_RankBaseInfo
+{
+	int32 Uid = 1;
+	int32 Score =2;
+	int32 Rank =3;
+}
+
+message RC_HFPlayerBaseInfoItem
+{
+	int32 Key = 1;
+	string Value = 2;
+}
+
+message MSG_RCR_RETURN_BATTLE_PLAYER_INFO 0x6C00006
+{
+	RC_BattlePlayerMsg Player1 = 1;
+	RC_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+//伙伴基本信息
+message RC_Hero_Info
+{
+	int32 Id = 1;
+	int32 Level = 2;						//武魂等级
+	int32 StepsLevel = 3;					//进阶等级，星星数
+	int32 Power = 4;						//战力
+	int32 SoulSkillLevel = 5;				//魂技等级
+	int32 GodType = 6;						//成神后的形象
+	int32 DefensiveQueueNum = 7;			//阵营战战布阵
+	int32 DefensivePositionNum = 8;	
+	int32 CrossQueueNum = 9;				//跨服战布阵
+	int32 CrossPositionNum = 10;		
+	 
+	repeated RC_Hero_SoulRing SoulRings = 11;				//魂环信息
+	repeated RC_Hero_SoulBone SoulBones = 12;				//魂骨信息
+
+	RC_Hero_Nature Natures = 13;							//英雄属性
+	RC_Hero_HiddenWeapon HiddenWeapon = 14;	    //暗器信息
+	repeated int32 Equipments = 15;//装备
+}
+
+//伙伴魂环信息
+message RC_Hero_SoulRing
+{
+	int32 Pos = 1;
+	int32 Level =2;
+	int32 SpecId =3;
+	int32 Year =4;
+	int32 Element =5;
+}
+
+message RC_Hero_SoulBone
+{
+	int32 Id = 1;
+	repeated int32 SpecIds = 2;
+}
+
+message RC_Hero_Nature 
+{
+	repeated RC_Hero_Nature_Item List = 1;
+	int64 Hp = 2;				//当前血量
+	int64 MaxHp = 3;			//血量
+}
+
+message RC_Hero_Nature_Item
+{
+    int32 NatureType = 1;
+	int64 Value = 2;
+}
+
+message RC_Hero_HiddenWeapon
+{
+	int32 Id = 1;
+	int32 Star = 2;
+}
+
+message MSG_RC_SET_BATTLE_RESULT 0x6C00007
+{
+	int32 WinUid = 1;
+	int32 TimingId = 2;
+	int32 GroupId = 3;
+	int32 TeamId = 4;
+	int32 FightId = 5;  
+	string FileName = 6;
+}
+
+//决赛信息
+message MSG_RC_SHOW_CROSS_BATTLE_FINALS 0x6C00008
+{
+	int32 TeamId = 1;							//分组情况
+	int32 MianId = 2;							
+}
+
+//查看挑战者信息
+message MSG_RC_SHOW_CROSS_BATTLE_CHALLENGER 0x6C00009
+{
+    int32 Uid = 1;								//玩家ID
+	int32 MainId = 2;
+}
+
+//伙伴基本信息
+message RC_HeroInfo
+{
+	 int32 Id = 1;
+	 int32 Level = 2;						//武魂等级
+	 int32 AwakenLevel = 3;					//觉醒等级，星星数
+	 int32 StepsLevel = 4;					//进阶等级
+	 int32 Power = 5;						//战力
+	 int32 GodType = 6;						//成神后的形象
+	 int32 SoulSkillLevel = 7;				//魂技等级
+	 int32 DefensiveQueueNum = 8;			
+	 int32 DefensivePositionNum = 9;		
+	 int32 CrossQueueNum = 10;				//跨服战布阵
+	 int32 CrossPositionNum = 11;		
+	 int32 EquipIndex = 12;					//EnumerateUtility 中 WuhunEquip
+	 int32 ComboPower = 13;					// 羁绊
+}
+
+//挑战者信息
+message MSG_RC_CROSS_BATTLE_CHALLENGER_HERO_INFO 0x6C00010
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+	repeated RCR_Show_HeroInfo Heros = 3;						// 玩家伙伴信息
+	int32 SeeUid = 4;										//玩家ID
+	int32 SeeMainId = 5;									//服务器ID
+}
+
+//获取录像名
+message MSG_RC_GET_CROSS_VIDEO 0x6C00011
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   int32 MainId = 3;
+}
+
+//获取开始
+message MSG_RC_GET_CROSS_BATTLE_START 0x6C00012
+{
+	
+}
+
+//获取竞猜信息
+message MSG_RC_GET_GET_GUESSING_INFO 0x6C00013
+{
+	repeated int32 Uids = 1;
+}
+
+//挑战者信息
+message MSG_RCR_CROSS_BATTLE_CHALLENGER 0x6C00014
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated RCR_Show_HeroInfo Heros = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+}
+
+message RCR_Show_HeroInfo
+{
+	int32 Id = 1;
+	int32 Level = 2;						//武魂等级
+	int32 StepsLevel = 3;					//进阶等级
+	int32 Power = 4;						//战力
+	int32 ComboPower = 5;					// 羁绊
+	int32 GodType = 6;						//成神后的形象
+	int32 QueueNum = 7;						//战布阵
+	int32 PositionNum = 8;		
+
+	repeated RCR_Show_SoulRing SoulRings = 9;				//魂环信息
+	repeated RCR_Show_SoulBone SoulBones = 10;				//魂骨信息
+	repeated RCR_Show_Equipment Equipments = 11;			//装备信息
+
+	int32 TitleLevel = 12;					//进阶等级
+	int32 SoulSkillLevel = 13;				//魂技等级
+	RCR_Show_HiddenWeapon HiddenWeapon = 14;
+	
+}
+
+message RCR_Show_HiddenWeapon
+{
+	int32 Id = 1;
+	int32 Level = 2;
+	int32 Star = 3;
+	repeated int32 WashList = 4;
+}
+
+//伙伴魂环信息
+message RCR_Show_SoulRing
+{
+	int32 Id = 1;
+	int32 Pos = 2;
+	int32 Year =3;
+	int32 Element = 4;
+	int32 SpecId = 5;
+}
+
+message RCR_Show_SoulBone
+{
+	int32 Id = 1;
+	int32 Prefix = 2;
+
+	repeated int32 SpecIds = 3;
+    int32 Score = 4;
+
+    int32 EquipedHeroId = 5;
+    int32 PartType = 6;
+    int32 AnimalType = 7;
+    int32 Quality = 8;
+
+    int32 MainNatureType = 9;
+    int32 MainNatureValue = 10;
+
+    int32 AdditionType1 = 11;
+    int32 AdditionValue1 = 12;
+    int32 AdditionType2 = 13;
+    int32 AdditionValue2 = 14;
+    int32 AdditionType3 = 15;
+    int32 AdditionValue3 = 16;
+}
+
+message RCR_Show_Equipment
+{
+	int32 Id = 1;
+	int32 Level = 2;
+
+    int32 EquipedHeroId = 3;
+    int32 PartType = 4;
+    RCR_Show_Equipment_Slot Slot = 5;
+    int32 Score = 6;
+}
+
+message RCR_Show_Equipment_Slot
+{
+    repeated RCR_Show_Equipment_Injection Injections = 1; //注能
+    int32 JewelTypeId = 2;
+}
+
+//注能
+message RCR_Show_Equipment_Injection
+{
+    int32 NatureType = 1;
+    int32 NatureValue = 2;
+    int32 InjectionSlot = 3;
+}
+
+//聊天喇叭消息
+message MSG_RC_CHAT_TRUMPET 0x6C00015
+{
+	int32 MainId = 1;
+	int32 ItemId = 2;
+	string Words = 3;
+	RC_SPEAKER_INFO PcInfo = 4;
+}
+
+message RC_SPEAKER_INFO
+{
+	string Name = 1;
+	int32 Camp = 2;		 
+	int32 Level = 3;
+	int32 FaceIcon = 4;
+	bool ShowFaceJpg = 5;
+	int32 FaceFrame = 6;
+	int32 Sex = 7;
+	int32 Title = 8;
+	int32 Uid = 9;
+	int32 TeamId = 10;
+	int32 HeroId = 11;
+	int32 GodType = 12;						//成神后的形象
+	int32 ChatFrameId = 13;
+	int32 ArenaLevel = 14;
+}	
+
+
+message MSG_RC_BROADCAST_ANNOUNCEMENT 0x6C00016
+{
+	int32 Type = 1;
+	repeated string List = 2;
+}
+
+message MSG_RC_GET_RANK_LIST 0x6C00017
+{
+	int32 RankType = 1;
+	int32 Page = 2;
+	int32 ParamId = 3;
+}
+
+// ============================================================
+// ============================ 暗器 0x6C00100 - 0x6C00149
+// ============================================================
+
+message MSG_RC_GET_HIDDER_WEAPON_VALUE 0x6C00101
+{
+}
+
+message MSG_RC_UPDATE_HIDDER_WEAPON_VALUE 0x6C00102
+{
+	int32 RingNum = 1;
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 2;
+}
+
+message MSG_RC_CROSS_NOTES_LIST 0x6C00103
+{
+	int32 Type = 1;
+	repeated RC_CROSS_NOTES List = 2;
+}
+
+message RC_CROSS_NOTES
+{
+	int32 Time = 1;
+	repeated string List = 2;
+}
+
+message MSG_RC_NOTES_LIST_BY_TYPE 0x6C00104
+{
+	int32 Type = 1;
+}
+
+message MSG_RC_GET_SEA_TREASURE_VALUE 0x6C00105
+{
+}
+
+message MSG_RC_UPDATE_SEA_TREASURE_VALUE 0x6C00106
+{
+	int32 RingNum = 1;
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 2;
+}
+
+
+message MSG_RC_UPDATE_RANK_VALUE 0x6C00107
+{
+    int32 RankType = 1;
+	int32 Value = 2;
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 3;
+}
+
+message MSG_RC_GET_RANK_FIRST_INFO 0x6C00108
+{
+	int32 RankType = 1;
+}
+
+message MSG_RC_GET_DIVINE_LOVE_VALUE 0x6C00109
+{
+}
+
+message MSG_RC_UPDATE_DIVINE_LOVE_VALUE 0x6C00110
+{
+	int32 HeartNum = 1;
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 2;
+}
+
+message MSG_RC_GET_STONE_WALL_VALUE 0x6C00111
+{
+}
+
+message MSG_RC_UPDATE_STONE_WALL_VALUE 0x6C00112
+{
+	int32 HammerNum = 1;
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 2;
+}
+
+message MSG_RC_GET_RANK_REWARD 0x6C00113
+{
+	int32 RankType = 1;
+}
+// ============================================================
+// ============================ 跨服boss  cross boss 0x6C00150 - 0x6C00199
+// ============================================================
+
+message MSG_RC_GET_CROSS_BOSS_INFO 0x6C00151
+{
+}
+
+//开始战斗
+message MSG_RC_ENTER_CROSS_BOSS_MAP 0x6C00152
+{
+}
+
+//显示挑战者信息
+message MSG_RC_CROSS_BOSS_CHALLENGER 0x6C00153
+{
+
+}
+
+//开始挑战战斗
+message MSG_RC_CHALLENGE_CROSS_BOSS_MAP 0x6C00154
+{
+
+}
+
+message MSG_RC_CHANGE_CROSS_BOSS_SCORE 0x6C00155
+{
+	repeated RC_HFPlayerBaseInfoItem BaseInfo = 1;
+	int32 SiteId = 2;
+	uint64 ScoreHp = 3;
+	int32 DefenseUid = 4;
+}
+
+// ============================================================
+// ============================ 海岛登高  island high 0x6C00200 - 0x6C00249
+// ============================================================
+
+message MSG_RC_GET_ISLAND_HIGH_INFO 0x6C00200
+{
+	int32 Uid = 1;
+}
+
+
+// ============================================================
+// ============================ cross challenge 0x6C00250 - 0x6C00269
+// ============================================================
+
+
+message MSG_RC_CROSS_CHALLENGE_GET_SHOW_PLAYER 0x6C00250
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 MainId = 3;
+}
+
+
+message MSG_RC_CROSS_CHALLENGE_GET_CHALLENGER 0x6C00251
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+
+message MSG_RC_CROSS_CHALLENGE_GET_FINALS_PLAYER_LIST 0x6C00252
+{
+    int32 MainId = 1;
+    repeated RC_BattlePlayerMsg RankList = 2;
+}
+
+message MSG_RCR_RETURN_CROSS_CHALLENGE_PLAYER_INFO 0x6C00253
+{
+	RC_BattlePlayerMsg Player1 = 1;
+	RC_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+
+message MSG_RC_SET_CROSS_CHALLENGE_RESULT 0x6C00254
+{
+	int32 WinUid = 1;
+	int32 TimingId = 2;
+	int32 GroupId = 3;
+	int32 TeamId = 4;
+	int32 FightId = 5;  
+	string FileName = 6;
+	string BattleInfo = 7;  
+}
+
+//决赛信息
+message MSG_RC_SHOW_CROSS_CHALLENGE_FINALS 0x6C00255
+{
+	int32 TeamId = 1;							//分组情况
+	int32 MianId = 2;							
+}
+
+//查看挑战者信息
+message MSG_RC_SHOW_CROSS_CHALLENGE_CHALLENGER 0x6C00256
+{
+    int32 Uid = 1;								//玩家ID
+	int32 MainId = 2;
+}
+
+//挑战者信息
+message MSG_RC_CROSS_CHALLENGE_CHALLENGER_HERO_INFO 0x6C00257
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+	repeated RCR_Show_HeroInfo Heros = 3;						// 玩家伙伴信息
+	int32 SeeUid = 4;										//玩家ID
+	int32 SeeMainId = 5;									//服务器ID
+}
+
+//获取录像名
+message MSG_RC_GET_CROSS_CHALLENGE_VIDEO 0x6C00258
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   int32 MainId = 3;
+   int32 Index = 4;						//战斗场次	
+}
+
+//获取开始
+message MSG_RC_GET_CROSS_CHALLENGE_START 0x6C00259
+{
+	
+}
+
+//获取竞猜信息
+message MSG_RC_GET_CROSS_CHALLENGE_GUESSING_INFO 0x6C00260
+{
+	repeated int32 Uids = 1;
+}
+
+//挑战者信息
+message MSG_RCR_CROSS_CHALLENGE_CHALLENGER 0x6C00261
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated RCR_Show_HeroInfo Heros = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+}

@@ -1,0 +1,1921 @@
+syntax="proto3";
+package Message.Relation.Protocol.RZ;
+//module Server.Relation.Protocol RZ 0x6500000;
+
+// =================================================
+// ============================= Relation <-> Zone
+// =================================================
+
+
+// ============================================================
+// ============================Team 0x6500000 - 0x6500099
+// ============================================================
+
+message MSG_RZ_TEAM_MEMBER  0x6500000
+{
+	int32 Uid = 1;
+	string Name = 2;
+    int32 Sex = 3;
+    int32 Icon = 4;
+    int32 IconFrame = 5;
+    int32 Level = 6;
+    int32 Job = 7;
+    int32 Camp = 8;
+    bool IsOnline = 9;
+	int32 HeroId = 10;
+    bool IsRobot = 11;
+	int32 BattlePower = 12;
+    int32 Chapter = 13;
+	bool IsAllowOffline = 14;
+	int32 GodType = 15;						//成神后的形象
+	int32 Research = 16;
+}
+
+message MSG_RZ_TEAM_INFO 0x6500001
+{
+	int32 TeamId = 1;
+	int32 CaptainUid = 2;
+	int32 TeamType = 3;
+    repeated MSG_RZ_TEAM_MEMBER Members = 4;
+	bool InviteMirror = 5;
+}
+
+message MSG_RZ_TEAM_TYPE_LIST 0x6500002
+{
+	int32 Result = 1;
+	int32 Uid = 2;
+	int32 OwnTeamId = 3;//自己加入的队伍
+    repeated MSG_RZ_TEAM_INFO Teams = 4;
+	int32 Page = 5;
+	int32 TeamType = 6;
+}
+
+message MSG_RZ_CREATE_TEAM  0x6500003
+{
+	int32 Result = 1;
+	int32 Uid = 2;
+	MSG_RZ_TEAM_INFO Team = 3;
+}
+
+//加入队伍
+message MSG_RZ_JOIN_TEAM 0x6500004
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+	 MSG_RZ_TEAM_INFO Team = 3;
+}
+
+//成员加入
+message MSG_RZ_NEW_TEAM_MEMBER_JOIN 0x6500005
+{
+	int32 Uid = 1;
+	MSG_RZ_TEAM_MEMBER Member = 2;
+	bool Full = 3;
+	bool isInviteMirror = 4;
+}
+
+//成员离开
+message MSG_RZ_TEAM_MEMBER_LEAVE  0x6500006
+{
+	 int32 Uid = 1;
+	 int32 LeaveUid = 2;
+	 int32 TeamId = 3;
+}
+
+//成员换区
+message MSG_RZ_TEAM_MEMEBR_CHANGE_ZONE 0x6500007
+{
+	 int32 Uid = 1;
+	 int32 MemberUid = 2;
+	 int32 SubId = 3;
+}
+
+//离开队伍
+message MSG_RZ_QUIT_TEAM 0x6500008
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+}
+
+//队长转让
+message MSG_RZ_TRANDSFER_CAPTAIN 0x6500009
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+	 int32 NewCapUid = 3;
+}
+
+//通知队员转让队长
+message MSG_RZ_CAPTAIN_CHANGE 0x6500010
+{
+	 int32 Uid = 1;
+	 int32 NewCapUid = 2;
+}
+
+//剔除成员
+message MSG_RZ_KICK_TEAM_MEMBER 0x6500011
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+	 int32 KickUid = 3;
+}
+
+message MSG_RZ_TEAM_MEMBER_BEEN_KICK 0x6500012
+{
+	 int32 Uid = 1;
+	 int32 CapUid = 2;
+}
+
+//申请加入队伍
+message MSG_RZ_ASK_JOIN_TEAM 0x6500013
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+	 MSG_RZ_TEAM_INFO Team = 3;
+}
+
+//队员上线
+message MSG_RZ_TEAM_MEMBER_OFFLINE 0x6500014
+{
+	 int32 Uid = 1;
+	 int32 MemberUid = 2;
+	 int32 CapUid = 3;
+}
+
+//队员离线
+message MSG_RZ_TEAM_MEMBER_ONLINE  0x6500015
+{
+	 int32 Uid = 1;
+	 int32 MemberUid = 2;
+}
+
+message MSG_RZ_INVITE_JOIN_TEAM 0x6500016
+{
+	int32 result = 1;
+	int32 CapUid = 2; 
+	int32 InviteUid = 3;
+	string InviterName = 4;
+	bool Agree = 5;
+	int32 Research = 6;
+	bool InviteMirror = 7;
+}
+
+message MSG_RZ_ASK_INVITE_JOIN_TEAM 0x6500017
+{
+	int32 CapUid = 1;
+	int32 InviteUid = 2;
+	string CapName = 3;
+	int32 CapLevel = 4;
+	int32 Research = 5;
+}
+
+message MSG_RZ_ANSWER_INVITE_JOIN_TEAM 0x6500018
+{
+	 int32 result = 1;
+	 int32 Uid = 2;
+}
+
+message MSG_RZ_ASK_FOLLOW_CAPTAIN 0x6500019
+{
+	 int32 MemberUid = 1;
+	 int32 CapUid = 2;
+}
+
+message MSG_RZ_ANSWER_FOLLOW_CAPTAIN  0x6500020
+{
+	 int32 MemberUid = 1;
+	 int32 MapId = 2;
+	 int32 ChannelId = 3;
+	 float PosX = 4;
+	 float PosY = 5;
+	 int32 Result = 6;
+}
+
+message MSG_RZ_CHANGE_TEAM_TYPE  0x6500026
+{
+	 int32 Result = 1;
+	 int32 TeamType = 2;
+	 int32 LimitUid = 3;
+	 int32 Uid = 4;
+}
+
+message MSG_RZ_NEW_TEAM_DUNGEON 0x6500027
+{
+	int32 Uid = 1;
+	int32 OwnerUid = 2;
+	int32 MapId = 3;
+	int32 Channel = 4;
+}
+
+message MSG_RZ_NEED_TEAM_HELP 0x6500028
+{
+	int32 Result = 1;
+	int32 FriendUid = 2;
+}
+
+//请求帮杀
+message MSG_RZ_REQUEST_TEAM_HELP 0x6500029
+{
+	string Name = 1;
+	int32 Level = 2;
+	int32 TeamType = 3;
+	int32 Camp = 4;
+	int32 TeamId = 5;
+	int32 Uid = 6;
+	int32 Research = 7;
+}
+
+//请求帮杀
+message MSG_RZ_RESPONSE_TEAM_HELP 0x6500030
+{
+	int32 Uid = 1;
+	int32 Result = 2;
+	int32 DungeonId = 3;
+}
+
+
+message MSG_RZ_ASK_PVP_CHALLENGE 0x6500054
+{
+	 int32 sourceUid = 1;
+	 string sourceName = 2;
+	 int32 sourceLevel = 3;
+	 int32 destUid = 4;
+}
+
+message MSG_RZ_PVP_CHALLENGE 0x6500055
+{
+	 string destName = 1;
+	 bool agree = 2;
+	 int32 subId = 3;
+	 int32 destUid = 4;
+	 int32 sourceUid = 5;
+}
+
+message MSG_RZ_TEAM_MEMBER_LEVELUP 0x6500059
+{
+	int32 uid = 1;
+	int32 memberUid = 2;
+	int32 memberLevel = 3;
+	int32 memberChapter = 4;
+	int32 Research = 5;
+}
+
+
+message MSG_RZ_EMAIL_ITEM 0x6500079
+{
+	 uint64 Uid = 1;
+	 int32 Id = 2;
+	 int32 SendTime = 3;
+	 int32 DeleteTime = 4;
+	 int32 Type = 5;
+	 repeated int32 PcUids = 6;
+	 int32 IsGet = 7;
+	 string Rewards = 8;
+	 string Title = 9;
+	 string FromName = 10;
+	 string Body = 11;
+	 string Param = 12;                      //例如：item_id:6021
+}
+
+message MSG_RZ_SEND_EMAILS 0x6500080
+{
+	repeated MSG_RZ_EMAIL_ITEM Emails = 1;
+}
+
+message MSG_RZ_NOTIFY_PEEPED 0x6500081
+{
+	 int32 uid = 1;
+	 string peeperName = 2;
+}
+
+message MSG_RZ_TRY_ASK_FOLLOW_CAPTAIN 0x6500082
+{
+	 int32 MemberUid = 1;
+	 int32 CapUid = 2;
+}
+
+message MSG_RZ_TRY_ANSWER_FOLLOW_CAPTAIN  0x6500083
+{
+	 int32 MemberUid = 1;
+	 int32 MapId = 2;
+	 int32 ChannelId = 3;
+	 float PosX = 4;
+	 float PosY = 5;
+	 int32 Result = 6;
+}
+
+message MSG_RZ_TRY_CREATE_ROBOT_MEMBER  0x6500084
+{
+	int32 TeamId = 1;
+	int32 OwnerUid = 2;
+	int32 MapId = 3;
+	int32 Channel = 4;
+	int32 RobotUid = 5;
+	float RobotNatureRatio = 6;
+	int32 TeamRobotId = 7;
+	string Name = 8;
+	int32 Sex = 9;
+	int32 TeamLevel = 10;
+	int32 GodType = 11;						//成神后的形象
+}
+
+message MSG_RZ_NOTIFY_TEAM_CONT_HUNTING 0x6500085
+{
+	 int32 Uid = 1; 
+	 int32 Result = 2; 
+	 bool Contine = 3;
+}
+
+message MSG_RZ_HUNTING_HELP  0x6500086
+{
+	int32 Result = 1; 
+	int32 Uid = 2; 
+	int32 DungeonId = 3; 
+}
+
+message MSG_RZ_HUNTING_HELP_ASK  0x6500087
+{
+	int32 CapUid = 1;
+	string CapName = 2;
+	int32 CapLevel = 3;
+	int32 DungeonId = 4;
+	int32 InviteUid = 5;
+}
+
+//通知队长队友是否同意
+message MSG_RZ_HUNTING_HELP_ANSWER_JOIN  0x6500088
+{
+	int32 Uid = 1; 
+	bool Agree = 2;
+}
+
+// ============================================================
+// ============================Family 0x6500100 - 0x6500199
+// ============================================================
+
+message MSG_RZ_JOIN_FAMILY 0x6500100
+{
+	 int32 result = 1;
+	 int32 uid = 2;
+	repeated int32 list = 3;
+}
+
+message MSG_RZ_NEW_FAMILY_APPLICANT 0x6500101
+{
+	 int32 uid = 1;
+	 int32 applyUid = 2;
+}
+
+message MSG_RZ_JOIN_FAMILIES 0x6500102
+{
+	 int32 uid = 1;
+	repeated int32 list = 2;
+}
+
+
+message MSG_RZ_CREATE_FAMILY 0x6500103
+{
+	 int32 uid = 1;
+	 int32 result = 2;
+}
+
+message MSG_RZ_UPDATE_FAMILY_INFO 0x6500104
+{
+	 int32 uid = 1;
+	 int32 fid = 2;
+	 int32 title = 3;
+}
+
+message MSG_RZ_ASSIGN_FAMILY_TITLE 0x6500105
+{
+	 int32 uid = 1;
+	 int32 result = 2;
+	 int32 memberUid = 3;
+	 int32 memberTitle = 4;
+	 int32 myTitle = 5;
+}
+
+message MSG_RZ_QUIT_FAMILY 0x6500106
+{
+	 int32 uid = 1;
+	 int32 result = 2;
+	 bool kicked = 3;
+}
+
+message MSG_RZ_KICK_FAMILY_MEMBER 0x6500107
+{
+	 int32 result = 1;
+	 int32 uid = 2;
+	 int32 memberUid = 3;
+}
+
+message MSG_RZ_FAMILY_LEVELUP 0x6500108
+{
+	 int32 uid = 1;
+	 int32 fid = 2;
+	 int32 familyLevel = 3;
+}
+
+message MSG_RZ_FAMILY_CONTENT_EDIT 0x6500109
+{
+	 int32 uid = 1;
+	 int32 result = 2;
+	 int32 type = 3;
+	 string content = 4;
+}
+
+message MSG_RZ_JOIN_FAMILY_SUCCESS 0x6500110
+{
+	 int32 uid = 1;
+	 int32 fid = 2;
+	 int32 level = 3;
+	 int32 title = 4;
+}
+
+message MSG_RZ_RANKING_ALL_LIST 0x6500111
+{
+	repeated MSG_RZ_PLAYER_BASE_INFO Ids = 1;
+	 int32 Page = 2;
+}
+
+message MSG_RZ_PLAYER_BASE_INFO 0x6500112
+{
+	 int32 Uid = 1;
+	 string Name = 2;
+	 int32 FaceIcon =3;
+	 bool ShowFaceJpg =4;
+	 int32 FaceFrame =5;
+	 int32 Level =6;
+	 int32 Sex =7;
+	 int32 LadderScore =8;
+	 bool IsOnline =9;
+	 int32 LogOutTime =10;
+	 int32 PopScore =11;
+	 int32 LadderLevel =12;
+	 int32 Rank =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+}
+
+
+// ============================================================
+// ============================Friend 0x6500300 - 0x6500399
+// ============================================================
+
+message MSG_RZ_FRIEND_HEART_GIVE 0x6500301
+{
+	 int32 GiveHeartUid = 2;
+}
+
+
+message MSG_RZ_CHALLENGE_PLAYER_REQUEST 0x6500303
+{
+	 MSG_RZ_PLAYER_BASE_INFO Attacker = 1;
+	 int32 DefenderUid = 2;
+	 int32 AttackerMainId = 3;
+}
+
+message MSG_RZ_CHALLENGE_PLAYER_RESPONSE 0x6500304
+{
+	 int32 DefenderUid = 1;
+	 int32 AttackerUid = 2;
+	 bool Agree = 3;
+	 int32 Result = 4;
+	 string DefenderName = 5;
+}
+
+message MSG_RZ_CHALLENGE_PLAYER_CANCEL 0x6500305
+{
+	 int32 AttackerUid = 1;
+	 int32 DefenderUid = 2;
+}
+
+message MSG_RZ_CHALLENGE_PLAYER_REQUEST_RETURN 0x6500306
+{
+	 int32 AttackerUid = 1;
+	 int32 DefenderUid = 2;
+	 string DefenderName = 3;
+	 int32 Result = 4;
+}
+
+
+message MSG_RZ_POP_RANK_REFRESH 0x6500401
+{
+}
+
+message MSG_RZ_POP_RANK_CLEAR 0x6500402
+{
+}
+
+
+
+// ============================================================
+// ============================Chat 0x6500500 - 0x6500599
+// ============================================================
+
+
+message MSG_RZ_CHAT_PLAYER_INFO 0x6500500
+{
+	 int32 PcUid = 1;
+	 int32 Level = 2;
+	 int32 Sex = 3;
+	 string Name = 4;
+	 int32 Title = 5;
+	 int32 Grade = 6;
+
+	 int32 faceIcon = 7;
+	 bool showFaceJpg = 8;
+	 int32 faceFrame = 9;
+	 int32 LadderLevel = 10;
+	 int32 ChatFrame = 11;
+	 int32 MainId = 12;
+	 int32 PopScore =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+
+	// double Longitude = 17;
+	 double Latitude = 18;
+}
+
+
+message MSG_RZ_ERROR_CODE 0x6500506
+{
+	 int32 PcUid = 1;
+	 int32 MainId = 2;
+	 int32 ErrorCode = 3;
+}
+
+
+message MSG_RZ_INVITE_FRIGHTING_ERROR 0x6500508
+{
+	 int32 ErrorCode = 1;
+	 int32 PcUid = 2;
+	 int32 ToUid = 3;
+	 int32 MainId = 4;
+}
+
+message MSG_RZ_AGREE_INVITE_FRIGHTING 0x6500509
+{
+	 int32 Guild = 1;
+	 int32 PcUid = 2;
+	 int32 ToUid = 3;
+	 int32 MainId = 4;
+}
+
+message MSG_RZ_CHAT_TRUMPET 0x6500510
+{
+	int32 MainId = 1;	
+	int32 ItemId = 2;
+	string Words = 3;
+	RZ_SPEAKER_INFO PcInfo = 4;
+}
+
+message RZ_SPEAKER_INFO
+{
+	string Name = 1;
+	int32 Camp = 2;		 
+	int32 Level = 3;
+	int32 FaceIcon = 4;
+	bool ShowFaceJpg = 5;
+	int32 FaceFrame = 6;
+	int32 Sex = 7;
+	int32 Title = 8;
+	int32 Uid = 9;
+	int32 TeamId = 10;
+	int32 HeroId = 11;
+	int32 GodType = 12;						//成神后的形象
+	int32 ChatFrameId = 13;
+	int32 ArenaLevel = 14;
+}	
+
+// ============================================================
+// ============================Guild 0x6500600 - 0x6500699
+// ============================================================
+
+message MSG_RZ_MAX_GUILDID 0x6500600
+{
+	 int32 PcUid = 1;
+	 int32 Result = 2;
+	 int32 MaxGuildId = 3;
+}
+
+// ============================================================
+// ============================Email 0x6500700 - 0x6500799
+// ============================================================
+
+message MSG_RZ_DELETE_ALL_EMAI 0x6500700
+{
+	 int32 EmailId = 1;
+	 int32 SendTime = 2;
+	 int32 DeleteTime = 3;
+}
+
+message MSG_RZ_SAVE_EMAI 0x6500701
+{
+	 int32 EmailId = 1;
+	 int32 Id = 2;
+	 int32 EmailType = 3;
+	 int32 PcUid = 4;
+	 string Reward = 5;
+}
+
+// ============================================================
+// ============================Camp 0x6500800 - 0x6500899
+// ============================================================
+message MSG_RZ_WEAK_CAMP 0x6500800
+{
+    int32 PcUid = 1;
+    int32 Camp = 2;
+}
+
+message MSG_RZ_CAMP_RANK_LIST 0x6500801
+{
+    int32 PcUid = 1;
+    int32 CampId = 2;
+    repeated MSG_RZ_CAMP_RANK_INFO RankInfos = 3;
+    int32 Page = 4;
+    int32 TotalCount = 5;
+    int32 OwnerRank = 6;
+}
+
+message MSG_RZ_CAMP_RANK_INFO 0x6500802
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 Prestige = 9;
+    int32 HisPrestige = 10;
+    int32 Family = 11;
+    int32 BattlePower = 12;
+	int32 GodType = 13;						//成神后的形象
+}
+
+message MSG_RZ_ELECTION_INFO 0x6500803
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 HisPrestige = 9;
+    int32 Family = 10;
+    int32 BattlePower = 11;
+    int32 TicketScore = 12;
+}
+
+message MSG_RZ_CAMP_ELECTION_LIST 0x6500804
+{
+    int32 PcUid = 1;
+    int32 CampId = 2;
+    repeated MSG_RZ_ELECTION_INFO ElectionInfos = 3;
+    int32 Page = 4;
+    int32 TotalCount = 5;
+}
+
+message MSG_RZ_UPDATE_CAMP_RANK_PERIOD 0x6500805
+{
+    int32 CurPeriod = 1;
+    int32 RankType =2;
+    string Begin=3;
+    string End =4;
+}
+
+message MSG_RZ_UPDATE_CAMP_ELECTION_PERIOD 0x6500806
+{
+    int32 CurPeriod = 1;
+    int32 RankType =2;
+    string Begin=3;
+    string End =4;
+}
+
+message MSG_RZ_CAMP_PANEL_LIST 0x6500807
+{
+    int32 PcUid = 1;
+    int32 CampId = 2;
+	int32 BoxCount = 3;
+    repeated MSG_RZ_CAMP_RANK_INFO RankInfos = 4;
+    int32 OwnerRank = 5;
+    int32 Period = 6;
+}
+
+message MSG_RZ_CHANGE_CAMP 0x6500808
+{
+    bool Allowed = 1;
+    int32 PcUid = 2;
+    int32 CampId = 3;
+}
+
+message MSG_RZ_UPDATE_RANK_PERIOD 0x6500809
+{
+    int32 CurPeriod = 1;
+    int32 RankType =2;
+    string Begin=3;
+    string End =4;
+}
+
+message MSG_RZ_CAMP_GRAIN 0x6500810
+{
+    map<int32,int32> GrainMap = 1;
+}
+
+
+// ============================================================
+// ============================Show 0x6500900 - 0x6500999
+// ============================================================
+
+message MSG_RZ_GET_SHOW_PLAYER 0x6500901
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 SeeMainId = 3;
+}
+
+message MSG_RZ_NOT_FIND_SHOW_PLAYER 0x6500902
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+}
+
+message MSG_RZ_ONE_SERVER_FIND_SHOW_PLAYER 0x6500903
+{
+	int32 PcUid = 1;
+	int32 ShowPcUid = 2;
+	int32 SeeMainId = 3;
+}
+
+// ============================================================
+// ============================Show 0x6501000 - 0x6501099
+// ============================================================
+
+message MSG_RZ_GET_ARENA_CHALLENGERS 0x6501001
+{
+	int32 PcUid = 1;
+	int32 Rank = 2;
+	repeated MSG_RZ_ARENA_RANK_INFO List = 3;
+}
+
+message MSG_RZ_ARENA_RANK_INFO 0x6501002
+{
+	int32 Uid = 1;
+	int32 Rank = 2;
+	int32 Index = 3;
+	bool IsRobot = 4;
+}
+
+message MSG_RZ_SHOW_ARENA_RANK_INFO 0x6501003
+{
+	int32 PcUid = 1;
+	int32 Rank = 2;
+	repeated MSG_RZ_ARENA_RANK_INFO List = 3;
+	int32 Page = 4;
+    int32 TotalCount = 5;
+}
+
+message MSG_RZ_GET_ARENA_CHALLENGER 0x6501004
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+
+}
+
+message MSG_RZ_NOT_FIND_ARENA_CHALLENGER 0x6501005
+{
+	int32 PcUid = 1;
+	int32 ChallengerUid = 2;
+	repeated int32 ChallengerDefensive = 3;
+	int32 GetType = 4;
+	repeated int32 PcDefensive = 5;
+    repeated int32 CDefPoses = 6;
+    repeated int32 PDefPoses = 7;
+}
+
+message MSG_RZ_CHALLENGE_WIN_CHANGE_RANK 0x6501006
+{
+	int32 PcUid = 1;
+	int32 OldRank = 2;
+	int32 NewRank = 3;
+	bool IsChange = 4;
+
+	string reward = 5;
+	int32 result = 6;
+	int32 oldScore = 7;
+	int32 historyRank = 8;
+}
+
+message MSG_RZ_CHALLENGER_RANK_CHANGE 0x6501007
+{
+	int32 PcUid = 1;
+	int32 OldRank = 2;
+	int32 NewRank = 3;
+}
+
+// ============================================================
+// ============================SecretArea 0x6501100 - 0x6501199
+// ============================================================
+
+message MSG_RZ_SECRET_AREA_RANK_INFO 0x6501101
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 SecretAreaId = 9;
+    int32 PassTime = 10;
+    int32 Family = 11;
+    int32 BattlePower = 12;
+    int32 HisPrestige = 13;
+}
+
+message MSG_RZ_SECRET_AREA_RANK_LIST 0x6501102
+{
+    int32 PcUid = 1;
+    repeated MSG_RZ_SECRET_AREA_RANK_INFO RankList = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+    int32 RankType = 5;
+}
+
+
+
+// ============================================================
+// ============================cross battle 0x6501200 - 0x6501299
+// ============================================================
+
+message MSG_RZ_SHOW_CROSS_RANK_INFO 0x6501201
+{
+	int32 PcUid = 1;
+	int32 Rank = 2;
+	repeated MSG_RZ_CROS_RANK_INFO List = 3;
+	int32 Page = 4;
+    int32 TotalCount = 5;
+}
+
+message MSG_RZ_CROS_RANK_INFO 0x6501202
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 Family = 9;
+    int64 BattlePower = 10;
+	int32 CrossLevel = 11;
+	int32 CrossStar = 12;
+	int32 HeroId = 13;
+	repeated int32 Defensive = 14;
+	int32 GodType = 15;						//成神后的形象
+}
+
+message MSG_RZ_SHOW_CROSS_LEADER_INFO 0x6501203
+{
+	int32 PcUid = 1;
+	repeated MSG_RZ_CROS_RANK_INFO List = 2;
+}
+
+message MSG_RZ_UPDATE_CROSS_RANK 0x6501204
+{
+	int32 PcUid = 1;
+	int32 Rank = 2;
+}
+
+message MSG_RZ_GET_BATTLE_PLAYER 0x6501205
+{
+	RZ_BattlePlayerMsg Player1 = 1;
+	RZ_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+message RZ_BattlePlayerMsg
+{
+	int32 Uid = 1;
+	int32 MainId = 2;
+	repeated HFPlayerBaseInfoItem BaseInfo = 3;
+	int32 Index = 4;
+
+	repeated RZ_HeroInfo Heros = 5;						//英雄属性
+	int32 OldTeam = 6;
+}
+
+//决赛信息
+message MSG_RZ_SHOW_CROSS_BATTLE_FINALS_INFO 0x6501206
+{
+	int32 TeamId = 1;
+	repeated RZ_BattlePlayerMsg List = 2;
+	repeated int32 Fight1 = 3;
+	repeated int32 Fight2 = 4;
+	repeated int32 Fight3 = 5;
+}
+
+//伙伴基本信息
+message RZ_HeroInfo
+{
+	 int32 Id = 1;
+	 int32 Level = 2;						//武魂等级
+	 int32 AwakenLevel = 3;					//觉醒等级，星星数
+	 int32 StepsLevel = 4;					//进阶等级
+	 int32 Power = 5;						//战力
+	 int32 GodType = 6;						//成神后的形象
+	 int32 SoulSkillLevel = 7;				//魂技等级
+	 int32 DefensiveQueueNum = 8;			
+	 int32 DefensivePositionNum = 9;		
+	 int32 CrossQueueNum = 10;				//跨服战布阵
+	 int32 CrossPositionNum = 11;		
+	 int32 EquipIndex = 12;					//EnumerateUtility 中 WuhunEquip
+	 int32 ComboPower = 13;					// 羁绊
+
+	repeated RZ_Hero_SoulRing SoulRings = 14;				//魂环信息
+	repeated RZ_Hero_SoulBone SoulBones = 15;				//魂骨信息
+
+	RZ_Hero_Nature Natures = 16;							//英雄属性
+}
+
+//伙伴魂环信息
+message RZ_Hero_SoulRing
+{
+	int32 Pos = 1;
+	int32 Level =2;
+	int32 SpecId =3;
+	int32 Year =4;
+}
+
+message RZ_Hero_SoulBone
+{
+	int32 Id = 1;
+}
+
+//挑战者信息
+message MSG_RZ_CROSS_BATTLE_CHALLENGER 0x6501207
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated RZ_Show_HeroInfo Heros = 2;						// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+}
+
+//决赛信息
+message MSG_RZ_GET_CROSS_BATTLE_CHALLENGER_HERO_INFO 0x6501208
+{
+	repeated int32 Uids = 1;
+}
+
+
+//挑战者信息
+message MSG_RZ_GET_BATTLE_HEROS 0x6501210
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+	
+	int32 SeeUid = 3;										//玩家ID
+	int32 SeeMainId = 4;									//服务器ID
+}
+
+//获取录像名
+message MSG_RZ_GET_CROSS_VIDEO 0x6501211
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   string VideoName = 3;
+}
+
+message MSG_RZ_CLEAR_PLAYER_FINAL 0x6501212
+{
+}
+
+message MSG_RZ_UPDATE_PLAYER_FINAL 0x6501213
+{
+	map<int32, int32> List = 1;
+}
+
+message MSG_RZ_CLEAR_BATTLE_RANK 0x6501214
+{
+}
+
+message MSG_RZ_BATTLE_START 0x6501215
+{
+	int32 Time = 1;
+	int32 TeamId = 2;
+}
+
+message MSG_RZ_CROSS_BATTLE_SERVER_REWARD 0x6501216
+{
+}
+
+message MSG_RZ_GET_BATTLE_START 0x6501217
+{
+	int32 Time = 1;
+	int32 TeamId = 2;
+}
+
+message MSG_RZ_GET_GET_GUESSING_INFO 0x6501218
+{
+	repeated RZ_BattlePlayerMsg InfoList = 1;
+	repeated MSG_RZ_GUESSING_ITEM_INFO GuessingInfos = 2;
+}
+
+message MSG_RZ_GUESSING_ITEM_INFO 0x6501219
+{
+	int32 Player1 = 1;
+	int32 Player2 = 2;
+	int32 TimingId = 3;
+	int32 Choose = 4;
+	int32 Player1Choose = 5;
+	int32 Player2Choose = 6;
+	int32 Winner = 7;
+}
+
+//选择
+message MSG_RZ_CROSS_GUESSING_CHOOSE 0x6501220
+{
+	int32 Result = 1;
+	int32 Choose = 2;	
+	int32 TimingId = 3;
+	bool HasReward = 4;
+}
+
+message MSG_RZ_OPEN_GUESSING_TEAM 0x6501221
+{
+	int32 TeamId = 1;
+}
+
+message RZ_Show_HeroInfo
+{
+	int32 Id = 1;
+	int32 Level = 2;						//武魂等级
+	int32 StepsLevel = 3;					//进阶等级
+	int32 Power = 4;						//战力
+	int32 ComboPower = 5;					// 羁绊
+	int32 GodType = 6;						//成神后的形象
+	int32 QueueNum = 7;						//战布阵
+	int32 PositionNum = 8;		
+
+	repeated RZ_Show_SoulRing SoulRings = 9;				//魂环信息
+	repeated RZ_Show_SoulBone SoulBones = 10;				//魂骨信息
+	repeated RZ_Show_Equipment Equipments = 11;			//装备信息
+
+	int32 TitleLevel = 12;					//进阶等级
+	int32 SoulSkillLevel = 13;				//魂技等级
+	RZ_Show_HiddenWeapon HiddenWeapon = 14;
+}
+
+//伙伴魂环信息
+message RZ_Show_HiddenWeapon
+{
+	int32 Id = 1;
+	int32 Level = 2;
+	int32 Star = 3;
+	repeated int32 WashList = 4;
+}
+
+//伙伴魂环信息
+message RZ_Show_SoulRing
+{
+	int32 Id = 1;
+	int32 Pos = 2;
+	int32 Year =3;
+	int32 Element = 4;
+}
+
+message RZ_Show_SoulBone
+{
+	int32 Id = 1;
+	int32 Prefix = 2;
+
+	repeated int32 SpecIds = 3;
+    int32 Score = 4;
+
+    int32 EquipedHeroId = 5;
+    int32 PartType = 6;
+    int32 AnimalType = 7;
+    int32 Quality = 8;
+
+    int32 MainNatureType = 9;
+    int32 MainNatureValue = 10;
+
+    int32 AdditionType1 = 11;
+    int32 AdditionValue1 = 12;
+    int32 AdditionType2 = 13;
+    int32 AdditionValue2 = 14;
+    int32 AdditionType3 = 15;
+    int32 AdditionValue3 = 16;
+}
+
+message RZ_Show_Equipment
+{
+	int32 Id = 1;
+	int32 Level = 2;
+
+    int32 EquipedHeroId = 3;
+    int32 PartType = 4;
+    RZ_Show_Equipment_Slot Slot = 5;
+    int32 Score = 6;
+}
+
+message RZ_Show_Equipment_Slot
+{
+    repeated RZ_Show_Equipment_Injection Injections = 1; //注能
+    int32 JewelTypeId = 2;
+}
+
+//注能
+message RZ_Show_Equipment_Injection
+{
+    int32 NatureType = 1;
+    int32 NatureValue = 2;
+    int32 InjectionSlot = 3;
+}
+message MSG_RZ_NOTICE_PLAYER_TEAM_ID 0x6501222
+{
+	int32 Uid = 1;
+	int32 TeanId = 2;
+}
+
+// ============================================================
+// ============================camp build 0x6501300 - 0x6501399
+// ============================================================
+
+message CAMPBUILD_RANK_INFO 
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 BuildValue = 9;
+	int32 TitleLevel = 10;
+}
+
+message MSG_RZ_CAMPBUILD_RANK_LIST 0x6501301
+{
+    CAMPBUILD_RANK_INFO pcInfo = 1;
+    repeated CAMPBUILD_RANK_INFO RankList = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+    int32 RankType = 5;
+}
+
+message MSG_RZ_CAMPBUILD_INFO 0x6501302
+{
+	int32 Camp =1;
+	int32 PhaseNum = 2;
+	string Begin = 3;
+	string End = 4;
+	int32 BuildingValue = 5;
+	bool NeedSync =6;
+	string NextBegin = 7;
+}
+
+
+message MSG_RZ_CAMPBUILD_RESET 0x6501303
+{
+	int32 PhaseNum = 1;
+	string Begin = 2;
+	string End = 3;
+	bool NeedSync =4;
+}
+
+// ============================================================
+// ============================camp battle 0x6501400 - 0x6501499
+// ============================================================
+
+message FORT_DATA 
+{
+	int32 Id = 1;
+	int32 State = 2;
+	int32 Camp = 3;
+	int64 Progress = 4;
+	int64 MaxProgress = 5;
+	int32 Icon = 6;
+	int32 CDTime = 7;
+	int32 Uid = 8;
+}
+
+message CAMPBATTLE_DATA
+{
+	int32 CampId = 1;
+	int32 Progress = 2;
+	int32 Grain = 3;
+	int32 TotalCampScore = 4;
+}
+
+message MSG_RZ_SYNC_CAMPBATTLE_DATA 0x6501401
+{
+	int32 PhaseNum = 1;
+	int32 Step = 2;
+	string BeginTime = 3;
+	string EndTime = 4;
+	repeated CAMPBATTLE_DATA BattleInfoList = 5;
+	repeated FORT_DATA FortList =6;
+	int32 InspireCamp = 7;
+	int32 InspireDValue = 8;
+	int32 ScoreUp = 9;    //当前所有据点收入
+}
+
+message FORT_DUNGEON_DATA
+{
+	int32 DungeonId = 1;
+	int32 Power =2;
+	bool IsBeenHold = 3;
+    repeated CAMP_CHALLENGER_HERO_INFO HeroList = 4;
+}
+
+message ADD_NATURE_DATA
+{
+	int32 Id =1;
+	int32 Value=2;
+}
+
+message MSG_RZ_GET_FORT_DATA 0x6501402
+{
+	int32 FortId = 1;
+	int32 FortState =2;
+	repeated ADD_NATURE_DATA AddNatures = 3;
+    repeated FORT_DUNGEON_DATA Dungeons = 4;
+	int32 CDTime = 5;
+	int32 Uid = 6;
+	int32 ScoreUp = 7; //本据点收益
+}
+
+message MSG_RZ_CLEAR_CAMP_BATTLE_SCORE 0x6501403
+{
+}
+
+
+message CAMPBATTLE_RANK_INFO 
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 ShowValue = 9;
+	int32 TitleLevel = 10;
+}
+
+message MSG_RZ_CAMPBATTLE_RANK_LIST 0x6501404
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+	int32 Camp = 3;
+    repeated CAMPBATTLE_RANK_INFO RankList = 4;
+	int32 Count = 7;
+	CAMPBATTLE_RANK_INFO Info = 8;
+}
+
+message MSG_RZ_CAMP_CREATE_DUNGEON 0x6501405
+{
+	int32 Result = 1;	
+	int32 Camp = 2;	
+	int32 FortId =3;
+	int32 DungeonIndex = 4;
+	int32 DungeonId = 5;
+	map<int32, int32> AddNature = 6;
+	repeated CAMP_CHALLENGER_HERO_INFO HeroList = 7;
+	int32 InspireCamp = 8;
+    int32 InspireDValue = 9;
+	int32 FortCamp = 10;
+	int32 DefenderUid = 11;
+}
+
+//伙伴基本信息
+message CAMP_CHALLENGER_HERO_INFO
+{
+	 int32 Id = 1;
+	 int32 Level = 2;									//武魂等级
+	 int32 AwakenLevel = 3;								//觉醒等级，星星数
+
+	 int32 EquipIndex = 4;
+	 int32 StepsLevel = 5;								//进阶等级
+	 int32 HeroId = 6;
+	 string Name = 8;
+	 int32 BattlePower = 9;
+
+	 RZ_Hero_Nature HeroNature = 10;						//英雄属性
+	 repeated CAMP_CHALLENGER_HERO_SOULRING SoulRings = 11;	//魂环信息
+	 int32 DefensiveQueueNum = 12;			
+	 int32 DefensivePositionNum = 13;		
+	 int32 GodType = 14;						//成神后的形象
+	 repeated RZ_Hero_SoulBone SoulBones = 15;				//魂骨信息
+}
+
+message RZ_Hero_Nature 
+{
+	repeated RZ_Hero_Nature_Item List = 1;
+	int64 Hp = 2;  //当前血量
+	int64 MaxHp = 3;  //血量
+
+//	int32 Pow = 1;    //力量
+//	int32 Con = 2;    //体质
+//	int32 Agi = 3;    //敏捷
+//	int32 Exp = 4;    //爆发
+//	int32 MaxHp = 5;  //血量
+//	int32 Def = 6;    //防御
+//	int32 Atk = 7;    //攻击
+//	int32 Cri = 8;    //暴击
+//	int32 Hit = 9;    //命中
+//	int32 Flee = 10;  //闪避
+//	int32 Imp = 11;   //穿刺
+//	int32 Arm = 12;   //护甲
+//	int32 Res = 13;   //暴抗
+}
+
+message RZ_Hero_Nature_Item
+{
+    int32 NatureType = 1;
+	int64 Value = 2;
+}
+
+//伙伴魂环信息
+message CAMP_CHALLENGER_HERO_SOULRING
+{
+	int32 Pos = 1;
+	int32 Level =2;
+	int32 SpecId =3;
+	int32 Year =4;
+}
+
+
+message MSG_RZ_CAMP_DUNGEON_END 0x6501407
+{
+	int32 FortId = 1;
+	int32 DungeonId = 2;
+    string DefenderName = 3;
+}
+
+
+message MSG_RZ_CAMPBATTLE_END 0x6501408
+{
+	int32 WinCamp = 1;
+}
+
+message MSG_RZ_CHECK_USE_NATURE_ITEM 0x6501409
+{
+	int32 FortId =1;
+	int32 ItemId = 2;
+	int32 Result= 3;
+}
+
+message MSG_RZ_USE_NATURE_ITEM 0x6501410
+{
+	int32 FortId =1;
+	int32 ItemId = 2;
+	int32 Result= 3;
+}
+
+message MSG_RZ_CAMP_BOX_COUNT 0x6501411
+{
+	int32 Camp =1;
+	int32 Count = 2;
+}
+
+
+message MSG_RZ_CAMP_BATTLE_SCORE_ADD 0x6501412
+{
+	int32 Uid = 1;
+	int32 CampType = 2;
+	int32 AddScore = 3;
+}
+
+message MSG_RZ_GIVEUP_FORT 0x6501413
+{
+	int32 Result = 1;
+	int32 FortId = 2;
+}
+
+message MSG_RZ_HOLD_FORT 0x6501414
+{
+	int32 Result = 1;
+	int32 FortId = 2;
+}
+
+message MSG_RZ_CAMPBATTLE_ANNOUNCE 0x6501415
+{
+	 int32 Type = 1;          //类型
+	 repeated string List = 2; //内容
+}
+
+message MSG_RZ_RESET_CAMP_BUILD_COUNTER 0x6501416
+{
+	int32 counter = 1;
+}
+// ============================================================
+// ============================Rank 0x6501500 - 0x6501599
+// ============================================================
+
+message MSG_RZ_GET_RANK_LIST 0x6501501
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+	int32 Camp = 3;
+	int32 Count = 4;
+    repeated PlayerRankMsg RankList = 5;
+	RankBaseInfo Info = 6;
+}
+
+message PlayerRankMsg
+{
+	RankBaseInfo Rank = 1;
+	repeated HFPlayerBaseInfoItem BaseInfo = 2;
+}
+
+
+message RankBaseInfo
+{
+	int32 Uid = 1;
+	int32 Score =2;
+	int32 Rank =3;
+}
+
+message HFPlayerBaseInfoItem
+{
+	int32 Key = 1;
+	string Value = 2;
+}
+
+message MSG_RZ_NEW_RANK_REWARD 0x6501502
+{
+    repeated RZ_NEW_RANK_REWARD List = 1;
+}
+
+message RZ_NEW_RANK_REWARD
+{
+	int32 RankType = 1;
+	bool ShowRedPoint = 2;
+}
+
+message MSG_RZ_RANK_REWARD_LIST 0x6501503
+{
+    int32 RankType = 1;
+    repeated PlayerRankMsg RankList = 2;
+	int32 Page = 3;
+	int32 Count = 4;
+}
+
+message MSG_RZ_GET_RANK_REWARD 0x6501504
+{
+    int32 RankType = 1;
+	int32 Id = 2;
+	int32 Result = 3;
+}
+
+message MSG_RZ_RANK_REWARD_PAGE 0x6501505
+{
+	repeated RZ_RANK_PAGE List = 1;
+}
+
+message RZ_RANK_PAGE
+{
+	int32 RankType = 1;
+	int32 Page = 2;
+}
+// ============================================================
+// ============================Announce 0x6501600 - 0x6501699
+// ============================================================
+message MSG_RZ_INTEGRALBOSS_START 0x6501601
+{
+}
+
+message MSG_RZ_INTEGRALBOSS_END 0x6501602
+{
+}
+
+message MSG_RZ_BROADCAST_ANNOUNCEMENT 0x6501603
+{
+	int32 Type = 1;
+	repeated string List = 2;
+}
+
+// ============================================================
+// ============================Gift 0x6501700 - 0x6501749
+// ============================================================
+message MSG_RZ_GIFT_CODE_REWARD 0x6501701
+{
+	int32 PcUid = 1;	 
+	int32 EmailId = 2;
+	string Rewards = 3;
+}
+
+message MSG_RZ_CONTRIBUTION_INFO 0x6501702
+{
+	int32 PhaseNum = 1;		//期数
+	int32 CurrentValue = 2;	//当前贡献
+	bool GetReward = 3;		//是否领取奖励
+}
+
+message MSG_RZ_CHECK_GIFT_CODE_REWARD 0x6501703
+{
+	string GiftCode = 1;
+	bool CheckResult = 2;
+}
+
+message MSG_RZ_CHECK_CODE_UNIQUE 0x6501704
+{
+	string GiftCode = 1;
+	bool CheckResult = 2;
+}
+
+// ============================================================
+// ============================主题Boss 0x6501750 - 0x6501799
+// ============================================================
+message MSG_RZ_NEW_THEMEBOSS 0x6501750
+{	
+}
+
+// ============================================================
+// ============================金兰 0x6501800 - 0x6501899
+// ============================================================
+
+message MSG_RZ_BROTHERS_INVITE 0x6501801
+{
+	int32 InviterUid = 1;	 
+}
+
+message MSG_RZ_BROTHERS_RESPONSE 0x6501802
+{
+	int32 BrotherUid = 1;	
+	bool Agree = 2;
+}
+
+message MSG_RZ_BROTHERS_REMOVE 0x6501803
+{
+	int32 BrotherUid = 1;	
+}
+
+message MSG_RZ_FRIEND_INVITE 0x6501811
+{
+	int32 InviterUid = 1;	 
+}
+
+message MSG_RZ_FRIEND_RESPONSE 0x6501812
+{
+	int32 FriendUid = 1;	
+	bool Agree = 2;
+}
+
+
+message MSG_RZ_FRIEND_REMOVE 0x6501813
+{
+	int32 FriendUid = 1;	
+}
+
+// ============================================================
+// ============================称号 0x6501900 - 0x6501949
+// ============================================================
+message MSG_RZ_LOSE_ARENA_FIRST 0x6501901
+{
+	int32 Uid = 1;
+}
+
+
+
+
+
+
+
+// ============================================================
+// ============================ 暗器 0x6501950 - 0x6501999
+// ============================================================
+
+message MSG_RZ_GET_HIDDER_WEAPON_VALUE 0x6501951
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_RZ_GET_SEA_TREASURE_VALUE 0x6501952
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_RZ_CLEAR_VALUE 0x6501953
+{
+	int32 GiftType = 1;		
+}
+
+message MSG_RZ_GET_RANK_FIRST_INFO 0x6501954
+{
+	int32 Uid = 1;
+	int32 FirstValue = 2;
+	repeated HFPlayerBaseInfoItem BaseInfo = 3;
+	int32 RankType = 4;
+}
+
+message MSG_RZ_GET_DIVINE_LOVE_VALUE 0x6501955
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_RZ_GET_STONE_WALL_VALUE 0x6501956
+{
+	int32 Uid = 1;
+	int32 Value = 2;
+	int32 TotalValue = 3;
+	int32 FirstValue = 4;
+	repeated HFPlayerBaseInfoItem BaseInfo = 5;
+}
+
+message MSG_RZ_GET_CROSS_RANK_REWARD 0x6501957
+{
+	int32 Uid = 1;
+	int32 RankType = 2;	
+	int32 Rank = 3;
+}
+
+message MSG_RZ_RECORD_RANK_ACTIVE_INFO 0x6501958
+{
+	string RankType = 1;
+	int32 FirstUid = 2;
+	int32 FirstValue = 3;
+	int32 LuckyUid = 4;
+}
+// ============================================================
+// ============================ Cross boss 0x6502000 - 0x6502049
+// ============================================================
+
+message MSG_RZ_GET_CROSS_BOSS_INFO 0x6502001
+{
+   int32 Uid = 1;							
+   int32 MainId = 2;	
+   map<int32, RZ_CrossBossSiteInfo> SiteList = 3;
+   map<int32, RZ_CrossBossDefenser> Defensers = 4;
+   map<int32, int32> SiteDefenseList = 5;
+   map<int32, int32> CurrentSiteList = 6;
+   int32 Score = 7;
+   int32 Result = 8;	
+}
+
+message RZ_CrossBossSiteInfo
+{
+   int32 Id = 1;							
+   uint64 Hp = 2;	
+   uint64 MaxHp = 3;
+}
+
+message RZ_CrossBossDefenser
+{
+	repeated HFPlayerBaseInfoItem BaseInfo = 1;
+}
+
+message MSG_RZ_STOP_CROSS_BOSS_DUNGEON 0x6502002
+{
+	int32 DungeonId = 1;			
+	int32 Uid = 2;
+}
+
+message MSG_RZ_CROSS_BOSS_PASS_REWARD 0x650203
+{
+   int32 DungeonId = 1;			
+}
+
+message MSG_RZ_CROSS_BOSS_RANK_REWARD 0x6502004
+{
+   int32 DungeonId = 1;			
+}
+
+
+// ============================================================
+// ============================ 海岛登高  island high 0x6502050 - 0x6502099
+// ============================================================
+
+message MSG_RZ_GET_ISLAND_HIGH_INFO 0x6502050
+{
+	int32 RankValue = 1;//当前排名
+	int32 LastRankValue = 2;//上个阶段排名
+}
+
+// ============================================================
+// ============================ 充值活动  recharge_activity 0x6502100 - 0x6502109
+// ============================================================
+message MSG_RZ_UPDATE_RECHARGE_ACTIVITY_VALUE 0x6502100
+{
+	int32 GiftType = 1;
+}
+
+
+// ============================================================
+// ============================cross challenge 0x6502110 - 0x6502139
+// ============================================================
+
+message MSG_RZ_SHOW_CROSS_CHALLENGE_RANK_INFO 0x6502110
+{
+	int32 PcUid = 1;
+	int32 Rank = 2;
+	repeated MSG_RZ_CROSS_CHALLENGE_RANK_INFO List = 3;
+	int32 Page = 4;
+    int32 TotalCount = 5;
+}
+
+message MSG_RZ_CROSS_CHALLENGE_RANK_INFO 0x6502111
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 Family = 9;
+    int64 BattlePower = 10;
+	int32 CrossLevel = 11;
+	int32 CrossStar = 12;
+	int32 HeroId = 13;
+	repeated int32 Defensive = 14;
+	int32 GodType = 15;						//成神后的形象
+}
+
+message MSG_RZ_SHOW_CROSS_CHALLENGE_LEADER_INFO 0x6502112
+{
+	int32 PcUid = 1;
+	repeated MSG_RZ_CROSS_CHALLENGE_RANK_INFO List = 2;
+}
+
+message MSG_RZ_UPDATE_CROSS_CHALLENGE_RANK 0x6502113
+{
+	int32 PcUid = 1;
+	int32 Rank = 2;
+}
+
+message MSG_RZ_GET_CROSS_CHALLENGE_PLAYER 0x6502114
+{
+	RZ_BattlePlayerMsg Player1 = 1;
+	RZ_BattlePlayerMsg Player2 = 2;
+	int32 GetType = 3;
+	int32 TimingId = 4;
+	int32 GroupId = 5;
+	int32 TeamId = 6;
+	int32 FightId = 7;  
+}
+
+//决赛信息
+message MSG_RZ_SHOW_CROSS_CHALLENGE_FINALS_INFO 0x6502115
+{
+	int32 TeamId = 1;
+	repeated RZ_BattlePlayerMsg List = 2;
+	repeated int32 Fight1 = 3;
+	repeated int32 Fight2 = 4;
+	repeated int32 Fight3 = 5;
+	repeated MSG_RZ_CROSS_CHALLENGE_WIN_INFO BattleInfoList = 6;
+}
+
+message MSG_RZ_CROSS_CHALLENGE_WIN_INFO
+{
+	int32 BattleId = 1;
+	repeated int32 BattleInfo = 2;
+}
+
+//挑战者信息
+message MSG_RZ_CROSS_CHALLENGE_CHALLENGER 0x6502116
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated RZ_Show_HeroInfo Heros = 2;						// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+}
+
+//决赛信息
+message MSG_RZ_GET_CROSS_CHALLENGE_CHALLENGER_HERO_INFO 0x6502117
+{
+	repeated int32 Uids = 1;
+}
+
+
+//挑战者信息
+message MSG_RZ_GET_CROSS_CHALLENGE_HEROS 0x6502118
+{
+	int32 Uid = 1;										//玩家ID
+	int32 MainId = 2;									//服务器ID
+	
+	int32 SeeUid = 3;										//玩家ID
+	int32 SeeMainId = 4;									//服务器ID
+}
+
+//获取录像名
+message MSG_RZ_GET_CROSS_CHALLENGE_VIDEO 0x6502119
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   string VideoName = 3;
+   int32 Index = 4;						//战斗场次	
+}
+
+message MSG_RZ_CROSS_CHALLENGE_CLEAR_PLAYER_FINAL 0x6502120
+{
+}
+
+message MSG_RZ_CROSS_CHALLENGE_UPDATE_PLAYER_FINAL 0x6502121
+{
+	map<int32, int32> List = 1;
+}
+
+message MSG_RZ_CROSS_CHALLENGE_CLEAR_BATTLE_RANK 0x6502122
+{
+}
+
+message MSG_RZ_CROSS_CHALLENGE_BATTLE_START 0x6502123
+{
+	int32 Time = 1;
+	int32 TeamId = 2;
+}
+
+message MSG_RZ_CROSS_CHALLENGE_SERVER_REWARD 0x6502124
+{
+}
+
+message MSG_RZ_GET_CROSS_CHALLENGE_BATTLE_START 0x6502125
+{
+	int32 Time = 1;
+	int32 TeamId = 2;
+}
+
+message MSG_RZ_GET_CROSS_CHALLENGE_GUESSING_INFO 0x6502126
+{
+	repeated RZ_BattlePlayerMsg InfoList = 1;
+	repeated MSG_RZ_GUESSING_ITEM_INFO GuessingInfos = 2;
+}
+
+//选择
+message MSG_RZ_CROSS_CHALLENGE_GUESSING_CHOOSE 0x6502128
+{
+	int32 Result = 1;
+	int32 Choose = 2;	
+	int32 TimingId = 3;
+	bool HasReward = 4;
+}
+
+message MSG_RZ_CROSS_CHALLENGE_OPEN_GUESSING_TEAM 0x6502129
+{
+	int32 TeamId = 1;
+}
+
+message MSG_RZ_CROSS_CHALLENGE_NOTICE_PLAYER_TEAM_ID 0x6502130
+{
+	int32 Uid = 1;
+	int32 TeanId = 2;
+}
+
+
+// ============================================================
+// ============================warehouse 0x6502140 - 0x6502149
+// ============================================================
+message MSG_RZ_ADD_WAREHOUSE_ITEMINFO 0x6502140
+{
+	 uint64 Uid = 1;
+	 int32 PcUid = 2;
+	 int32 GetTime = 3;	
+	 int32 Type = 4; 
+	 string Rewards = 5;	
+	 string Param = 6;
+}
+
+// ============================================================
+// ============================space time tower 0x6502150 - 0x6502151
+// ============================================================
+message MSG_RZ_SPACETIME_MONSTER_INFO 0x6502150
+{
+    int32 Period = 1;
+    bool Passed = 2;
+    bool NotifyPc = 3;
+}

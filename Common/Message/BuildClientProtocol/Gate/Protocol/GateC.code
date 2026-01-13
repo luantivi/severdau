@@ -1,0 +1,7641 @@
+syntax="proto3";
+package Message.Gate.Protocol.GateC;
+// 0x2100000;
+
+// =================================================
+// ============================= Gate -> Client  0x2100000 --- 0x2100099
+// =================================================
+
+message MODEL_INFO 0x2100009
+{
+	 int32 Head = 1;
+	 int32 Model = 2;
+	repeated int32 FashionIds = 3;
+}
+
+message MSG_GC_CHARACTER_INFO 0x2100010
+{
+	int32 Uid = 1;
+	int32 Sex = 2;
+	string Name = 3;
+
+	int32 Level = 4;
+	int32 MainId = 5;
+	int32 MapId = 6;
+	int32 Channel = 7;
+	float PosX = 8;
+	float PosY = 9;
+	int32 InstanceId =10;
+
+	int32 FaceIcon =11;
+	bool ShowFaceJpg=12;
+
+	MODEL_INFO InitialModel = 13;
+	MODEL_INFO Model = 14;
+
+	int32 TimeCreated = 15;
+	int32 FamilyId = 16;
+	int32 TaskId = 17;
+	int32 MainLineId = 18;
+
+	int32 Title = 19;
+	float Speed = 20;
+	int32 Job = 21;
+	int32 BagSpace = 22;
+	int32 BattlePower = 23;
+	Int64Type HP = 24;
+	Int64Type MaxHP = 25;
+	repeated int32 BranchTaskIds = 26;
+    int32 Camp = 27;
+	int32 HuntingCount = 28;
+    int32 FollowerId = 29;
+	int32 HeroId = 30;
+    int32 AwakenLevel = 31;
+	int32 GuidedId = 32;
+	int32 ResonanceLevel = 33;
+	int32 GodType = 34;						//成神后的形象
+	int64 BattlePower64 = 35; //战斗力long
+}
+
+message MSG_GC_CHARACTER_LIST 0x2100011
+{
+	repeated MSG_GC_ENTER_CHARACTER_INFO list = 1;
+	int32 result = 2;
+}
+
+message MSG_GC_CREATE_CHARACTER 0x2100012
+{
+	 MSG_GC_ENTER_CHARACTER_INFO character = 1;
+	 int32 result = 2;
+}
+
+message MSG_GC_TO_ZONE 0x2100013
+{
+	 int32 result = 1;
+}
+
+message MSG_GC_HEARTBEAT 0x2100015
+{
+}
+
+message MSG_GC_ENTER_ZONE 0x2100016
+{
+	 int32 angle = 1;
+	 int32 mainId = 2;
+	 int32 mapId = 3;
+	 int32 channel = 4;
+	 float posX = 5;
+	 float posY = 6;
+	 int32 instanceId =7;
+	 int32 result = 8;
+
+	repeated MSG_ZGC_NPC_INFO NpcList = 9;
+	repeated MSG_ZGC_GOODS_INFO GoodsList = 10;
+
+	 int32 minChannel = 11;
+	 int32 maxChannel = 12;
+
+     bool NeedAnim = 13;
+
+     bool IsVisable = 14;
+}
+
+message MSG_GC_ENTER_WORLD 0x2100017
+{
+	int32 Token = 1;
+	MSG_GC_CHARACTER_INFO myselfInfo = 2;
+	MSG_ZGC_SYNC_CURRENCIES Currencies = 3;
+	repeated MSG_ZGC_TASK_INFO TaskList =4;
+	//repeated MSG_ZGC_SHOP_INFO ShopList = 5;
+	MSG_ZGC_COUNTER_INFO Counter = 6;
+	MSG_ZGC_TITLE_INFO TitleInfo = 7;
+
+	repeated MSG_ZGC_ACTIVITY_INFO ActivityList = 8;
+	string LastPhyRecoveryTime = 9;
+    MSG_ZGC_CAMP_BASE CampInfo = 10;
+	int32 ServerOpenDays = 11;//当前服务器开启天数
+    int32 ServerLevel = 12;//当前服务器等级
+	int32 OpenServerDate = 13;
+
+	repeated MSG_ZGC_WELFARE_TRIGGER_INFO WelfareTriggerList = 14;
+    repeated int32 ActivityTypeCompleted = 15;
+
+	MSG_ZGC_SYNC_WAREHOUSE_CURRENCIES WarehouseCurrencies = 16;
+}
+
+message MSG_GC_TIME_SYNC 0x2100018
+{
+	 int32 timeStamp = 1;
+}
+
+message MSG_ZGC_ERROR_CODE 0x2100019
+{
+	 int32 ErrorCode = 1;
+}
+
+message MSG_ZGC_NPC_INFO 0x2100020
+{
+	 int32 InstanceId = 1;
+	 int32 ZoneNpcId = 2;
+}
+
+message MSG_ZGC_GOODS_INFO 0x2100021
+{
+	 int32 InstanceId = 1;
+	 int32 ZoneGoodsId = 2;
+	 float X = 3;
+	 float Y = 4;
+	 int32 Angle = 5;
+}
+
+message MSG_ZGC_INTERACTION 0x2100022
+{	
+	 int32 ZoneNpcId = 1;
+	 string Message = 2;
+	 string ArgString = 3;
+	 int32 ArgInt = 4;
+	 float ArgFloat = 5;
+	 int32 InstanceId = 6;
+}
+
+message MSG_GC_RECONNECT_LOGIN 0x2100030
+{
+	 int32 result = 1;
+}
+
+message MSG_ZGC_LOGIN_FREEZE 0x2100031
+{
+	 string Reason = 1;
+	 string Time = 2;
+	 int32 State = 3;
+}
+
+message MSG_GC_BLOWFISHKEY 0x2100032
+{
+	 string BlowfishKey=1;
+}
+
+message MSG_ZGC_SUGGEST 0x2100033
+{
+	 int32 Result=1;
+}
+
+message MSG_ZGC_FIGHTING_COUNT 0x2100034
+{
+	 int32 Win=1;
+}
+
+message MSG_ZGC_FIRST_ADD_EXP 0x2100035
+{
+	 int32 Exp=1;
+}
+
+message MSG_ZGC_CHANGE_CHANNEL 0x2100036
+{
+	 int32 result = 1;
+	 int32 channel = 2;
+}
+
+message MSG_GC_ENTER_CHARACTER_INFO 0x2100037
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 Level = 3;
+	int32 Job = 4;
+	int32 Sex = 5;
+    int32 Camp = 6;
+	int32 HeroId = 7;
+	int32 HeroLevel = 8;
+	int32 HeroTitleLevel = 9;
+    int32 FollowerId = 10;
+	int32 FaceIcon = 11;
+	bool ShowFaceJpg = 12;
+	int32 FashionId = 13;
+	int32 HeroAwrakenLevel = 14;
+}
+
+message MSG_GC_LOGIN_RESULT 0x2100038
+{
+	MSG_GC_ENTER_CHARACTER_INFO Info = 1;
+	int32 Result = 2;
+}
+
+message MSG_GC_NEED_CREATECHAR 0x2100039
+{
+}
+
+message MSG_ZGC_KICK  0x2100040
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_SPECIAL_ACTIVITY_MANAGER  0x2100042
+{
+	repeated MSG_ZGC_SPECIAL_ACTIVITY_INFO List = 1;
+	int32 TotalCount = 2;
+	int32 UseCount = 3;
+}
+
+message MSG_ZGC_SPECIAL_ACTIVITY_INFO
+{
+	 int32 Id = 1;						//活动ID
+	 int32 State = 2;					//状态：ActivityState ： 0是未领取， 1是领取
+	 float CurNum = 3;					//当前数值
+}
+
+message MSG_ZGC_RUNAWAY_ACTIVITY_MANAGER  0x2100043
+{
+	repeated MSG_ZGC_RUNAWAY_ACTIVITY_INFO List = 1;
+	int32 OpenType = 2;
+	int32 OpenTime = 3;
+}
+
+message MSG_ZGC_RUNAWAY_ACTIVITY_INFO
+{
+	 int32 Id = 1;						//活动ID
+	 int32 State = 2;					//状态：ActivityState ： 0是未领取， 1是领取
+	 int32 CurNum = 3;					//当前数值
+}
+
+message MSG_ZGC_RUNAWAY_ACTIVITY_CHANGE 0x2100044
+{
+	repeated MSG_ZGC_RUNAWAY_ACTIVITY_INFO UpdateList = 1;		//更新的活动
+	repeated int32 RemoveList = 2;						//移除的活动
+}
+
+message MSG_ZGC_RUNAWAY_ACTIVITY_COMPLETE 0x2100045             //领取奖励
+{
+	 int32 Result = 1;									//结果
+	 int32 ActivityId = 2;								//活动ID
+	 repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_WEBPAY_RECHARGE_REBATE 0x2100046
+{
+	float Money = 1;			
+	repeated ZGC_WEBPAY_RECHARGE_REBATE List = 2;
+}
+
+message ZGC_WEBPAY_RECHARGE_REBATE
+{
+	 int32 Id = 1;						//活动ID
+	 int32 State = 2;					//状态
+	 float CurNum = 3;					//当前数值
+}
+
+message MSG_ZGC_GET_WEBPAY_REBATE_REWARD 0x2100047
+{
+	int32 Result = 1;		
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+// ============================================================
+// ==========================FieldObject 0x2100100 - 0x2100179
+// ============================================================
+
+message MSG_GC_FieldObject_MOVE 0x2100101
+{
+	 int32 InstanceId = 1;
+	 float PoxX = 2;
+	 float PoxY = 3;
+	 float DestPosX = 4;
+	 float DestPosY = 5;
+	 float Speed = 6;
+}
+
+message MSG_ZGC_CHARACTER_STOP 0x2100102
+{
+	 int32 InstanceId = 1;
+	 float PoxX = 2;
+	 float PoxY = 3;
+}
+
+
+message MSG_GC_CHAR_SIMPLE_INFO 0x2100103
+{
+	 int32 InstanceId = 1;
+	 string Name = 2;
+	 int32 Sex = 3;
+	 int32 Level = 4;
+	 int32 HeroId = 5;
+	 float PosX = 6;
+	 float PosY = 7;
+	 int32 Angle = 8;
+	 int64 Hp = 9;
+	 int64 MaxHp = 10;
+	 int32 Uid = 11;
+	 MODEL_INFO Model = 12;
+	 int32 Title = 13;
+	 float Speed = 14;
+	 float DestX = 15;
+	 float DestY = 16;
+	 bool InRealBody = 17;
+     int32 AwakenLevel = 18;
+     bool IsVisable = 19;
+	 int32 MainTaskId = 20;
+	 int32 GodType = 21;						//成神后的形象
+}
+
+message MSG_GC_BROADCAST_INFO 0x2100104
+{
+	 MSG_GC_CHAR_SIMPLE_INFO CharSimpleInfo = 1;
+	 MSG_GC_FieldObject_MOVE Move = 2;
+	 MSG_ZGC_CHARACTER_STOP Stop = 3;
+	 MSG_GC_CHARACTER_LEAVE CharLeave = 4;
+	 MSG_ZGC_PET_SIMPLE_INFO PetSimpleInfo = 5;
+	 MSG_ZGC_PET_LEAVE PetLeave = 6;
+	 MSG_ZGC_NPC_MOVE NpcMove = 7;
+	 MSG_ZGC_NPC_LEAVE NpcLeave = 8;
+	 MSG_ZGC_NPC_SIMPLE_INFO NpcSimpleInfo = 9;
+	 MSG_ZGC_MONSTER_SIMPLE_INFO MonsterInfo = 10;
+	 MSG_ZGC_MONSTER_LEAVE MonsterLeave = 11;
+	 MSG_ZGC_SKILL_START SkillStart = 12;
+	 MSG_ZGC_SKILL_EFF SkillEff = 13;
+	 MSG_ZGC_CHARACTER_HP Hp = 14;
+	 MSG_ZGC_HERO_SIMPLE_INFO HeroSimpleInfo = 15;
+	 MSG_ZGC_HERO_LEAVE HeroLeave = 16;	
+	 MSG_ZGC_ADD_BUFF AddBuff = 17;
+	 MSG_ZGC_REMOVE_BUFF RemoveBuff = 18;
+	 MSG_ZGC_UPDATE_BASIC_NATURE UpdateNature = 19;
+	 MSG_ZGC_FIELDOBJECT_REVIVE ReviveInfo = 20;
+}
+
+message MSG_GC_BROADCAST_LIST 0x2100105
+{
+	repeated MSG_GC_BROADCAST_INFO List = 1;
+}
+
+message MSG_GC_CHARACTER_ENTER_LIST 0x2100106
+{
+	repeated MSG_GC_CHAR_SIMPLE_INFO CharacterList = 1;
+}
+
+message MSG_GC_CHARACTER_LEAVE 0x2100107
+{
+	repeated int32 InstanceIdList = 1;
+}
+
+message MSG_GC_INSTANCES_REMOVE  0x2100108
+{
+	repeated int32 InstanceIdList = 1;
+}
+
+message MSG_ZGC_PET_SIMPLE_INFO 0x2100109
+{
+	 int32 InstanceId = 1;
+	 int32 typeId = 2;
+	 int32 Level = 3;
+	 float PosX = 4;
+	 float PosY = 5;
+	 int32 OwnerUid = 6;
+	 float DestX = 7;
+	 float DestY = 8;
+	 float Speed = 9;
+	 float Shape = 10;
+	 int32 BreakLevel = 11;
+}
+
+message MSG_GC_PET_ENTER_LIST 0x2100110
+{
+	repeated MSG_ZGC_PET_SIMPLE_INFO PetList = 1;
+}
+
+message MSG_ZGC_PET_LEAVE 0x2100111
+{
+	repeated int32 InstanceIdList = 1;
+}
+
+message MSG_ZGC_NPC_MOVE 0x2100112
+{
+	 int32 InstanceId = 1;
+}
+
+message MSG_ZGC_NPC_LEAVE 0x2100113
+{
+	repeated int32 InstanceIdList = 1;
+}
+
+message MSG_ZGC_NPC_SIMPLE_INFO 0x2100114
+{
+	message MOVE_INFO
+	{
+		 float DestX = 1;
+		 float DestY = 2;
+		 float Duration = 3;
+	}
+	 MOVE_INFO MoveInfo = 1;
+
+	 int32 InstanceId = 2;
+	 int32 ZoneNpcId = 3;
+	 float X = 4;
+	 float Y = 5;
+	 int32 param = 6;
+	 float param2 = 7;
+}
+
+message MSG_GC_NPC_ENTER_LIST 0x2100115
+{
+	repeated MSG_ZGC_NPC_SIMPLE_INFO NpcList = 1;
+}
+
+message MSG_ZGC_MONSTER_SIMPLE_INFO  0x2100116
+{
+	 MSG_ZGC_MONSTER_INFO MonsterInfo = 1;
+	 bool Borning = 2;
+	 float DestX = 3;
+	 float DestY = 4;
+	 float Speed = 5;
+	 float BornTime = 6;
+}
+
+message MSG_ZGC_MONSTER_INFO 0x2100117
+{
+	 int32 InstanceId = 1;
+	 int32 MonsterId = 2;
+	 int64 Hp = 3;
+	 int64 MaxHp = 4;
+	 int32 Angle = 5;
+	 float PosX = 6;
+	 float PosY = 7;
+	 bool InRealBody = 8;	
+}
+
+message MSG_ZGC_MONSTER_LEAVE 0x2100118
+{
+	map<int32,bool> InstanceIdList = 1;
+}
+
+message MSG_GC_MONSTER_ENTER_LIST 0x2100119
+{
+	repeated MSG_ZGC_MONSTER_SIMPLE_INFO MonList = 1;
+}
+
+message MSG_ZGC_CHARACTER_HP 0x2100120
+{
+	 int32 instanceId = 1;
+	 int64 maxHp = 2;
+	 int64 hp = 3;
+	 int64 shieldMaxHp = 4;
+	 int64 shieldHp = 5;
+}
+
+message MSG_ZGC_HERO_SIMPLE_INFO 0x2100121
+{
+	 int32 InstanceId = 1;
+	 int32 HeroId = 2;
+	 int32 Level = 3;
+	 float PosX = 4;
+	 float PosY = 5;
+	 int32 OwnerUid = 6;
+	 float DestX = 7;
+	 float DestY = 8;
+	 float Speed = 9;
+	 bool InRealBody = 10;
+     Int64Type HP = 11;
+     Int64Type MaxHP = 12;
+     int32 AwakenLevel = 13;
+	 int32 EquipIndex = 14;
+	 int32 StepsLevel = 15;
+     int32 HeroPos = 16;
+     repeated int32 SoulRingYears= 17;
+	 int32 SoulSkillLevel = 18;
+	 int32 MonsterHero = 19;
+	 int32 GodType = 20;						//成神后的形象
+}
+
+message MSG_GC_HERO_ENTER_LIST 0x2100122
+{
+	repeated MSG_ZGC_HERO_SIMPLE_INFO HeroList = 1;
+}
+
+message MSG_ZGC_HERO_LEAVE 0x2100123
+{
+	repeated int32 InstanceIdList = 1;
+}
+
+message MSG_ZGC_BATTLEPOWER 0x2100124
+{
+	int32 BattePower = 1;
+}
+
+message MSG_ZGC_FIELDOBJECT_REVIVE 0x2100125
+{
+	int32 InstanceId = 1;
+}
+
+message MSG_ZGC_HIDDEN_WEAPON_INFO 0x2100126
+{
+	int32 InstanceId = 1;
+	int32 HiddenWeaponId = 2;
+}
+
+message MSG_ZGC_HERO_HIDDEN_WEAPON_INFO 0x2100127
+{
+	repeated MSG_ZGC_HIDDEN_WEAPON_INFO HiddenWeapons = 1;
+}
+
+
+// ============================================================
+// =========================Currencies 0x2100180 - 0x2100199
+// ============================================================
+
+message CURRENCY 0x2100181
+{
+	 int32 CurrencyType = 1;
+	 int32 CurrencyCount = 2;
+}
+
+message MSG_ZGC_SYNC_CURRENCIES 0x2100182
+{
+	repeated CURRENCY Currencies = 1;
+}
+
+message ZGC_COUNTER 0x2100183
+{
+	 int32 CounterType = 1;
+	 int32 CounterCount = 2;
+	 int32 NextTime = 3;
+}
+
+message MSG_ZGC_COUNTER_INFO 0x2100184
+{
+	repeated ZGC_COUNTER Counters = 1;
+}
+
+message MSG_ZGC_PLAYER_LEVEL 0x2100185
+{
+	 int32 level = 1;
+	 int32 OldLevel = 2;
+}
+
+message MSG_ZGC_COUNTER_BUY_COUNT 0x2100186
+{
+	int32 Result = 1;
+	int32 CounterType = 2;
+}
+
+//获取非计数器维护的次数
+message MSG_ZGC_GET_SPECIAL_COUNT 0x2100187
+{
+	int32 DelegationCount = 1; //委派事件剩余次数
+}
+
+// ============================================================
+// =========================Bag 0x2100200 - 0x2100249
+// ============================================================
+
+message ITEM 0x2100200
+{
+    uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	 int32 Id = 3;
+	 int32 PileNum = 4;
+	 int32 ActivateState = 5;
+	 int32 GenerateTime = 6;
+}
+
+message MSG_ZGC_BAG_SYNC 0x2100201
+{
+    repeated ITEM Items = 1;
+	repeated MSG_ZGC_SOUL_BONE_ITEM SoulBones = 2;
+	repeated MSG_ZGC_ITEM_SOULRING SoulRings = 3;
+	repeated MSG_ZGC_ITEM_EQUIPMENT Equips = 4;
+	int32 BagSpace  =5;
+	repeated ITEM FaceFrames = 6;
+	repeated ITEM ChatFrames = 7;
+	repeated ITEM HeroFragments = 8;
+	int32 UseBagSpace  =9;
+	bool isEnd = 10;
+}
+
+message MSG_ZGC_BAG_UPDATE 0x2100202
+{
+    repeated ITEM Items = 1;
+    repeated MSG_ZGC_SOUL_BONE_ITEM SoulBones = 2;
+	repeated MSG_ZGC_ITEM_SOULRING SoulRings = 3;
+	repeated MSG_ZGC_ITEM_EQUIPMENT Equips = 4;
+	int32 UsedBagSpace = 5;
+	repeated ITEM FaceFrames = 6;
+	repeated ITEM ChatFrames = 7;
+	repeated ITEM HeroFragments = 8;
+}
+
+//背包扩容
+message MSG_ZGC_BAGSPACE_INC 0x2100203
+{
+	int32 Result=1;
+	int32 BagSpace = 2;
+}
+
+message MSG_ZGC_ITEM_USE 0x2100204
+{
+	 int32 Result=1;
+    uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+	int32 ItemId = 5;
+	int32 MainType = 6;
+}
+
+message MSG_ZGC_ITEM_SELL 0x2100205
+{
+	int32 Result=1;
+	repeated MSG_ZGC_ITEM_ID Uids =2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+}
+
+message MSG_ZGC_EQUIP_FACEFRAME 0x2100206
+{
+	 int32 Result=1;
+	 int32 Id =2;
+}
+
+message MSG_ZGC_ITEM_BUY 0x2100207
+{
+	 int32 Result=1;
+	 int32 Id =2;
+	 int32 MainType =3;
+}
+
+message REWARD_ITEM_INFO 0x2100208
+{
+	 int32 MainType =1;
+	 int32 TypeId =2;
+	 int32 Num =3;
+	 repeated string Param = 4;
+}
+
+message MSG_ZGC_USE_FIREWORKS 0x2100209
+{	
+	 int32 Id = 1;
+	 float PosX = 2;
+	 float PosY = 3;
+}
+
+//道具合成
+message MSG_ZGC_ITEM_COMPOSE 0x2100210
+{
+	int32 Result=1;
+	uint32 UidHigh = 2;
+	uint32 UidLow = 3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+}
+
+//道具分解
+message MSG_ZGC_ITEM_RESOLVE 0x2100211
+{
+	int32 Result=1;
+    uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+}
+
+
+
+message MSG_ZGC_SOUL_BONE_ITEM 0x2100212
+{
+    uint32 UidHigh = 1;
+    int32 Id = 2;
+    int32 PileNum = 3;
+    int32 ActivateState = 4;
+    int32 GenerateTime = 5;
+    int32 EquipedHeroId = 6;
+    int32 PartType = 7;
+    int32 AnimalType = 8;
+    int32 Quality = 9;
+    int32 Prefix = 10;
+    int32 MainNatureType = 11;
+    int32 MainNatureValue = 12;
+    int32 AdditionType1 = 13;
+    int32 AdditionValue1 = 14;
+    int32 AdditionType2 = 15;
+    int32 AdditionValue2 = 16;
+    int32 AdditionType3 = 17;
+    int32 AdditionValue3 = 18;
+    bool Deleted = 19;
+    uint32 UidLow = 20;
+    int32 Score = 21;
+    int32 SpecId1 = 22;
+    int32 SpecId2= 23;
+    int32 SpecId3 =24;
+    int32 SpecId4 =25;
+}
+
+message MSG_ZGC_SOULBONE_SMELT_RESULT 0x2100213
+{
+    int32 ErrorCode = 1;
+    uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+}
+
+message MSG_ZGC_EQUIP_SOULBONE_RESULT 0x2100214
+{
+    int32 ErrorCode = 1;
+    uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+}
+
+//道具打造
+message MSG_ZGC_ITEM_FORGE 0x2100215
+{
+	int32 Result=1;
+    uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+    int32 TypeId = 4;
+	repeated REWARD_ITEM_INFO Rewards = 5;
+}
+
+message MSG_ZGC_ITEM_SOULRING 0x2100216
+{
+    uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	int32 Id = 3;
+	int32 PileNum = 4;
+    int32 Level = 5;
+    int32 Year = 6;
+    int32 EquipedHeroId = 7;
+	int32 AbsorbState = 8;
+    int32 Score = 9;
+    int32 Position = 10;
+	bool Delete = 11;
+	int32 Element = 12;
+}
+
+message MSG_ZGC_NATURE 0x2100217
+{
+	int32 NatureType = 1;
+	int32 NatureValue = 2;
+}
+
+message MSG_ZGC_ITEM_ID 0x1200218
+{
+    uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+}
+
+message MSG_ZGC_FIREWORK_REWARD 0x1200219
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+message MSG_ZGC_ITEM_BATCH_RESOLVE 0x1200220
+{
+	int32 Result=1;
+    repeated MSG_ZGC_ITEM_ID Uids = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_ITEM_USE_BATCH 0x1200221
+{
+	int32 Result=1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+message MSG_ZGC_RECEIVE_ITEM 0x1200222
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+message MSG_ZGC_SOULBONE_QUENCHING 0x1200223
+{
+	int32 Result = 1;
+	repeated int32 Ids = 2;//替换后的特殊效果Id
+}
+
+//道具兑换奖励
+message MSG_ZGC_ITEM_EXCHANGE_REWARD 0x1200224
+{	
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_OPEN_CHOOSE_BOX 0x1200225
+{
+	int32 Result=1;
+    uint64 ItemUid = 2;
+	int32 ItemId = 3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+}
+
+// ============================================================
+// ============================Email 0x2100250 - 0x2100299
+// ============================================================
+
+message MSG_ZGC_EMAIL_REMIND 0x2100251
+{
+}
+
+message MSG_ZGC_EMAIL_OPENE_BOX 0x2100252
+{
+	repeated MSG_ZGC_EMAIL_ITEM List = 1;
+	int32 Page = 2; 
+	bool IsEnd = 3;
+}
+
+message MSG_ZGC_EMAIL_ITEM 0x2100253
+{
+	 uint32 UidHigh = 1;                     //邮件uid
+     uint32 UidLow = 2;
+	 int32 Id = 3;                           //邮件id
+	 int32 SendTime = 4;                     //发送时间
+
+	 int32 Type = 5;                         //任务类型 系统，个人，自定义，活动……
+	 int32 IsRead = 6;                       //邮件读取状态 0未读 1已读 2已接受邮件隐藏任务
+	 int32 IsGet = 7;                        //附件领取状态 0未领 1已领
+	 string From = 8;                        //落款
+	 string Title = 9;                       //标题
+	 repeated REWARD_ITEM_INFO Rewards = 10; //奖励 有奖励时RewardType=6为隐藏任务邮件，其他为附件邮件 
+
+	 int32 DeleteTime = 11;                  //删除时间
+	 string Param = 12;                      //例如：item_id:6021
+}
+
+message MSG_ZGC_EMAIL_READ 0x2100254
+{
+	 uint32 UidHigh = 1;
+     uint32 UidLow = 2;
+	 int32 Id = 3;
+	 int32 SendTime = 4;
+	 string Body = 5;
+}
+
+message MSG_ZGC_PICKUP_ATTACHMENT 0x2100255
+{	
+	 int32 Result = 1;
+	 repeated REWARD_ITEM_INFO Rewards = 2; //奖励
+}
+
+message MSG_ZGC_PICKUP_ATTACHMENT_BATCH 0x2100256
+{	
+	 int32 Result = 1;
+	 repeated REWARD_ITEM_INFO Rewards = 2; //奖励
+	 repeated MSG_ZGC_EMAIL_READ_BATCH Emails = 3; 
+}
+
+message MSG_ZGC_EMAIL_READ_BATCH 0x2100257
+{
+	 uint32 UidHigh = 1;
+     uint32 UidLow = 2;
+	 int32 Id = 3;
+	 int32 SendTime = 4;
+}
+
+// ============================================================
+// ============================Shop 0x2100300 - 0x2100349
+// ============================================================
+
+message MSG_ZGC_SHOP_ITEM 0x2100300
+{
+	 int32 Id = 1;                             //商城商品表id
+	 int32 BuyNum = 2;
+	 string ItemInfo = 3;
+	 MSG_ZGC_SOUL_BONE_ITEM BoneInfo = 4;      //魂骨商品信息
+	 MSG_ZGC_ITEM_EQUIPMENT EquipmentInfo = 5; //装备商品信息
+}
+
+message MSG_ZGC_SHOP_INFO 0x2100301
+{
+	 int32 ShopType = 1;
+	 int32 RefreshCount = 2;//刷新次数
+	 repeated MSG_ZGC_SHOP_ITEM ShopItems = 3;//商品列表
+	 repeated MSG_ZGC_SOUL_BONE_ITEM SoulBones = 4;//魂骨列表
+	 int32 Result = 5;
+}
+
+message MSG_ZGC_SHOP_REFRESH 0x2100302
+{
+	 int32 Result = 1;
+	 int32 ShopType = 2;
+	 MSG_ZGC_SHOP_INFO ShopInfo = 3;
+}
+
+message MSG_ZGC_SHOP_BUY 0x2100303
+{
+	int32 Result = 1;
+	int32 ShopType = 2;
+}
+
+
+message MSG_ZGC_SHOP_SOULBONE_BONUS 0x2100304
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+	int32 BonusId = 3;//增益id
+}
+
+message MSG_ZGC_SHOP_SOULBONE_REWARD 0x2500304
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+	int32 BonusId = 3;//增益id
+}
+
+message MSG_ZGC_SHOP_DAILY_REFRESH 0x2100305
+{
+	repeated MSG_ZGC_SHOP_INFO ShopInfos = 1;
+}
+
+message MSG_ZGC_BUY_SHOP_ITEM 0x2100306
+{
+	int32 Result = 1;
+	MSG_ZGC_SHOP_ITEM Item = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+// ============================================================
+// ============================Recharge 0x2100350 - 0x2100399
+// ============================================================
+
+message MSG_ZGC_RECHARGE_HISTORY 0x2100351
+{
+	 int32 TotalCount  = 1;
+     int32 Page  = 2;
+	repeated MSG_ZGC_RECHARGE_INFO Infos  = 3;
+}
+
+message MSG_ZGC_RECHARGE_INFO 0x2100352
+{
+	 string Time = 1;
+     string OrderId  = 2;
+	 float Money  = 3;
+	 int32 State  = 4;
+}
+
+message MSG_ZGC_RECHARGE_MANAGER 0x2100353
+{
+     int32 First  = 1;
+	 int32 AccumulateTotal  = 2;
+	 int32 AccumulateCurrent  = 3;
+	 int32 AccumulateDaily  = 4;
+     string Rewards  = 5;
+     string Products  = 6;
+     int32 WeekCardEnd = 7;
+     int32 MonthCardTime = 8;
+     int32 SeasonCardTime = 9;
+     int32 WeekCardStart = 10;
+     int32 GrowthFund = 11;	
+	 int32 SuperMonthCardTime = 12;
+	 int32 MonthCardState = 13;
+	 int32 SuperMonthCardState = 14;
+	 repeated int32 AccumulateRechargeRewards = 15;
+	 float AccumulatePrice = 16;
+	 int32 NewRechargeGiftScore = 17;
+	 repeated int32 NewRechargeGiftRewards = 18;
+}
+
+message MSG_ZGC_GET_ORDER_ID 0x2100354
+{
+	 int32 OrderId = 1;
+	 int32 GiftId = 2;
+}
+
+//领取累积充值奖励
+message MSG_ZGC_GET_ACCUMULATE_RECHARGE_REWARD 0x2100355
+{
+	int32 Result = 1;
+	int32 Id = 2;	
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_GET_NEW_RECHARGE_GIFT_REWARD 0x2100356
+{
+	int32 Result = 1;
+	int32 Id = 2;	
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+// ============================================================
+// ============================Friend 0x2100400 - 0x2100499
+// ============================================================
+
+message PLAYER_BASE_INFO 0x2100400
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 Level =3;
+	int32 Sex = 4;
+	
+	int32 Icon = 5; //头像
+	int32 IconFrame = 6; //头像框
+	bool ShowDIYIcon = 7; //显示自定义头像
+
+	bool IsOnline = 8;
+	int32 LogOutTime =9;
+
+	int32 Camp =10;
+	int32 HeroId =11;
+
+	int32 BattlePower = 12;							// 战力
+	int32 LadderLevel = 13;							// 段位
+	int32 MainId =14;
+	int32 GodType = 15;						//成神后的形象
+	int32 Research = 16;
+	int64 BattlePower64 = 17;
+}
+
+
+message MSG_ZGC_FRIEND_RECOMMEND 0x2100401
+{
+	int32 Result = 1;
+	repeated FRIEND_INFO List = 2;
+}
+
+message MSG_ZGC_FRIEND_SEARCH 0x2100402
+{
+	 int32 Result = 1;
+	 FRIEND_INFO Info = 2;
+}
+
+message MSG_ZGC_FRIEND_ADD 0x2100411
+{
+	 int32 Result = 1;
+	 int32 FriendUid = 2;
+	 int32 Flag = 3;
+}
+
+message MSG_ZGC_FRIEND_DELETE 0x2100412
+{
+	 int32 Result = 1;
+	 int32 FriendUid = 2;
+	 int32 Flag = 3;
+}
+
+
+message FRIEND_INFO 0x2100413
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;
+	 bool SendedHeart=2;
+	 int32 FriendScore =3;
+	 bool RecvedHeart = 4;
+}
+
+
+message MSG_ZGC_FRIEND_LIST 0x2100414
+{
+	repeated FRIEND_INFO List = 1;
+}
+
+
+message MSG_ZGC_FRIEND_BLACK_ADD 0x2100421
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+}
+
+message MSG_ZGC_FRIEND_BLACK_DEL 0x2100422
+{
+	 int32 Result = 1;
+	 int32 Uid = 2;
+}
+
+message MSG_ZGC_FRIEND_BLACK_LIST 0x2100423
+{
+	repeated PLAYER_BASE_INFO List = 1;
+}
+
+message MSG_ZGC_FRIEND_HEART_GIVE 0x2100430
+{
+	 int32 Result = 1;
+	 int32 FriendUid = 2;
+	 int32 FriendScore = 3;
+}
+
+
+message MSG_ZGC_FRIEND_HEART_GIVE_COUNT 0x2100431
+{
+	 int32 Count = 1;
+	 int32 LastRefreshTime =2;
+}
+
+message MSG_ZGC_FRIEND_HEART_TAKE_COUNT 0x2100432
+{
+	 int32 Count = 1;
+	 int32 LastRefreshTime =2;
+}
+
+message MSG_ZGC_FRIEND_HEART_COUNT_BUY 0x2100433
+{
+	int32 Result = 1;
+	bool IsGiveCount = 2;
+}
+
+message MSG_ZGC_FRIEND_RECENT_LIST 0x2100409
+{
+	repeated FRIEND_INFO List = 1;
+}
+
+message MSG_ZGC_RANKING_FRIEND_LIST 0x2100426
+{
+	repeated PLAYER_BASE_INFO List = 1;
+	 PLAYER_BASE_INFO info = 2;
+}
+
+message MSG_ZGC_RANKING_ALL_LIST 0x2100427
+{
+	repeated PLAYER_BASE_INFO List = 1;
+	 int32 Index = 2;
+	 int32 Total = 3;
+	 PLAYER_BASE_INFO info = 4;
+}
+
+message MSG_ZGC_RANKING_NEARBY_LIST 0x2100428
+{
+	repeated PLAYER_BASE_INFO List = 1;
+	 int32 Index = 2;
+	 int32 Total = 3;
+	 PLAYER_BASE_INFO info = 4;
+}
+
+message MSG_ZGC_REPAY_FRIENDS_HEART 0x2100434
+{
+	 int32 Result = 1;
+	 repeated FRIEND_SCORE_INFO ScoresInfo = 2;
+}
+
+message FRIEND_SCORE_INFO
+{
+	int32 FriendUid = 1;
+	int32 FriendScore = 2;
+}
+// ============================================================
+// ============================Guild 0x2100500 - 0x2100599
+// ============================================================
+
+message MSG_ZGC_CREATE_GUILD 0x2100501
+{
+	 int32 Result = 1;
+}
+
+// ============================================================
+// ============================Chat 0x2100600 - 0x2100699
+// ============================================================
+
+message PLAYER_INFO 0x2100600
+{
+	 int32 PcUid = 1;         //玩家id
+	 int32 Level = 2;         //等级
+	 int32 Sex = 3;           //性别
+	 string Name = 4;         //玩家名称
+	 int32 Title = 5;         //玩家称号
+	 int32 Camp = 6;          //阵营
+	 int32 faceIcon = 7;      //系统头像id
+	 bool showFaceJpg = 8;    //显示自定义头像
+	 int32 faceFrame = 9;     //头像框id
+	 int32 TeamId = 10;       //队伍id
+	 int32 HeroId = 11;       //主角id
+	 int32 GodType = 12;						//成神后的形象
+	 int32 ArenaLevel = 13;  //竞技场段位
+}
+
+//喇叭
+message MSG_ZGC_CHAT_TRUMPET 0x2100608
+{
+	 PLAYER_INFO PcInfo = 1;              //玩家信息
+	 int32 ItemId = 2;                    //道具id
+	 string Words =3;                     //内容
+	 int32 EffId = 4;                     //特效id
+	 int32 Time = 5;                      //发送时间
+	 int32 ChatFrameId = 6;               //气泡框id
+	 int32 MainId = 7;                    //服id
+	 bool SensitiveWord = 8;              //是否说敏感字
+}
+
+message MSG_ZGC_CHAT_TRUMPET_RESULT 0x2100609
+{
+	enum RESULT
+	{
+		SUCCESS = 0;
+		ERROR = 1;
+	}
+	 RESULT Result = 1;
+}
+
+//公告
+message MSG_GC_ANNOUNCEMENT 0x2100610
+{
+	 int32 Type = 1;          //类型
+	 repeated string List = 2; //内容
+	 bool Bottom = 3;			 // 是否在聊天框展示
+}
+
+message MSG_ZGC_NEARBY_EMOJI 0x2100611
+{
+	 int32 EmojiId = 1;
+	 int32 InstanceId = 2;
+}
+
+//举报
+message MSG_ZGC_TIP_OFF 0x2100612
+{
+	 int32 DestUid = 1;
+	 int32 Result = 2;
+}
+
+//广播
+message MSG_ZGC_CHAT_BROADCAST 0x2100613
+{
+	repeated MSG_ZGC_CHAT_INFO Words = 1;     //世界频道的发言
+	repeated MSG_ZGC_CHAT_TRUMPET Trumpet = 2; //喇叭发言
+}
+
+//message MSG_GC_NEARBY_ROOM 0x2100614
+//{
+//	 int32 RoomId = 1;
+//}
+
+message MSG_ZGC_SILENCE 0x2100615
+{
+	 string Reason = 1;
+	 string Time = 2;
+}
+
+//购买气泡框
+message MSG_ZGC_ACTIVITY_CHAT_BUBBLE 0x2100616
+{
+	 int32 Result = 1;
+}
+
+//检查聊天限制
+message MSG_ZGC_CHECK_CHATLIMIT 0x2100617
+{
+	enum RESULT
+	{
+		SUCCESS = 0;
+		ERROR = 1;
+	}
+	RESULT Result = 1;
+	int32 ChatChannel = 2; //聊天频道id
+	int32 ReasonId = 3;    //不能使用频道的原因id
+}
+
+//购买喇叭
+message MSG_ZGC_BUY_TRUMPET 0x2100618
+{	
+	int32 ItemId = 1;
+	int32 Result = 2;	
+}
+
+//聊天
+message MSG_ZGC_CHAT_INFO 0x2100619
+{
+	PLAYER_INFO PcInfo = 1;      //玩家信息
+	int32 ChatChannel = 2;       //聊天频道
+	string Content = 3;          //内容	
+	int32 Time = 4;              //发送时间
+	int32 EmojiId = 5;           //表情id					
+	int32 ChatFrameId = 6;       //聊天气泡框id
+	bool SensitiveWord = 7;      //是否说了敏感字
+}
+
+
+message MSG_ZGC_CHAT_LIST 0x2100620
+{
+	repeated MSG_ZGC_CHAT_INFO List = 1;
+}
+
+message MSG_ZGC_CHAT 0x2100621
+{
+	int32 Result=1;
+	int32 toUid = 2;
+}
+
+message MSG_ZGC_NEW_BUBBLE_LIST 0x2100622
+{
+	repeated int32 ItemIdList = 1;
+}
+
+message MSG_ZGC_SENSITIVE_WORD 0x2100623
+{	
+	int32 Result = 1;
+}
+// ============================================================
+// ============================Task 0x2100700 - 0x2100799
+// ============================================================
+
+//任务基本信息
+message MSG_ZGC_TASK_INFO 0x2100702
+{
+	int32 Id = 1;										//任务ID
+	int32 ParamType = 2;								//任务类型
+	int32 CurNum = 3;									//当前数量
+	int32 ParamNum = 4;									//需要完成数量
+	int32 Time = 5;										//接任务时间
+	int32 MainType = 6;									//任务主类型
+}
+
+//任务更新
+message MSG_ZGC_TASK_CHANGE 0x2100703
+{
+	repeated MSG_ZGC_TASK_INFO AddList = 1;				//新增任务
+	repeated MSG_ZGC_TASK_INFO UpdateList = 2;			//已有任务更新
+	repeated int32 RemoveList = 3;						//删除任务
+}
+
+//获得任务通知（目前只有隐藏任务使用）
+message MSG_ZGC_GET_TASK_RESULT 0x2100704
+{
+	enum RESULT
+	{
+		SUCCESS = 0;
+		ERROR = 1;
+	}
+	RESULT Result = 1;									
+	int32 TaskId = 2;									
+}
+
+//采集任务结果
+message MSG_ZGC_TASK_COLLECT 0x2100705
+{
+	enum RESULT
+	{
+		SUCCESS = 0;
+		ERROR = 1;
+	}
+	RESULT Result = 1;									
+}
+
+//任务完成结果
+message MSG_ZGC_TASK_COMPLETE 0x2100706
+{
+	enum RESULT
+	{
+		SUCCESS = 0;
+		ERROR = 1;
+		ChapterBotOpend = 2;
+	}
+	RESULT Result = 1;
+	int32 TaskId = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_USE_TASKFLY_ANSWER 0x2100707
+{
+	 bool HasAnim = 1;
+	 bool NeedBlack = 2;
+	 int32 ErrorCode=3;
+}
+message MSG_ZGC_TASKFLY_POSITION_SETDONE 0x2100708
+{
+}
+
+message MSG_ZGC_TASK_FINISH_STATE 0x2100709
+{
+	int32 DailyFinishNum = 1;
+	int32 WeeklyFinishNum = 2;
+	repeated int32 DailyRewardList = 3;
+	repeated int32 WeeklyRewardList = 4;
+	int32 Period = 5;
+}
+
+message MSG_ZGC_TASK_FINISH_STATE_REWARD 0x2100710
+{
+	int32 Result = 1;//结果
+	repeated REWARD_ITEM_INFO Rewards = 2;//奖励
+}
+
+//message MSG_ZGC_TASK_LIST 0x2100701
+//{
+//	repeated MSG_ZGC_TASK_INFO List = 1;
+//}
+//message MSG_ZGC_TASK_BATTLE_REWARD 0x2100709
+//{
+//	repeated REWARD_ITEM_INFO Rewards =1;
+//}
+
+// ============================================================
+// ============================Activity 0x2100800 - 0x2100899
+// ============================================================
+
+message MSG_ZGC_ACTIVITY_LIST 0x2100801
+{
+	repeated MSG_ZGC_ACTIVITY_INFO List = 1;
+}
+
+message MSG_ZGC_ACTIVITY_INFO 0x2100802
+{
+	 int32 Id = 1;						//活动ID
+	 int32 State = 2;					//状态：ActivityState ： 0是未领取， 1是领取
+	 int32 CurNum = 3;					//当前数值
+	 int32 Param = 4;					//当前数值
+}
+
+message MSG_ZGC_ACTIVITY_CHANGE 0x2100803
+{
+	repeated MSG_ZGC_ACTIVITY_INFO UpdateList = 1;		//更新的活动
+	repeated int32 RemoveList = 2;						//移除的活动
+}
+
+message MSG_ZGC_ACTIVITY_COMPLETE 0x2100804             //领取奖励
+{
+	 int32 Result = 1;									//结果
+	 int32 ActivityId = 2;								//活动ID
+	repeated REWARD_ITEM_INFO Rewards = 3;				//奖励
+}
+
+message MSG_ZGC_QUESTIONNAIRE_COMPLETE 0x2100805
+{
+	enum RESULT
+	{
+		SUCCESS = 0;
+		ERROR = 1;
+	}
+	 RESULT Result = 1;
+}
+
+message MSG_GC_LOGIN_WAIT_QUEUE 0x2100806
+{
+	 int32 index = 1;
+	 int32 waitingTime = 2;
+}
+
+message MSG_ZGC_DAILY_QUESTION_COUNTER 0x2100807
+{
+	 int32 countLeft = 1;
+}
+
+message MSG_ZGC_DAILY_QUESTION_REWARD 0x2100808
+{
+	 int32 result = 1;
+}
+
+message MSG_ZGC_ACTIVITY_TYPE_COMPLETE 0x2100809         //领取奖励
+{
+	 int32 Result = 1;									//结果
+	 repeated int32 ActivityIds = 2;							//活动ID
+	 repeated REWARD_ITEM_INFO Rewards = 3;				//奖励
+}
+
+message MSG_ZGC_ACTIVITY_RELATED_COMPLETE 0x2100810         //领取奖励
+{
+	 int32 Result = 1;									//结果
+	 repeated int32 ActivityIds = 2;							//活动ID
+	 repeated REWARD_ITEM_INFO Rewards = 3;				//奖励
+}
+
+message MSG_ZGC_RECHARGE_REBATE_INFO 0x2100811         //充值返利
+{
+	bool HaveRebate = 1;
+	int32 TotalMoney = 2;
+	int32 RebateStartTime = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+message MSG_ZGC_RECHARGE_REBATE_GET_REWARD 0x2100812         //充值返利领取奖励
+{
+	int32 Result = 1;//结果
+	repeated REWARD_ITEM_INFO Rewards = 2;//奖励
+}
+
+message MSG_ZGC_SPECIAL_ACTIVITY_CHANGE 0x2100813
+{
+	repeated MSG_ZGC_SPECIAL_ACTIVITY_INFO UpdateList = 1;		//更新的活动
+	repeated int32 RemoveList = 2;						//移除的活动
+	int32 TotalCount = 3;
+	int32 UseCount = 4;
+}
+
+message MSG_ZGC_SPECIAL_ACTIVITY_COMPLETE 0x2100814             //领取奖励
+{
+	 int32 Result = 1;									//结果
+	 int32 ActivityId = 2;								//活动ID
+}
+
+// ============================================================
+// ========================ShowInfo 0x2101000 - 0x2101099
+// ============================================================
+
+
+message MSG_ZGC_SHOW_PLAYER 0x2101001
+{
+	int32 Result = 1;									// 查看结果反馈
+	SHOW_PLAYER_INFO PlayerInfo = 2;					// 查看的玩家信息
+	repeated MSG_ZGC_HERO_INFO HeroList = 3;			// 玩家伙伴信息
+	repeated MSG_ZGC_SOUL_BONE_ITEM SoulBones = 4;		// 伙伴魂骨信息
+	repeated MSG_ZGC_ITEM_SOULRING SoulRings = 5;		// 伙伴魂环信息
+	repeated MSG_ZGC_ITEM_EQUIPMENT Equips = 6;			// 伙伴装备信息
+	bool IsEnd = 7;
+}
+
+message SHOW_PLAYER_INFO 0x2101002
+{
+	int32 Uid = 1;										// 玩家
+	string Name = 2;									// 名字
+	int32 Level = 3;									// 等级
+	int32 Job = 4;										// 职业
+	int32 Sex = 5;										// 性别
+    int32 Camp = 6;										// 阵营
+	int32 FaceIcon = 7;									// 头像
+	bool ShowFaceJpg = 8;								// 自定义头像
+	int32 FashionId = 9;								// 时装皮肤
+	int32 Power = 10;									// 战力
+	int32 MainTask = 11;								// 主线任务
+	string FamilyName = 12;								// 家族
+	int32 LadderLevel = 13;								// 竞技场等级
+	string Title =14;									// 称号
+	int32 GodType = 15;						//成神后的形象
+}
+
+
+
+message SHOW_SPACEINFO 0x2101003
+{
+	 string Signature = 1;
+	 int32 Sex = 2;
+	 string Birthday = 3;
+	 int32 PopScore = 4;
+	 int32 HighestPopScore = 5;
+	 bool ShowVoice=6;
+	 double Longitude =7;
+	 double Latitude=8;
+	 int32 Title = 9;
+}
+
+
+message MSG_ZGC_CHANGE_NAME 0x2101004
+{
+	 int32 Result = 1;
+	 string Name = 2;
+}
+
+message MSG_ZGC_SHOW_FACEICON 0x2101005
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_SHOW_FACEJPG 0x2101006
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_SET_SEX 0x2101007
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_SET_BIRTHDAY 0x2101008
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_SET_SIGNATURE 0x2101009
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_SHOW_VOICE 0x2101010
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_PRESENT_GIFT 0x2101011
+{
+	 int32 Result=1;
+	 int32 TargetId = 2;
+	 int32 Id = 3;
+	 int32 Num = 4;
+}
+
+message MSG_ZGC_SET_SOCIAL_NUM 0x2101012
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_GET_SOCIAL_NUM 0x2101013
+{
+	 int32 Result =1;
+	 int32 InfoShowType =2;
+	 string WNum = 3;
+	 string QNum = 4;
+}
+
+message MSG_ZGC_GEOGRAPHY 0x2101014
+{
+	 double Longitude = 1;
+	 double Latitude = 2;
+}
+
+message MSG_ZGC_UPDATE_SOME_SHOW 0x2101015
+{
+	 int32 LadderHistoryMaxScore = 1;
+	 int32 LadderTotalWinNum = 2;
+	 int32 PopScore = 3;
+	 int32 HighestPopScore = 4;
+	 string GiftMsg = 5;
+	 int32 Sex = 6;
+}
+
+message MSG_ZGC_SHOW_CAREER 0x2101016
+{
+	 int32 PcUid = 1;
+	repeated MSG_ZGC_CAREER_ITEM ContentList = 2;
+	 int32 ChapterId = 3;
+}
+
+message MSG_ZGC_CAREER_ITEM 0x2101017
+{
+	 int32 ContentId = 1;
+	repeated string Params = 2;
+}
+
+message MSG_ZGC_GET_GIFTRECORD 0x2101018
+{
+	 int32 Result=1;
+	repeated string GiftRecords =2;
+}
+
+message MSG_ZGC_TITLE_INFO 0x2101019
+{
+	 int32 CurTitle = 1;
+	 repeated int32 Titles = 2;
+	 repeated int32 NewTitles = 3;
+	 repeated int32 OverTimeTitles = 4;
+}
+
+message MSG_ZGC_CHANGE_TITLE_ANSWER 0x2101020
+{
+	 int32 result = 1;
+	 int32 curTitle = 2;
+}
+
+message MSG_ZGC_NOTIFY_PLAYER_SHOW 0x2101021
+{
+	SHOW_PLAYER_INFO PlayerInfo = 1;				//偷窥者需信息
+}
+
+
+message MSG_ZRZ_RETURN_PLAYER_SHOW 0x2101022
+{
+	int32 result = 1;
+	int32 PcUid = 2;
+	int32 ShowPcUid = 3;
+	MSG_ZGC_SHOW_PLAYER ShowInfo = 4;					//被查看信息
+	int32 SeeMainId = 5;
+}
+
+message MSG_ZR_ADD_PLAYER_SHOW 0x2101023
+{
+	MSG_ZRZ_RETURN_PLAYER_SHOW Info = 1;					//被查看信息
+}
+
+message MSG_ZGC_NEW_TITLE 0x2101024
+{
+	int32 TitleId = 1;
+}
+
+message MSG_ZGC_TITLE_CONDITION_COUNT 0x2101025
+{
+	int32 TitleId = 1;
+	int32 Count = 2;
+}
+
+message MSG_ZGC_LOOK_TITLE 0x2101026
+{
+	int32 TitleId = 1;	
+}
+// ============================================================
+// ============================Photo 0x2101200 - 0x2101299
+// ============================================================
+
+message MSG_ZGC_UPLOAD_PHOTO 0x2101201
+{
+	 string phothName = 1;
+	 int32 result = 2;
+}
+
+message MSG_ZGC_REMOVE_PHOTO 0x2101202
+{
+	 string photoName = 1;
+	 int32 result = 2;
+}
+
+message MSG_ZGC_PHOTO_LIST 0x2101203
+{
+	 int32 ownerUid = 1;
+	repeated string photoList = 2;
+}
+
+message POP_RANK_PLAYER 0x2101205
+{
+	 int32 uid = 1;
+	 string name = 2;
+	 int32 faceIcon = 3;
+	 bool showFaceJpg = 4;
+	 int32 faceFrame = 5;
+	 int32 level = 6;
+	 int32 score = 7;
+	 string familyName = 8;
+	 int32 ladderLevel = 9;
+}
+
+message MSG_ZGC_POP_RANK 0x2101206
+{
+	 int32 page = 1;
+	repeated POP_RANK_PLAYER playerList = 2;
+	 int32 myRank = 3;
+	 int32 totalCount = 4;
+}
+
+// ============================================================
+// ============================Radio 0x2101400 - 0x2101499
+// ============================================================
+
+message MSG_ZGC_RADIO_ALL_ANCHOR_RANK 0x2101401
+{
+	repeated MSG_ZGC_ANCHOR_INFO List = 1;
+}
+
+message MSG_ZGC_RADIO_ANCHOR_CONTRIBUTION_RANK 0x2101402
+{
+	 int32 AnchorId = 1;
+	repeated PLAYER_BASE_INFO List = 2;
+	 PLAYER_BASE_INFO MyInfo = 3;
+}
+
+message MSG_ZGC_RADIO_ALL_CONTRIBUTION_RANK 0x2101403
+{
+	repeated PLAYER_BASE_INFO List = 1;
+}
+
+message MSG_ZGC_RADIO_CONTRIBUTION_REWARD 0x2101404
+{
+	 int32 RewardId = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+
+}
+
+message MSG_ZGC_RADIO_GIFT 0x2101405
+{
+	 int32 ItemId = 1;
+	 int32 Num = 2;
+	 PLAYER_BASE_INFO Info = 3;
+	 int32 AnchorId = 4;
+}
+
+message MSG_ZGC_ANCHOR_INFO 0x2101406
+{ 
+	 int32 Id = 1;
+	 uint64 Num = 2;
+}
+
+
+// ============================================================
+// ============================Battle 0x2102000 - 0x2102099
+// ============================================================
+
+// 技能伤害信息 
+message MSG_ZGC_DAMAGE 0x2102000
+{
+     int32 TargetId = 1;  // 被伤害的target instance id
+	 int64 Damage = 2;    // 掉血数值
+	 bool Critical = 3;   // 此次伤害是否为暴击
+	 bool Dodge = 4;      // 此次伤害是否成功闪避
+	 int32 DamageType = 5; // 伤害类型 普攻 技能 中毒 燃烧等 见枚举值DamageType
+	 bool Immune = 6;      // 此次伤害是否免疫
+	 int64 ExtraDamage = 7; //额外伤害数值
+}
+
+// 技能开始 用于前端开始播放技能动画
+message MSG_ZGC_SKILL_START  0x2102001
+{
+	int32 Success = 1;   // 1表示释放成功 其他值代表失败
+	int32 CasterId = 2; // 技能施法者的instance id
+	int32 SkillId = 3;  // 使用的技能id
+	int32 TargetId = 4; // 技能目标的instance id
+	float SkillPosX = 5; // 技能施法坐标点x坐标
+	float SkillPosY = 6; // 技能施法坐标点y坐标
+	float AngleX = 7;    // 施法者的朝向x坐标
+	float AngleY = 8;    // 施法者的朝向y坐标
+}
+
+// 技能效果
+message MSG_ZGC_SKILL_EFF 0x2102002
+{
+	 int32 CasterId = 1; // 技能施法者的instance id
+	 int32 SkillId = 2;  // 使用的技能id
+	 int32 TargetId = 3; // 技能目标的instance id
+	 float SkillPosX = 4; // 技能施法坐标点x坐标
+	 float SkillPosY = 5; // 技能施法坐标点y坐标
+	 float AngleX = 6;    // 施法者的朝向x坐标
+	 float AngleY = 7;    // 施法者的朝向y坐标
+	 repeated MSG_ZGC_DAMAGE damageList = 8; // 技能结算的伤害信息
+}
+
+// 技能预警
+message MSG_ZGC_SKILL_ALARM  0x2102003
+{
+	int32 CasterId = 1; // 技能施法者的instance id
+	int32 SkillId = 2;  // 使用的技能id
+	int32 TargetId = 3; // 技能目标的instance id
+	float SkillPosX = 4; // 技能施法坐标点x坐标
+	float SkillPosY = 5; // 技能施法坐标点y坐标
+	float AngleX = 6;    // 施法者的朝向x坐标
+	float AngleY = 7;    // 施法者的朝向y坐标
+}
+
+// 某个技能的能量信息
+message MSG_ZGC_SKILL_ENERGY 0x2102004
+{
+	int32 SkillId = 1; // 技能id
+	int32 Energy = 2; // 该技能的当前能量
+	int32 EnergyLimit = 3; // 释放该技能所需要的能量
+	int32 HeroId = 4;  // 来自哪个hero（或主角的heroId）
+	//bool FromSkill = 5; // 是否来源于技能
+	//int32 AddEnergy = 6; // 本次增加的技能能量
+	//int32 InstanceId = 7; // owner instanceId
+}
+
+// 一组技能的能量信息
+message MSG_ZGC_SKILL_ENERGY_LIST 0x2102005
+{
+	repeated MSG_ZGC_SKILL_ENERGY List = 1;
+}
+
+message MSG_ZGC_HERO_SKILL_READY 0x2102006
+{
+	int32 HeroId = 1;
+	int32 SkillId = 2;
+    int32 InstanceId = 3;
+}
+
+message MSG_ZGC_CAST_HERO_SKILL 0x2102007
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	int32 SkillId = 3;
+}
+
+// 场上InstanceId对应的FieldObject 增加技能能量
+message MSG_ZGC_ADD_NORMAL_SKILL_ENERGY 0x2102008
+{
+	int32 AddEnergy = 1;
+	int32 InstanceId = 2; 
+	repeated MSG_ZGC_SKILL_ENERGY_INFO EnergyInfo = 3;
+}
+
+message MSG_ZGC_CAST_SKILL 0x2102009
+{
+	int32 Result = 1;
+	int32 SkillId = 2;
+}
+
+message MSG_ZGC_ADD_BUFF 0x2102031
+{
+	int32 InstanceId = 1;
+	int32 BuffId = 2;
+}
+
+message MSG_ZGC_REMOVE_BUFF 0x2102032
+{
+	int32 InstanceId = 1;
+	int32 BuffId = 2;
+}
+
+message MSG_ZGC_REALBODY_TIME 0x2102033
+{
+	float DuringTime = 1;
+	float OriginShapeTime = 2;
+	int32 InstanceId = 3;
+} 
+
+// Buff非正常途径结束通知，如护盾被打碎
+message MSG_ZGC_BUFF_SPEC_END 0x2102034
+{
+	int32 InstanceId = 1;
+	int32 BuffId = 2;
+}
+
+message MSG_ZGC_UPDATE_BASIC_NATURE 0x2102041
+{
+	int32 InstanceId = 1;
+	int32 NatureType = 2;
+	int64 NatureValue = 3;
+}
+
+// 通知ownerInstanceId的仇恨信息变化
+message MSG_ZGC_HATE_INFO 0x2102051
+{
+	int32 OwnerInstanceId = 1;		// 仇恨系统所有者的instanceId
+	int32 OldTargetInstanceId = 2;  // 上次的仇恨目标InstanceId 之前没有仇恨目标 则为0
+	int32 NewTargetInstanceId = 3;  // 新的仇恨目标InstanceId 如果目标死亡或清空仇恨 则为0
+}
+
+// 标记信息
+message MSG_ZGC_MARK 0x2102061
+{
+	int32 InstanceId = 1;		// 谁的mark
+	int32 MarkId = 2;				// Mark.xml下的id
+	int32 MarkType = 3;			// 参见枚举值 MarkType
+	int32 Count = 4;			// 个数
+}
+
+// 武魂融合级 技能节点信息
+message MSG_ZGC_MIX_SKILL_NODE 0x2102071
+{
+	int32 Job = 1;		// 所属职业 见JobEnum
+	int32 BuffId = 2;	// 挂的Buff对应的Id 只对叶子节点有意义
+	bool Enabled = 3;	// 是否被点亮
+}
+
+message MSG_ZGC_MIX_SKILL 0x2102072
+{
+	int32 InstanceId_1 = 1; // 融合技主角 即谁的融合技
+	int32 InstanceId_2 = 2; // 融合技配角
+	int32 LeftTime = 3; // 当前倒计时时间 为毫秒数
+	int32 TotalTime = 4; // 倒计时总时间 为毫秒数
+	int32 ComposeId = 5; // 融合技id 见MixSkilHero.xml 用于描述融合技名字
+	repeated MSG_ZGC_MIX_SKILL_NODE Tree = 6; // 融合技技能树 为完全二叉树的前序排列
+}
+
+message MSG_ZGC_MIX_SKILL_EFFECT 0x2102073
+{
+	int32 InstanceId_1 = 1; // 融合技主角 即谁的融合技
+	int32 InstanceId_2 = 2; // 融合技配角
+	int32 ComposeId = 3;	// 对应的融合技id 见MixSkilHero.xml 用于描述融合技名字
+}
+
+message MSG_ZGC_STARTFIGHTING 0x2102074
+{
+    bool FirstStart = 1;
+}
+
+message MSG_ZGC_SKILL_ENERGY_INFO 0x2102075
+{
+	int32 Energy = 1;
+	int32 SkillId = 2;
+}
+
+// 某个FieldObject技能能量变化
+message MSG_ZGC_SKILL_ENERGY_CHANGE 0x2102076
+{
+	int32 InstanceId = 1; // owner instanceId
+	int32 AddEnergy = 2; // 本次增加的技能能量
+}
+
+// ============================================================
+// ============================Pet 0x2102100 - 0x2102199
+// ============================================================
+// 召唤宠物
+message MSG_ZGC_CALL_PET 0x2102101
+{
+	 int32 Result = 1;
+	 uint32 UidHigh = 2;
+     uint32 UidLow = 3;
+}
+
+// 召回宠物
+message MSG_ZGC_RECALL_PET 0x2102102
+{
+	 int32 Result = 1;
+	 uint32 UidHigh = 2;
+     uint32 UidLow = 3;
+}
+
+//进入世界时所有宠物
+message MSG_ZGC_PET_LIST 0x2102103
+{
+	repeated ZGC_PET_INFO List = 1;
+	bool IsEnd = 2;
+}
+
+//宠物基本信息
+message ZGC_PET_INFO
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	int32 Id = 3;
+	int32 Aptitude = 4;                     //资质
+	int32 Level = 5;						//等级
+	int32 BreakLevel = 6;					//称号等级
+	bool SummonState = 7;					//召唤状态	
+	int32 BattlePower = 8;				    //战力
+	int32 Skill1Level = 9;				    //天赋A技能等级
+	int32 Skill2Level = 10;				    //天赋B技能等级
+	repeated int32 PassiveSkills = 11;      //被动技能
+	string Shape = 12;                      //体型
+	int32 Satiety = 13;                     //饱食度
+	//int32 DefensiveQueueNum = 7;			
+	//int32 CrossQueueNum = 8;				//跨服战布阵
+	//int32 ThemeBossQueueNum = 9;			//跨服战布阵
+	//int32 CrossBossQueueNum = 10;
+	//int32 CarnivalBossQueueNum = 11;
+	//int32 CrossChallengeQueueNum = 12;	//跨服战布阵
+}
+
+//宠物蛋列表
+message MSG_ZGC_PET_EGG_LIST 0x2102104
+{
+	repeated PET_EGG_ITEM Items = 1;
+}
+
+message PET_EGG_ITEM
+{
+    uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	int32 Id = 3;
+	int32 HatchStartTime = 4;  //孵化开始时间
+}
+
+//更新宠物蛋
+message MSG_ZGC_UPDATE_PET_EGG 0x2102105
+{
+	repeated PET_EGG_ITEM Items = 1;
+}
+
+//宠物蛋孵化
+message MSG_ZGC_HATCH_PET_EGG 0x2102106
+{
+	PET_EGG_ITEM Item = 1;
+	int32 Result = 2;
+}
+
+//孵化完成
+message MSG_ZGC_FINISH_HATCH_PET_EGG 0x2102107
+{
+	int32 Result = 1;
+	uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+	ZGC_PET_INFO PetInfo = 4;
+	ZGC_PET_NATURE Nature = 5;
+}
+
+//放生宠物
+message MSG_ZGC_RELEASE_PET 0x2102108
+{
+	int32 Result = 1;
+	repeated ZGC_PET_UID Uids = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message ZGC_PET_UID
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+}
+
+//宠物属性
+message ZGC_PET_NATURE
+{
+	Int64Type MaxHp = 1;  //血量
+	Int64Type Def = 2;    //防御
+	Int64Type Atk = 3;    //攻击
+	Int64Type Cri = 4;    //暴击
+	Int64Type Hit = 5;    //命中
+	Int64Type Flee = 6;  //闪避
+	Int64Type Imp = 7;   //穿刺
+	Int64Type Arm = 8;   //护甲
+	Int64Type Res = 9;   //暴抗
+}
+
+//查看宠物属性
+message MSG_ZGC_SHOW_PET_NATURE 0x2102109
+{
+	int32 Result = 1;
+	ZGC_PET_INFO Info = 2;
+	ZGC_PET_NATURE Nature = 3;
+}
+
+//宠物变化
+message MSG_ZGC_PETS_CHANGE 0x2102110
+{
+	repeated ZGC_PET_CHANGE UpdateList = 1;
+}
+
+message ZGC_PET_CHANGE
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	int32 BattlePower = 3;
+	ZGC_PET_NATURE Nature = 4;
+	int32 Level = 5;
+	int32 Aptitude = 6;
+	int32 Skill1Level = 7;
+	int32 Skill2Level = 8;
+	repeated int32 AddPassiveSkills = 9;
+	int32 BreakLevel = 10;
+}
+
+//宠物升级
+message MSG_ZGC_PET_LEVEL_UP 0x2102111
+{
+	int32 Result = 1;
+	uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+	int32 Level = 4;
+	bool Multi = 5;
+}
+
+//宠物上阵
+message MSG_ZGC_UPDATE_MAINQUEUE_PET 0x2102112
+{
+	int32 Result = 1;
+	int32 QueueNum = 2;
+	uint32 UidHigh = 3;
+    uint32 UidLow = 4;
+	bool Remove = 5;
+}
+
+//宠物传承
+message MSG_ZGC_PET_INHERIT 0x2102113
+{
+	ZGC_PET_UID FromUid = 1;
+	ZGC_PET_UID ToUid = 2;
+	int32 Result = 3;
+}
+
+//宠物技能洗炼
+message MSG_ZGC_PET_SKILL_BAPTIZE 0x2102114
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	int32 OldSkillId = 3;
+	int32 SkillId = 4;
+	int32 Result = 5;
+}
+
+//宠物突破
+message MSG_ZGC_PET_BREAK 0x2102115
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	repeated ZGC_PET_UID ConsumeUids = 3;
+	int32 Result = 4;
+}
+
+message ZGC_PET_BREAK
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	repeated ZGC_PET_UID ConsumeUids = 3;
+}
+
+//一键突破
+message MSG_ZGC_ONE_KEY_PET_BREAK 0x2102116
+{
+	int32 Result = 1;
+	repeated ZGC_PET_BREAK List = 2;
+}
+
+//魂兽融合
+message MSG_ZGC_PET_BLEND 0x2102117
+{
+	ZGC_PET_UID MainUid = 1;
+	ZGC_PET_UID BlendUid = 2;
+	int32 Result = 3;
+}
+
+//魂兽喂养
+message MSG_ZGC_PET_FEED 0x2102118
+{
+	int32 Result = 1;
+	uint32 UidHigh = 2;
+    uint32 UidLow = 3;
+	string Shape = 4;
+	int32 Satiety = 5;
+}
+
+//魂兽副本阵容变更
+message MSG_ZGC_UPDATE_PET_DUNGEON_QUEUE 0x2102119
+{
+	int32 Result = 1;
+	int32 QueueType = 2;
+	int32 QueueNum = 3;
+	uint32 UidHigh = 4;
+    uint32 UidLow = 5;
+	bool Remove = 6;
+}
+
+//魂兽副本阵容列表
+message MSG_ZGC_PET_DUNGEON_QUEUE_LIST 0x2102120
+{
+	repeated ZGC_PET_DUNGEON_QUEUE QueueList = 1;
+}
+
+message ZGC_PET_DUNGEON_QUEUE
+{
+	int32 QueueType = 1;                      
+    map<int32, ZGC_PET_UID> QueuePets = 2;    //key:queueNum enum: 1阵营防守 2跨服战 3主题Boss 4跨服boss 5嘉年华boss 6海岛挑战 7跨服挑战 8爬塔 9凶兽入侵
+}
+// ============================================================
+// ============================Hero 0x2102200 - 0x2102299
+// ============================================================
+// 召唤伙伴
+message MSG_ZGC_CALL_HERO 0x2102201
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+}
+
+// 召回伙伴
+message MSG_ZGC_RECALL_HERO 0x2102202
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+}
+
+//进入世界时所有伙伴
+message MSG_ZGC_HERO_LIST 0x2102203
+{
+	repeated MSG_ZGC_HERO_INFO List = 1;
+	bool IsEnd = 2;
+}
+//伙伴基本信息
+message MSG_ZGC_HERO_INFO 0x2102204
+{
+	int32 Id = 1;
+	int32 EquipIndex = 2;					//EnumerateUtility 中 WuhunEquip
+	int32 State = 3;						//EnumerateUtility 中 WuhunState
+	int32 Level = 4;						//武魂等级
+	int32 TitleLevel = 5;					//称号等级
+	bool SummonState = 6;					//召唤状态
+	MSG_ZGC_HERO_TALENT Talent = 7;		//天赋
+	int32 AwakenLevel = 8;					//觉醒等级，星星数
+	int32 StepsLevel = 9;					//进阶等级
+	int32 Exp = 10;							//经验
+	bool IsGod = 11;							//成神
+	int32 ResonanceIndex = 12;				//武魂共鳴標記	
+	int32 Power = 13;						//战力
+	int32 SoulSkillLevel = 14;				//魂技等级
+	int32 DefensiveQueueNum = 15;			
+	int32 DefensivePositionNum = 16;		
+	int32 GodType = 17;						//成神后的形象
+	int32 CrossQueueNum = 18;				//跨服战布阵
+	int32 CrossPositionNum = 19;		
+	int32 ComboPower = 20;						// 羁绊
+	int32 ThemeBossQueueNum = 21;				//跨服战布阵
+	int32 ThemeBossPositionNum = 22;	
+	int32 CrossBossQueueNum = 23;
+	int32 CrossBossPositionNum = 24;	
+	int32 CarnivalBossQueueNum = 25;
+	int32 CarnivalBossPositionNum = 26;
+	int32 CrossChallengeQueueNum = 27;				//跨服战布阵
+	int32 CrossChallengePositionNum = 28;
+}
+//伙伴更新
+message MSG_ZGC_HERO_CHANGE 0x2102205
+{
+	repeated MSG_ZGC_HERO_INFO AddList = 1;		//新增伙伴
+	repeated MSG_ZGC_HERO_INFO UpdateList = 2;	//更新伙伴
+	//repeated int32 RemoveList = 3;			
+}
+
+//武魂天赋
+message MSG_ZGC_HERO_TALENT 0x2102206
+{
+	 int32 Strength = 1;		//力量
+	 int32 Physical = 2;		//体质
+	 int32 Agility = 3;			//敏捷
+	 int32 Outburst = 4;		//爆发
+	 int32 FreeNum = 5;			//未使用
+}
+
+// 武魂升级 
+message MSG_ZGC_HERO_LEVEL_UP 0x2102207 
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+}
+
+// 武魂觉醒 
+message MSG_ZGC_HERO_AWAKEN 0x2102208 
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+}
+
+
+message MSG_ZGC_HERO_CHANGE_FOLLOWER 0x2102209
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+}
+
+message MSG_ZGC_EQUIP_HERO_RESULT 0x2102210
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+     bool Equip = 3;
+}
+
+// 称号认证 
+message MSG_ZGC_HERO_TITLE_UP 0x2102211 
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+}
+
+// 伙伴进阶 
+message MSG_ZGC_HERO_STEPS_UP 0x2102212 
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+	 int32 StepsLevel = 3;
+}
+
+// 武魂返还
+message MSG_ZGC_HERO_REVERT 0x2102213 
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+	 repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+// 更换主角
+message MSG_ZGC_MAIN_HERO_CHANGE 0x2102214
+{
+	 int32 Result = 1;
+	 int32 HeroId = 2;
+	 int32 GodType = 3;
+}
+
+message MSG_ZGC_INIT_HERO_POS 0x2102215
+{
+    repeated MSG_ZGC_HERO_POS HeroPos = 1;
+}
+message MSG_ZGC_HERO_POS 0x2102216
+{
+    int32 HeroId = 1;
+    int32 PosId = 2;
+    int32 Queue = 3;
+}
+
+message MSG_ZGC_UPDATE_HERO_POS_RESULT 0x2102217
+{
+    int32 Result = 1;
+    repeated MSG_ZGC_HERO_POS HeroPos= 2;
+
+}
+
+message MSG_ZGC_HERO_GOD_INFO_LIST 0x2102218
+{
+	repeated MSG_ZGC_HERO_GOD_INFO GodHeroList = 1;
+}
+
+message MSG_ZGC_HERO_GOD_INFO 0x2102219
+{
+    int32 HeroId = 1;
+    repeated int32 GodType = 2;
+    int32 EquipedGodType = 3;
+}
+
+message MSG_ZGC_HERO_GOD_UNLOCK 0x2102220
+{
+    int32 Result = 1;
+    int32 GodType = 2;
+}
+
+//装备神位
+message MSG_ZGC_HERO_GOD_EQUIP 0x2102221
+{
+    int32 Result = 1;
+}
+
+// 伙伴进阶 
+message MSG_ZGC_ONEKEY_HERO_STEPS_UP 0x2102222 
+{
+	 int32 Result = 1;
+	 repeated int32 HeroIds = 2;
+}
+
+message ZGC_Show_HeroQueue 
+{
+	 repeated ZGC_Show_HeroInfo HeroList = 1;			//基本信息
+	 int32 BattlePower = 2;								// 战力
+}
+
+message ZGC_Show_HeroInfo
+{
+	int32 Id = 1;
+	int32 Level = 2;						//武魂等级
+	int32 StepsLevel = 3;					//进阶等级
+	int32 Power = 4;						//战力
+	int32 ComboPower = 5;					// 羁绊
+	int32 GodType = 6;						//成神后的形象
+	int32 QueueNum = 7;						//战布阵
+	int32 PositionNum = 8;		
+
+	repeated ZGC_Show_SoulRing SoulRings = 9;				//魂环信息
+	repeated ZGC_Show_SoulBone SoulBones = 10;				//魂骨信息
+	repeated ZGC_Show_Equipment Equipments = 11;			//装备信息
+
+	int32 TitleLevel = 12;					//进阶等级
+	int32 SoulSkillLevel = 13;				//魂技等级
+}
+
+//伙伴魂环信息
+message ZGC_Show_HiddenWeapon
+{
+	int32 Id = 1;
+	int32 Level = 2;
+	int32 Star = 3;
+}
+
+//伙伴魂环信息
+message ZGC_Show_SoulRing
+{
+	int32 Id = 1;
+	int32 Pos = 2;
+	int32 Year =3;
+	int32 Element = 4;
+}
+
+message ZGC_Show_SoulBone
+{
+	int32 Id = 1;
+	int32 Prefix = 2;
+
+	repeated int32 SpecIds = 3;
+    int32 Score = 4;
+
+    int32 EquipedHeroId = 5;
+    int32 PartType = 6;
+    int32 AnimalType = 7;
+    int32 Quality = 8;
+
+    int32 MainNatureType = 9;
+    int32 MainNatureValue = 10;
+
+    int32 AdditionType1 = 11;
+    int32 AdditionValue1 = 12;
+    int32 AdditionType2 = 13;
+    int32 AdditionValue2 = 14;
+    int32 AdditionType3 = 15;
+    int32 AdditionValue3 = 16;
+}
+
+message ZGC_Show_Equipment
+{
+	int32 Id = 1;
+	int32 Level = 2;
+    int32 EquipedHeroId = 3;
+    int32 PartType = 4;
+    ZGC_Show_Equipment_Slot Slot = 5;
+    int32 Score = 6;
+	ZGC_HIDDEN_WEAPON_INFO HiddenWeapon = 7;
+}
+
+message ZGC_Show_Equipment_Slot
+{
+    repeated ZGC_Show_Equipment_Injection Injections = 1; //注能
+    int32 JewelTypeId = 2;
+}
+
+//注能
+message ZGC_Show_Equipment_Injection
+{
+    int32 NatureType = 1;
+    int32 NatureValue = 2;
+    int32 InjectionSlot = 3;
+}
+
+// 伙伴进阶 
+message MSG_ZGC_HERO_GOD_STEPS_UP 0x2102223 
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	int32 StepsLevel = 3;
+}
+
+// ============================================================
+// ============================Camp 0x2102300 - 0x2102399
+// ============================================================
+
+//选择阵营结果
+message MSG_ZGC_CHOOSE_CAMP_RESULT 0x2102300 
+{
+    int32 Camp = 1;
+    int32 ErrorCode = 2;
+    int32 RewardDiamond = 3;
+    repeated MSG_ZGC_CAMP_WORSHIP_INFO worships = 4; //膜拜内容
+}
+
+message MSG_ZGC_CAMP_PANEL_INFO 0x2102301
+{
+    int32 Camp = 1;
+    MSG_ZGC_CAMP_RANK_INFO OwnerInfo = 2;
+    repeated MSG_ZGC_CAMP_RANK_INFO RankInfos = 3;
+    bool HasReward = 4;
+    int32 LastPeriodRank = 5;
+    int32 LastPeriodElectionRank = 6;
+	int32 CampBoxCount = 7;
+}
+
+message MSG_ZGC_CAMP_INFO 0x2102302
+{
+    int32 Camp = 1;
+    MSG_ZGC_CAMP_RANK_INFO OwnerInfo = 2;
+    repeated MSG_ZGC_CAMP_RANK_INFO RankInfos = 3;
+    string Begin = 4;
+    string End = 5;
+    int32 Page = 6;
+    int32 TotalCount = 7;
+}
+
+message MSG_ZGC_CAMP_RANK_INFO 0x2102303
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 Prestige = 9;
+    int32 HisPrestige = 10;
+    int32 Family = 11;
+    int32 BattlePower = 12;
+    int32 GodType = 13;
+}
+
+message MSG_ZGC_CAMP_ELECTION_INFO 0x2102304
+{
+    int32 Camp = 1;
+    repeated MSG_ZGC_ELECTION_INFO RankInfos = 2;
+    int32 Begin = 4;
+    int32 End = 5;
+    int32 Page = 6;
+    int32 TotalCount = 7;
+}
+
+message MSG_ZGC_ELECTION_INFO 0x2102305
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 HisPrestige = 9;
+    int32 Family = 10;
+    int32 BattlePower = 11;
+    int32 TicketCount = 12;
+}
+
+message MSG_ZGC_CAMP_BASE 0x2102306
+{
+    int32 Camp = 1;
+    int32 HisPrestige = 2;
+	int32 DragonLevel = 3;   //龙等级
+	int32 TigerLevel = 4;    //虎等级
+	int32 PhoenixLevel = 5;  //雀等级
+	int32 TortoiseLevel = 6; //龟等级
+	int32 TitleLevel = 7;    //阵营称谓等级
+	int32 Blessing = 8;      //祝福值
+    repeated MSG_ZGC_CAMP_WORSHIP_INFO worships = 9; //膜拜内容
+}
+
+message MSG_ZGC_GET_CAMP_REWARD 0x2102307
+{
+    int32 ErrorCode = 1;
+    repeated REWARD_ITEM_INFO rewards = 2;
+}
+
+message MSG_ZGC_CAMP_WORSHIP_INFO 0x2102310 //膜拜基础信息
+{
+    int32 PcUid =1;
+    string Name = 2;
+    int32 Rank = 3;
+    int32 ModelId = 4;
+    bool Worshiped = 5;
+    int32 HeroId = 6;
+    int32 GodType = 7;
+}
+
+message MSG_ZGC_CAMP_WORSHIP_RESULT 0x2102311 //膜拜结果
+{
+    int32 Rank = 1;
+    int32 ErrorCode = 2;
+}
+
+message MSG_ZGC_CAMP_VOTE_RESULT 0x2102312 //投票结果
+{
+    int32 ErrorCode = 1;
+}
+
+message MSG_ZGC_RUN_IN_ELECTION_RESULT 0x2102313 //参选结果
+{
+    int32 ErrorCode = 1;
+}
+
+message MSG_ZGC_CAMP_GATHER 0x2102314 //采集
+{
+	int32 Id = 1;   //阵营采集id
+	int32 Result = 2;	
+}
+
+message MSG_ZGC_GATHER_DIALOGUE_COMPLETE 0x2102315 //采集对话完成
+{
+	int32 Id = 1;
+	repeated REWARD_ITEM_INFO rewards = 2;
+}
+
+message MSG_ZGC_OPEN_CAMP_BOX 0x2102316
+{
+	int32 Result = 1;
+	int32 Count = 2;
+	repeated REWARD_ITEM_INFO rewards = 3;
+}
+
+message WORSHIP_SHOW_MODEL 0x2102321   //膜拜形象
+{
+	int32 PcUid =1;
+    string Name = 2;
+    int32 Rank = 3;
+    int32 ModelId = 4;
+    bool Worshiped = 5;
+    int32 HeroId = 6;
+	int32 Camp = 7;
+	int32 Level = 8;
+	int32 BattlePower = 9;
+	int32 Icon = 10;
+    int32 GodType = 11;
+}
+
+message MSG_ZGC_CAMP_WORSHIP_SHOW 0x2102322  //膜拜展示
+{
+	repeated WORSHIP_SHOW_MODEL  worships= 1;
+}
+
+message MSG_ZGC_CAMP_WORSHIP_SHOW_UPDATE 0x2102323  //膜拜展示更新
+{
+	int32 Camp = 1;
+	repeated WORSHIP_SHOW_MODEL  worships= 2;
+}
+
+// =====================================================================
+// ============================= CampCultivation   0x2102400 - 0x2102499
+// =====================================================================
+
+//获取星宿等级
+message MSG_ZGC_GET_STARLEVEL 0x2102400
+{
+	int32 DragonLevel = 1;   //龙等级
+	int32 TigerLevel = 2;    //虎等级
+	int32 PhoenixLevel = 3 ; //雀等级
+	int32 TortoiseLevel = 4; //龟等级
+	int32 TitleLevel = 5;    //阵营称谓等级
+	int32 Blessing = 6;      //祝福值
+}
+
+//星宿升级
+message MSG_ZGC_STAR_LEVELUP 0x2102401
+{
+	int32 Result = 1;
+	int32 DragonLevel = 2;
+	int32 TigerLevel = 3;
+	int32 PhoenixLevel = 4;
+	int32 TortoiseLevel = 5;
+	int32 TitleLevel = 6;
+	int32 Blessing = 7;
+}
+
+// =====================================================================
+// ============================= Team   0x2102500 - 0x2102599
+// =====================================================================
+
+message ZGC_TEAM_MEMBER_INFO 0x2102500
+{
+	int32 Uid = 1;
+	string Name = 2;
+    int32 Sex = 3;
+    int32 Icon = 4;
+    int32 IconFrame = 5;
+    int32 Level = 6;
+    int32 Job = 7;
+    int32 Camp = 8;
+    bool IsOnline = 9;
+	int32 HeroId = 10;
+	int32 BattlePower = 11;
+    bool IsRobot = 12;
+    int32 GodType = 13;
+    int32 Research = 14;
+}
+
+message MSG_ZGC_TEAM_INFO 0x2102501
+{
+	int32 TeamId = 1;
+	int32 CaptainUid = 2;
+	int32 TeamType = 3;
+    repeated ZGC_TEAM_MEMBER_INFO Members = 4;
+}
+
+message MSG_ZGC_TEAM_TYPE_LIST 0x2102502
+{
+	int32 Result = 1;
+	int32 OwnTeamId = 2;//自生加入的队伍
+	int32 ChallengeNum = 3;//副本挑战次数
+    repeated MSG_ZGC_TEAM_INFO Teams = 4;
+	int32 Page = 5;
+}
+
+message MSG_ZGC_CREATE_TEAM  0x2102503
+{
+	int32 Result = 1;
+	MSG_ZGC_TEAM_INFO Team = 2;
+}
+
+//加入队伍
+message MSG_ZGC_JOIN_TEAM 0x2102504
+{
+	 int32 Result = 1;
+	 MSG_ZGC_TEAM_INFO Team = 2;
+}
+
+//新成员加入队伍
+message MSG_ZGC_NEW_TEAM_MEMBER_JOIN 0x2102505
+{
+	 ZGC_TEAM_MEMBER_INFO Member = 1;
+	 bool Full = 2;
+}
+
+//成员离开队伍
+message MSG_ZGC_TEAM_MEMBER_LEAVE 0x2102506
+{
+	 int32 Uid = 1;
+}
+
+//离队
+message MSG_ZGC_QUIT_TEAM  0x2102507
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_KICK_TEAM_MEMBER  0x2102508
+{
+	int32 Result = 1;
+	int32 KickUid = 2;
+}
+
+message MSG_ZGC_TRANSFER_CAPTAIN 0x2102509
+{
+	int32 Result = 1;
+	int32 NewCapUid = 2;
+}
+
+//队长变动通知
+message MSG_ZGC_CAPTAIN_CHANGE 0x2102510
+{
+	int32 NewCapUid = 1;
+}
+
+message MSG_ZGC_ASK_JOIN_TEAM  0x2102511
+{
+	int32 Result = 1;
+	MSG_ZGC_TEAM_INFO Team = 2;
+}
+
+message MSG_ZGC_TEAM_MEMBER_OFFLINE  0x2102512
+{
+	int32 MemberUid =1;
+	int32 CapUid =2;
+}
+
+message MSG_ZGC_TEAM_MEMBER_ONLINE  0x2102513
+{
+	int32 MemberUid =1;
+}
+
+message MSG_ZGC_INVITE_JOIN_TEAM 0x2102514
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_ASK_INVITE_JOIN_TEAM 0x2102515
+{
+	int32 CapUid = 1;
+	int32 InviteUid = 2;
+	string CapName = 3;
+	int32 CapLevel = 4;
+	int32 Research = 5;
+}
+
+message MSG_ZGC_ANSWER_INVITE_JOIN_TEAM 0x2102516
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_FOLLOW_CAPTAIN 0x2102517
+{
+	int32 Result = 1;
+	int32 MapId = 2;
+	int32 Channel = 3;
+	float PosX = 4;
+	float PosY = 5;
+    bool NeedFly = 6;
+}
+
+message MSG_ZGC_CHANGE_TEAM_TYPE 0x2102518
+{
+	int32 Result = 1;
+	int32 TeamType = 2;
+	int32 LimitUid = 3;
+}
+
+message MSG_ZGC_TEAM_RELIVE_TEAMMEMBER 0x2102519
+{
+	 int32 Result = 1;
+	 int32 ReliveUid = 2;
+}
+
+message MSG_ZGC_NEED_TEAM_HELP 0x2102520
+{
+	 int32 Result = 1;
+}
+
+//请求帮杀
+message MSG_ZGC_REQUEST_TEAM_HELP 0x2102521
+{
+	string Name = 1;
+	int32 Level = 2;
+	int32 TeamType = 3;
+	int32 TeamId = 4;
+	int32 Uid = 5;
+	int32 Research = 6;
+}
+
+//同意帮杀结果
+message MSG_ZGC_RESPONSE_TEAM_HELP 0x2102522
+{
+	int32 Result = 1;
+	int32 DungeonId = 2;
+}
+
+message MSG_ZGC_RELIVE_HERO 0x2102523
+{
+	 int32 Result = 1;
+	 int32 InstanceId = 2;
+}
+
+message MSG_ZGC_TRY_FOLLOW_CAPTAIN 0x2102524
+{
+    int32 Result = 1;
+	int32 MapId = 2;
+	int32 Channel = 3;
+	float PosX = 4;
+	float PosY = 5;
+    bool NeedFly = 6;
+}
+
+message MSG_ZGC_QUIT_TEAM_INDUNGEON 0x2102525
+{
+	 int32 Result = 1;
+}
+
+message MSG_ZGC_MEMBER_LEAVE_MAP 0x2102526
+{	
+	 bool Continue = 1;
+}
+
+message MSG_ZGC_NOTIFY_CAPTAIN_MEMBERLEAVE 0x2102527
+{
+}
+// =====================================================================
+// ============================= Dungeon   0x2102600 - 0x2102699
+// =====================================================================
+
+// 请求进入副本
+message MSG_ZGC_CREATE_DUGEON 0x2102601
+{
+	int32 Result = 1;
+	int32 DungeonId = 2;
+}
+
+// 请求离开副本
+message MSG_ZGC_LEAVE_DUGEON 0x2102602
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_DUNGEON_REWARD 0x2102603
+{
+	repeated REWARD_ITEM_INFO Rewards =1;
+	int32 Result = 2;//副本最终结果
+	int32 DungeonId = 3;
+
+	MSG_ZGC_CHALLENGE_RESULT ArenaInfo = 4;
+
+	int32 PassTime = 5;//副本通关时间 单位：s
+	int32 Stage = 6; //当前波次
+
+	string CrossBossDamage = 7; //跨服boss伤害血量
+	int32 CrossBossScore = 8; //跨服Boss积分
+}
+
+message MSG_ZGC_DUNGEON_STOPTIME 0x2102604
+{
+	int32 StopTime = 1;//副本结束时间
+	int32 StartTime = 2;//副本开始时间
+}
+
+//组队副本信息
+message MSG_ZGC_TEAM_DUNGEON_ENERGY_INFO 0x2102605
+{
+	int32 EnergyCanNum = 1;//能量瓶
+	int32 EnergyNum = 2;//能量
+	int32 ReviveCount = 3;
+}
+
+message DUNGEON_FIELDOBJECT 0x2102621
+{
+	int32 InstanceId = 1;
+	MSG_ZGC_REALBODY_TIME realBodyInfo = 2;
+	repeated int32 BuffList = 3;
+	int64 ShieldHp = 4;
+	int64 ShieldMaxHp = 5;
+}
+
+message MSG_ZGC_REENTER_DUNGEON 0x2102622
+{
+	repeated MSG_ZGC_SKILL_ENERGY SkillList = 1;
+	repeated DUNGEON_FIELDOBJECT fieldObjectList = 2;
+	bool NeedAlarm = 3;
+	int64 Hp = 4;
+	int64 MaxHp = 5;
+}
+
+message MSG_ZGC_REVIVE 0x2102623
+{
+}
+
+
+message MSG_ZGC_BATTLE_END_TIME 0x2102624
+{
+	int32 Time = 1;
+}
+
+message MSG_ZGC_DUNGEON_START 0x2102625
+{
+	int32 StopTime = 1;//副本结束时间
+}
+
+message MSG_ZGC_DUNGEON_LOADINGDONE 0x2102626
+{
+	int32 Uid = 1;
+	repeated int32 OnlineTeamMember = 2;
+}
+
+message MSG_ZGC_TEAMMEMBER_LOADINGDONE 0x2102627
+{
+	int32 LoadingDoneUid = 1;
+}
+
+message MSG_ZGC_DUNGEON_BATTLE_STAGE 0x2102628
+{
+	int32 Stage = 1;
+	int32 AllStage = 2;
+}
+
+message MSG_ZGC_DUNGEON_EQUIPED_HERO 0x2102629
+{
+	repeated MSG_ZGC_EQUIP_HERO_INFO HeroNature = 1;
+	map<int32, int32> NatureRatio = 2;//羁绊
+}
+
+message MSG_ZGC_EQUIP_HERO_INFO 0x2102630
+{
+	int32 HeroId = 1;
+	Equip_Hero_Nature HeroNature = 2;  //英雄属性
+	int32 GroValue = 3; //成长值
+	repeated MSG_ZGC_EQUIP_HERO_SOULRING SoulRings = 4;//魂环信息
+	bool IsPlayer = 5;
+    repeated MSG_ZGC_SOUL_BONE_ITEM SoulBones = 6;//魂骨信息
+    int32 Pos = 7;
+	int32 SoulSkillLevel = 8;
+	 int32 GodType = 17;						//成神后的形象
+}
+
+message MSG_ZGC_EQUIP_HERO_SOULRING 0x2102631
+{
+	int64 Id = 1;
+	int32 Level = 2;
+	int32 Position = 3;
+	int32 Year = 4;
+}
+
+message Equip_Hero_Nature 0x2102632
+{
+//	repeated Hero_Nature_Item List = 1;
+	int64 MaxHp = 1;  //血量
+	int64 Def = 2;    //防御
+	int64 Atk = 3;    //攻击
+	int64 Cri = 4;    //暴击
+	int64 Hit = 5;    //命中
+	int64 Flee =6;  //闪避
+	int64 Imp = 7;   //穿刺
+	int64 Arm = 8;   //护甲
+	int64 Res = 9;   //暴抗
+
+	int64 Spd = 10;   //速度
+	int64 SpdInBattle = 11;   //在战斗状态下的跑动速度
+	int64 SpdOutBattle = 12;   //在非战斗状态下的跑动速度
+}
+
+message MSG_ZGC_MONSTER_GENERATED_WALK 0x2102633
+{
+    int32 GenId = 1;
+    float WalkVecX = 2;
+    float WalkVecY = 3;
+}
+
+message MSG_ZGC_DUNGEON_BATTLE_DATA 0x2102634
+{
+	int32 Result = 1;
+	repeated MSG_ZGC_BATTLE_DATA DataList = 2;
+	repeated MSG_ZGC_BATTLE_DATA DefDataList = 3;
+	bool IsPvp = 4;
+}
+
+message MSG_ZGC_BATTLE_DATA
+{
+	int32 Id = 1;
+	string Hurt = 2;//造成伤害
+	string Damage = 3;//承受伤害
+	string Cure = 4;//治疗量
+	int32 GodType = 5;						//成神后的形象
+	bool IsTeamMember = 6;			// 是否为队友的角色
+	bool IsMonsterHero = 7;			// 是否为人形怪
+	bool IsPet = 8;                 //是否是宠物 
+}
+
+message MSG_ZGC_REQUEST_QUIT_DUNGEON  0x2102635
+{
+	 int32 RequestUid = 1;
+}
+
+message MSG_ZGC_INVITE_FRIEND_JOIN_TEAM 0x2102636
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_RSPONSE_VERIFY_QUIT_DUNGEON  0x2102637
+{
+}
+
+//跳过战斗
+message MSG_ZGC_DUNGEON_SKIP_BATTLE  0x2102638
+{
+	int32 Result = 1;
+}
+
+//战斗完成
+message MSG_ZGC_DUNGEON_SPEEDUP_END  0x2102639
+{
+}
+
+message MSG_ZGC_DUNGEON_SPEED_UP  0x2102640
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_DESTROY_TEAM 0x2102641
+{
+	int32 Result = 1;
+}
+
+// =====================================================================
+// ============================= soul_ring   0x2102700 - 0x2102799
+// =====================================================================
+
+message MSG_ZGC_ABSORB_SOULRING 0x2102700
+{
+	int32 Result = 1;
+	int32 HeroId =2;
+	uint32 SoulRingUidHigh =3;
+	uint32 SoulRingUidLow = 4;
+}
+
+message MSG_ZGC_HELP_ABSORB_SOULRING 0x2102701
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	int32 Time = 3;
+}
+
+message HELP_PLAYERINFO 0x2102702
+{
+	int32 Uid =1;
+	string Name =2;
+	//int32 FriendScore =3;
+	int32 BattlePower = 4;
+}
+
+message MSG_ZGC_GET_ABSORBINFO 0x2102703
+{
+	int32 Result =1;
+	int32 HeroId = 2;
+	int32 Time = 3;
+	repeated HELP_PLAYERINFO PlayerList = 4;
+}
+
+message MSG_ZGC_CANCEL_ABSORB 0x2102704
+{
+	int32 Result = 1;
+	int32 HeroId =2;
+	uint32 SoulRingUidHigh =3;
+	uint32 SoulRingUidLow = 4;
+}
+
+message MSG_ZGC_ABSORB_FINISH 0x2102705
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	uint32 SoulRingUidHigh =3;
+	uint32 SoulRingUidLow = 4;
+}
+
+message MSG_ZGC_GET_HELP_THANKS_LIST 0x2102706
+{
+	int32 Result = 1;
+	repeated FRIEND_INFO List = 2;
+}
+
+message MSG_ZGC_THANK_FRIEND 0x2102707
+{
+	int32 Result = 1;
+	int32 FriendUid = 2;
+	uint32 ItemUidHigh = 3;
+	uint32 ItemUidLow = 4;
+}
+
+message MSG_ZGC_ENHANCE_SOULRING 0x2102708
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	uint32 SoulRingUidHigh = 3;
+	uint32 SoulRingUidLow = 4;
+}
+
+message SOULRING_ABSORB_INFO 
+{
+	int32 HeroId = 2;
+	int32 Time = 3;
+	repeated int32 PlayerIds = 4;
+}
+
+message MSG_ZGC_GET_All_ABSORBINFO 0x2102710
+{
+	int32 Result =1;
+	repeated SOULRING_ABSORB_INFO InfoList =2;
+}
+
+message MSG_ZGC_GET_FRIEND_INFO 0x2102711
+{
+	int32 Result = 1;
+	repeated FRIEND_INFO FriendInfoList = 2;
+	int32 HeroId = 3;
+}
+
+message MSG_ZGC_ONEKEY_ENHANCE_SOULRING 0x2102712
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	uint32 SoulRingUidHigh = 3;
+	uint32 SoulRingUidLow = 4;
+}
+
+message MSG_ZGC_SHOW_HERO_SOULRING 0x2102713
+{
+	int32 InstanceId = 1;
+	repeated HERO_SOULRING_INFO SoulRings = 2;
+}
+
+message HERO_SOULRING_INFO
+{
+	int32 Position = 1;
+	int32 Year = 2;
+}
+
+message MSG_ZGC_REPLACE_BETTER_SOULRING 0x2102714
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	repeated ZGC_SOULRING_ITEM SoulRings = 3;
+}
+
+message ZGC_SOULRING_ITEM
+{
+	uint32 SoulRingUidHigh = 1;
+	uint32 SoulRingUidLow = 2;
+}
+
+message MSG_ZGC_SELECT_SOULRING_ELEMENT 0x2102715
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	int32 ElementId = 3;
+}
+
+// =====================================================================
+// ============================= equipment   0x2102800 - 0x2102899
+// =====================================================================
+
+message MSG_ZGC_EQUIP_EQUIPMENT_RESULT 0x2102800
+{
+    int32 Result = 1;
+    int32 HeroId = 2;
+    uint32 UidHigh = 3;
+    uint32 UidLow = 4;
+}
+
+message MSG_ZGC_ITEM_EQUIPMENT 0x2102801
+{
+    uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+    int32 Id = 3;
+    int32 PileNum = 4;
+    int32 ActivateState = 5;
+    int32 GenerateTime = 6;
+    int32 EquipedHeroId = 7;
+    int32 PartType = 8;
+    bool Deleted = 9;
+    int32 Level = 10; //装备等级，属性通过脚本获取 
+    MSG_ZGC_EQUIPMENT_SLOT Slot = 11;
+    int32 Color = 12;
+    int32 Score = 13;
+	ZGC_HIDDEN_WEAPON_INFO HiddenWeapon = 14;
+}
+
+message MSG_ZGC_EQUIPMENT_SLOT 0x2102802
+{
+    repeated MSG_ZGC_EQUIPMENT_INJECTION Injections = 1; //注能
+    MSG_ZGC_EQUIPMENT_ENCHANTMENT Enchantment = 2; //附魔
+    int32 JewelTypeId = 3;
+}
+
+//注能
+message MSG_ZGC_EQUIPMENT_INJECTION 0x2102803
+{
+    int32 NatureType = 1;
+    int32 NatureValue = 2;
+    int32 InjectionSlot = 3;
+}
+
+//附魔
+message MSG_ZGC_EQUIPMENT_ENCHANTMENT 0x2102804
+{
+    int32 PRO_MAX_HP = 1;//血量
+    int32 PRO_ATK = 2 ;//攻击
+    int32 PRO_DEF = 3;//防御
+    int32 PRO_HIT = 4 ;//命中
+    int32 PRO_FLEE = 5 ;//闪避
+    int32 PRO_CRI = 6 ;//暴击
+    int32 PRO_RES = 7 ;//暴抗
+    int32 PRO_IMP = 8 ;//穿刺
+    int32 PRO_ARM = 9 ;//护甲
+}
+
+message MSG_ZGC_UPGRADE_EQUIPMENT_RESULT 0x2102805
+{
+    int32 Result = 1;
+    int32 Slot = 2;
+    int32 HeroId = 3;
+    int32 CurLevel = 4;
+	bool IsAdvanced = 5;
+	int32 OldLevel = 6;
+	repeated int32 LevelList=7;
+}
+
+message MSG_ZGC_EQUIPMENT_INJECTION_RESULT 0x2102806
+{
+    int32 Result = 1;
+    int32 HeroId = 2;
+    int32 Slot = 3;
+    repeated int32 InjectionSlots=4;
+    uint32 JewelUidHigh = 5;
+    uint32 JewelUidLow = 6;
+    int32 JewelId = 7;
+}
+
+message MSG_ZGC_EQUIP_BETTER_EQUIPMENT 0x2102807
+{
+    int32 Result = 1;
+    int32 HeroId = 2;
+	repeated ZGC_EQUIPMENT_UID Equipments = 3;
+}
+
+message ZGC_EQUIPMENT_UID
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+}
+
+message MSG_ZGC_RETURN_UPGRADE_EQUIPMENT_COST 0x2102808
+{
+    int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2; //奖励
+}
+
+message MSG_ZGC_UPGRADE_EQUIPMENT_DIRECTLY 0x2102809
+{
+    int32 Result = 1;
+    int32 HeroId = 2;
+    int32 Slot = 3;
+	int32 OldLevel = 4;
+    int32 CurLevel = 5;
+}
+
+message ZGC_HIDDEN_WEAPON_INFO
+{
+	int32 Star = 1;
+	bool NeedStar = 2;
+	repeated int32 WashList = 3;
+	int32 Level = 4;
+}
+
+message MSG_ZGC_EQUIPMENT_ADVANCE 0x2102810
+{
+    int32 Result = 1;
+    int32 HeroId = 2;
+	ZGC_EQUIPMENT_UID Equipments = 3;//替换后的装备Id
+}
+
+message MSG_ZGC_EQUIPMENT_ADVANCE_ONE_KEY 0x2102811
+{
+    int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2; //奖励
+}
+
+message MSG_ZGC_JEWEL_ADVANCE 0x2102812
+{
+    int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+message MSG_ZGC_EQUIPMENT_ENCHANT 0x2102813
+{
+    int32 Result = 1;
+	ZGC_EQUIPMENT_UID Equipments = 2;//附魔后的装备
+}
+
+
+// =====================================================================
+// ============================= nature   0x2102900 - 0x2102999
+// =====================================================================
+message Hero_Nature 0x2102900
+{
+	//repeated Hero_Nature_Item List = 1;
+	Int64Type Pow = 1;    //力量
+	Int64Type Con = 2;    //体质
+	Int64Type Agi = 3;    //敏捷
+	Int64Type Exp = 4;    //爆发
+	Int64Type MaxHp = 5;  //血量
+	Int64Type Def = 6;    //防御
+	Int64Type Atk = 7;    //攻击
+	Int64Type Cri = 8;    //暴击
+	Int64Type Hit = 9;    //命中
+	Int64Type Flee = 10;  //闪避
+	Int64Type Imp = 11;   //穿刺
+	Int64Type Arm = 12;   //护甲
+	Int64Type Res = 13;   //暴抗
+}
+
+message MSG_ZGC_HERO_NATURE 0x2102901
+{
+	int32 AwakenLevel = 1;       //觉醒等级，星星数
+	int32 Level = 2;             //武魂等级       
+	int32 TitleLevel = 3;        //称号等级
+	Hero_Nature HeroNature = 4;  //英雄属性
+	int32 Result = 5;
+	int32 FightingCapacity = 6;  //战力值
+	int32 StepsLevel = 7;					//进阶等级
+}
+
+message MSG_ZGC_HERO_BATTLEPOWER 0x2102902
+{
+	int32 FightingCapacity = 1;  //战力值
+    int32 HeroId = 2;
+}
+
+message MSG_ZGC_GET_HERO_POWER 0x2102903
+{
+	int32 Power = 1;  //战力值
+    int32 HeroId = 2;
+}
+
+message Hero_Nature_Item 0x2102904
+{
+    int32 NatureType = 1;
+	Int64Type Value = 2;
+}
+
+message Int64Type
+{
+	int32 High = 1;
+    int32 Low = 2;
+}
+
+// =====================================================================
+// ============================= delegation   0x2103000 - 0x2103099
+// =====================================================================
+message DELEGATION_ITEM 0x2103000
+{
+	int32 Id = 1;               //事件id
+	int32 NameId = 2;           //事件名称id
+	int32 State = 3;            //事件状态 
+	int32 Quality = 4;          //任务星级
+	int32 Color = 5;            //任务颜色
+	int32 Time = 6;             //结束时间
+	repeated int32 HeroIds = 7; //伙伴列表
+}
+
+//获取事件列表
+message MSG_ZGC_DELEGATION_LIST 0x2103001
+{
+	repeated DELEGATION_ITEM Item = 1;  //事件信息
+	int32 Price = 2;                    //刷新所需钻石数
+	int32 Result = 3;
+}
+
+//委派伙伴
+message MSG_ZGC_DELEGATE_HEROS 0x2103002
+{
+	DELEGATION_ITEM Item = 1;  //事件信息
+	int32 Result = 2;
+}
+
+//加速完成事件
+message MSG_ZGC_COMPLETE_DELEGATION 0x2103003
+{
+	DELEGATION_ITEM Item = 1;  //事件信息
+	int32 Result = 2;
+}
+
+//领取事件奖励
+message MSG_ZGC_DELEGATION_REWARDS 0x2103004
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2; //奖励
+	repeated DELEGATION_ITEM Item = 3;  //事件信息
+}
+
+//委派事件每日刷新
+message MSG_ZGC_DELEGATION_DAILY_REFRESH 0x2103005
+{
+	int32 Price = 1;                   //刷新所需钻石数 
+	repeated DELEGATION_ITEM Item = 2; //事件信息
+}
+
+//手动刷新事件
+message MSG_ZGC_REFRESH_DELEGATION 0x2103006
+{
+	DELEGATION_ITEM Item = 1;  //事件信息
+	int32 Price = 2;           //刷新所需钻石数
+	int32 Result = 3;
+}
+
+//购买委派次数(废弃)
+message MSG_ZGC_BUY_DELEGATION_COUNT 0x2103007
+{
+	int32 BuyPrice = 1;          //购买次数价格
+	int32 Count = 2;             //剩余可委派次数
+	int32 RemainCount = 3;       //剩余可购买次数
+	int32 Result = 4;
+}
+
+// =====================================================================
+// ============================= hunting   0x2103100 - 0x2103199
+// =====================================================================
+
+message MSG_ZGC_HUNTING_INFO 0x2103100
+{	
+	repeated int32 PassedList = 1;
+	int32 Researsh = 2; 
+	int32 RevertNextTime = 3;//下次恢复时间
+	repeated int32 ActivityPassedList = 4;
+	repeated int32 ActivityUnlockList = 5;
+	int32 Week = 6; //当前第几周
+}
+
+//战斗开始倒计时
+message MSG_ZGC_BATTLE_START_TIME 0x2103102
+{	
+	int32 StartTime = 1; 
+}
+
+//掉落魂环
+message MSG_ZGC_HUNTING_DROP_SOULRING 0x2103103
+{	
+	int32 Id = 1;
+    int32 Year = 2;
+}
+
+message MSG_ZGC_HUNTING_CHALLENBGE_COUNT 0x2103104
+{	
+	int32 Count = 1;
+}
+
+message MSG_ZGC_HUNTING_SWEEP 0x2103105
+{	
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+}
+
+message MSG_ZGC_CONTINUE_HUNTING 0x2103106
+{
+	int32 Result = 1;
+	bool Continue = 2; //是否连续狩猎
+}
+
+message MSG_ZGC_HUNTING_ACTICITY_SWEEP 0x2103107
+{	
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+	repeated int32 ActivityPassedList = 4;
+	repeated int32 ActivityUnlockList = 5;
+	int32 Type = 6;
+}
+
+message MSG_ZGC_HUNTING_ACTICITY_UNLOCK 0x2103108
+{	
+	int32 Result = 1;
+	int32 UnlockedId = 2;
+	repeated int32 UnlockedList = 3;
+}
+
+message MSG_ZGC_HUNTING_HELP 0x2103109
+{	
+	int32 Result = 1;
+	int32 DungeonId = 2;
+}
+
+message MSG_ZGC_HUNTING_HELP_ASK 0x2103110
+{	
+	int32 CapUid = 1;
+	string CapName = 2;
+	int32 CapLevel = 3;
+	int32 DungeonId = 4;
+}
+
+message MSG_ZGC_HUNTING_HELP_ANSWER_JOIN 0x2103111
+{	
+	bool Agree = 1;
+}
+
+message MSG_ZGC_HUNTING_INTRUDE_INFO 0x2103112
+{	
+	repeated MSG_HUNTING_INTRUDE_INFO InfoList = 1;
+    repeated MSG_ZGC_HERO_POS HeroPos = 2;
+}
+
+message MSG_HUNTING_INTRUDE_INFO
+{	
+	MSG_ZGC_ITEM_ID Id = 1; //唯一id
+	int32 IntrudeId = 2;//表id
+	int32 BuffSuitId = 3;// buff效果
+	int32 LimitJob = 4;//职业限制
+	int32 EndTime = 5;//结束时间
+}
+
+message MSG_ZGC_HUNTING_INTRUDE_CHALLENGE 0x2103113
+{	
+	int32 Result = 1;
+}
+
+message MSG_ZGC_HUNTING_INTRUDE_HERO_POS 0x2103114
+{
+	int32 Result = 1;
+    repeated MSG_ZGC_HERO_POS HeroPos = 2;
+}
+
+// =====================================================================
+// ============================= IntegralBoss   0x2103200 - 0x2103299
+// =====================================================================
+
+message MSG_ZGC_INTERGRAL_BOSS_STATE 0x2103200
+{	
+	int32 State = 1;
+	int32 StateTime = 2;
+}
+
+message MSG_ZGC_INTERGRAL_BOSS_INFO 0x2103201
+{	
+	int32 Result = 1;
+	int32 StopTime = 2;
+	repeated int32 KilledList = 3;
+}
+
+message MSG_ZGC_NPC_DISAPPEAR 0x2103202
+{	
+	repeated int32 NPCList = 1;
+}
+
+message MSG_ZGC_NPC_APPEAR 0x2103203
+{	
+	repeated MSG_ZGC_NPC_INFO NPCList = 1;
+}
+
+message MSG_ZGC_INTERGRAL_BOSS_KILLINFO 0x2103204
+{	
+	int32 Result = 1;
+	bool Killed = 2;
+}
+
+// =====================================================================
+// ============================= arena   0x2103300 - 0x2103399
+// =====================================================================
+
+//竞技场信息
+message MSG_ZGC_ARENA_MANAGER 0x2103301
+{	
+	int32 Rank  = 1;									// 排名
+    int32 Level = 2;									// 段位
+    int32 Score  = 3;									// 分数
+    int32 FightTotal  = 4;								// 总战斗数
+    int32 WinTotal  = 5;								// 总胜数
+    int32 WinStreak = 6;								// 连胜
+    int32 FightTime = 7;								// 上次挑战时间
+    repeated int32 DefensiveHeros = 8;					// 防守阵容
+    repeated int32 LevelReward = 9;						// 段位奖励领取
+	int32 HistoryMaxScore  = 10;						// 分数
+	int32 HistoryMaxRank  = 11;							// 最高段位
+	int32 HistoryWinStreak  = 12;						// 最高连胜
+    repeated int32 DefPoses = 13;                       // 防守阵容的站位
+}
+
+// 保存防守阵容 
+message MSG_ZGC_SAVE_DEFEMSIVE 0x2103302 
+{
+	int32 Result = 1;									//1:成功；187：没有找到伙伴信息
+	repeated int32 DefensiveHeros = 2;					// 防守阵容
+    repeated int32 HeroPoses = 3;
+}
+
+//重置挑战时间
+message MSG_ZGC_RESET_ARENA_FIGHT_TIME 0x2103303
+{
+	int32 Result = 1;									//1:成功；190：货币不足
+	int32 FightTime = 2;								//上次挑战时间
+}
+
+//领取段位奖励
+message MSG_ZGC_GET_RANK_LEVEL_REWARD 0x2103304
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	repeated int32 LevelReward = 2;						//段位奖励领取
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+//挑战者信息
+message MSG_ZGC_GET_ARENA_CHALLENGERS 0x2103305
+{
+	int32 Result = 1;
+	int32 Rank = 2;
+	repeated CHALLENGER_INFO List = 3;
+}
+
+//挑战者基本信息
+message CHALLENGER_INFO 0x2103306
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+	 int32 Index =2;									//挑战者位置
+	 int32 Rank  = 3;									// 排名
+     repeated int32 Defensive = 4;						// 防守阵容
+	 bool IsRobot  = 5;									//是否是机器人	
+	 int32 DefensivePower = 6;							//防守战力
+     repeated int32 DefPoses = 7; //防守的站位
+     repeated int32 HeroGod = 9; //防守的成神信息
+}
+
+//排行榜
+message MSG_ZGC_ARENA_RANK_INFO_LIST 0x2103307
+{
+    ARENA_RANK_INFO OwnerInfo = 1;
+    repeated ARENA_RANK_INFO List = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+	int32 Result = 5;
+}
+
+//排行榜成员
+message ARENA_RANK_INFO 0x2103308
+{
+    PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+	int32 Rank  = 2;									// 排名
+	repeated int32 Defensive = 3;						// 防守阵容
+    repeated int32 DefPoses = 4;
+}
+
+//挑战者信息
+message MSG_ZGC_ARENA_CHALLENGER_HERO_INFO 0x2103309
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated CHALLENGER_HERO_INFO HeroList = 2;			// 玩家伙伴信息
+	CHALLENGER_INFO Info = 3;							//基本信息
+	map<int32,int32> NatureValues = 4;
+	map<int32,int32> NatureRatios = 5;
+	CHALLENGER_PET_INFO Pet = 6;
+}
+
+//伙伴基本信息
+message CHALLENGER_HERO_INFO 0x2103310
+{
+	int32 Id = 1;
+	int32 Level = 2;									//武魂等级
+	int32 AwakenLevel = 3;								//觉醒等级，星星数
+	Hero_Nature HeroNature = 4;						//英雄属性
+	repeated CHALLENGER_HERO_SOULRING SoulRings = 5;	//魂环信息
+	int32 EquipIndex = 6;
+	int32 StepsLevel = 7;								//进阶等级
+	int32 GodType = 8;						//成神后的形象
+	int32 SoulSkillLevel = 9;
+	repeated HERO_SOULBONE SoulBones = 10;
+	HERO_HIDDENWEAPON HiddenWeapon = 11;
+	repeated int32 Equipments = 12;
+}
+
+message HERO_HIDDENWEAPON
+{
+	int32 Id = 1;
+	int32 Star = 2;
+}
+
+//伙伴魂环信息
+message CHALLENGER_HERO_SOULRING 0x2103311
+{
+	int32 Pos = 1;
+	int32 Level =2;
+	int32 SpecId =3;
+	int32 Year =4;
+	int32 Element =5;
+}
+
+message HERO_SOULBONE
+{
+	int32 Id = 1;
+	repeated int32 SpecIds = 2;
+}
+
+message MSG_ZR_ADD_ARENA_CHALLENGER_HERO_INFO 0x2103312
+{
+	int32 PcUid = 2;
+	int32 ChallengerUid = 3;
+	MSG_ZGC_ARENA_CHALLENGER_HERO_INFO Info = 4;		//挑战者信息
+}
+
+message MSG_ZRZ_RETURN_ARENA_CHALLENGER 0x2103313
+{
+	int32 result = 1;
+	int32 PcUid = 2;
+	int32 ChallengerUid = 3;
+	repeated int32 ChallengerDefensive = 4;
+	MSG_ZGC_ARENA_CHALLENGER_HERO_INFO Info = 5;		//被查看信息
+	int32 GetType = 6;
+	repeated int32 PcDefensive = 7;
+    repeated int32 CDefPoses = 8;
+    repeated int32 PDefPoses = 9;
+}
+
+//通知客户端排名更改
+message MSG_ZGC_CHALLENGER_RANK_CHANGE 0x2103314
+{
+	int32 PcUid = 1;
+	int32 OldRank = 2;
+	int32 NewRank = 3;
+}
+
+//竞技场结果，这个信息在 MSG_ZGC_DUNGEON_REWARD 中通知客户端
+message MSG_ZGC_CHALLENGE_RESULT 0x2103315
+{
+	int32 PcUid = 1;
+	int32 OldRank = 2;
+	int32 NewRank = 3;
+	bool IsChange = 4;
+
+	int32 historyRank = 5;
+	int32 historyScore = 6;
+	int32 oldScore = 7;
+	int32 NewScore = 8;
+	int32 WinStreak = 9;
+}
+
+message CHALLENGER_PET_INFO
+{
+	int32 Id = 1;
+	int32 Level = 2;
+	int32 Aptitude = 3;   //资质
+	int32 BreakLevel = 4; //突破等级
+	float Shape = 5;      //体型
+	ZGC_PET_NATURE Nature = 6;
+}
+// =====================================================================
+// ============================= secret area   0x2103400 - 0x2103499
+// =====================================================================
+
+message MSG_ZGC_SECRET_AREA_INFO 0x2103401
+{
+	int32 result = 1;
+	int32 Id = 2;
+	int32 State = 3;
+}
+
+message MSG_ZGC_SECRET_AREA_SWEEP 0x2103402
+{
+	int32 result = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+}
+
+message MSG_ZGC_SECRET_AREA_RANK_INFO 0x2103403
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 SecretAreaId = 9;
+    int32 HisPrestige = 10;
+    int32 Family = 11;
+    int32 BattlePower = 12;
+    int32 PassTime = 13;
+}
+
+message MSG_ZGC_SECRET_AREA_RANK_LIST 0x2103404
+{
+    MSG_ZGC_SECRET_AREA_RANK_INFO OwnerInfo = 1;
+    repeated MSG_ZGC_SECRET_AREA_RANK_INFO RankInfos = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+    int32 RankType = 5;
+}
+
+message MSG_ZGC_SECRET_AREA_CONT_FIGHT 0x2103405
+{
+	int32 Result = 1;
+	bool ContinueFight = 2;
+}
+// =====================================================================
+// ============================= passcard   0x2103500 - 0x2103599
+// =====================================================================
+
+message MSG_ZGC_PASSCARD_PANEL_INFO 0x2103500
+{
+    int32 Level = 1;
+    int32 PasscardEndTime = 2; //通行证结束时间戳
+    int32 DailyEndTime = 3;
+    int32 WeeklyEndTime = 4;
+    bool BoughtPasscard = 5;
+    repeated int32 NormalRewarded = 6;
+    repeated int32 SuperRewarded = 7;
+    repeated MSG_ZGC_PASSCARD_TASK Tasks = 8;
+    int32 Exp = 9;
+    int32 CurPeriod = 10;
+    bool DailyRewarded = 11;
+    bool ChangePeriod = 12;
+}
+
+message MSG_ZGC_PASSCARD_LEVEL_REWARD_RESULT 0x2103501
+{
+    bool GetAll = 1;
+    repeated int32 RewardLevels = 2;
+    repeated REWARD_ITEM_INFO Rewards =3;
+    int32 ErrorCode = 4;
+    bool IsSuper = 5;
+}
+
+message MSG_ZGC_PASSCARD_DAILY_REWARD_RESULT 0x2103502
+{
+    bool GetAll = 1;
+    int32 RewardLevel = 2;
+    repeated REWARD_ITEM_INFO Rewards =3;
+    int32 ErrorCode = 4;
+}
+
+message MSG_ZGC_PASSCARD_RECHARGE_LEVEL_RESULT 0x2103503
+{
+    int32 rechargeId = 1 ;
+    int32 LevelAdded = 2 ;
+    int32 ErrorCode = 3;
+    int32 CurExp = 4;
+}
+
+message MSG_ZGC_PASSCARD_RECHARGE_RESULT 0x2103504
+{
+    int32 RechargeId = 1 ;
+    bool BoughtPasscard = 2;
+    int32 ErrorCode = 3;
+}
+
+message MSG_ZGC_PASSCARD_TASK 0x2103505
+{
+    int32 TaskId = 1;
+    int32 ParamType = 2;
+    int32 CurNum = 3;
+    int32 ParamNum = 4;
+    bool Rewarded = 5;
+    int32 LoopType = 6;
+    int32 DeltaExp = 7;
+}
+
+message MSG_ZGC_UPDATE_PASSCARD_TASK 0x2103506
+{
+    int32 Exp = 1;
+    int32 Level = 2;
+    repeated MSG_ZGC_PASSCARD_TASK Tasks = 3;
+    int32 ErrorCode = 4;
+    repeated REWARD_ITEM_INFO Rewards =5;
+}
+
+message MSG_ZGC_PASSCARD_REWORDED_SEGMENT 0x2103507
+{
+    int32 LowLevel = 1;
+    int32 HighLevel = 2;
+}
+
+// =====================================================================
+// ============================= draw   0x2103600 - 0x2103699
+// =====================================================================
+
+message MSG_ZGC_DRAW_HERO 0x2103601
+{
+	int32 result = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+	repeated int32 HeroIds =3;
+	MSG_ZGC_DRAW_ITEN DrawInfo = 4;
+
+	repeated int32 NormalResult = 5;
+	repeated int32 SpecialResult = 6;
+	int32 RewardStarHero = 7;
+}
+
+
+message MSG_ZGC_ACTIVATE_HERO_COMBO 0x2103602
+{
+    int32 ComboId = 1;
+	int32 result = 2;
+	repeated int32 ComboList = 3;
+	repeated int32 ActivateList = 4;
+	int32 ComboPower = 5;
+}
+
+message MSG_ZGC_DRAW_MANAGER 0x2103603
+{
+	repeated int32 ComboList = 1;
+	repeated MSG_ZGC_DRAW_ITEN List = 2;
+	int32 ComboPower = 3;
+}
+
+message MSG_ZGC_DRAW_ITEN 0x2103604
+{
+	int32 Type = 1;
+	int32 Blessing = 2;
+	repeated int32 Stars = 3;
+	int32 CoordinateId = 4;
+	repeated int32 Heros = 5;
+}
+
+
+// =====================================================================
+// ============================= chapter   0x2103700 - 0x2103799
+// =====================================================================
+
+message MSG_ZGC_CHAPTER_INFO 0x2103700
+{
+	int32 ErrorCode = 1;
+    int32 ChapterId = 2;
+	repeated int32 BoxReward = 3;//领取了的章节奖励
+	repeated int32 DungeonIds = 4;//通关了的管卡id
+	repeated int32 StoryReward = 5;//故事线奖励
+    int32 PowerLimit = 6;//power一级上限
+	int32 PowerNextTime = 7;//时空力下次恢复时间
+    int32 ServerOpenDays = 8;//当前服务器开启天数
+    int32 ServerLevel = 9;//当前服务器等级
+	int32 OpenServerDate = 10;
+}
+
+message MSG_ZGC_CHAPTER_REWARD 0x2103701
+{
+	int32 ErrorCode = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+	int32 TaskChain = 3;
+	repeated int32 BoxReward = 4;//领取了的章节奖励
+	repeated int32 StoryReward = 5;//故事线奖励
+    int32 ChapterId = 6;
+}
+
+
+message MSG_ZGC_CHAPTER_SWEEP 0x2103702
+{
+	int32 ErrorCode = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+}
+
+message MSG_ZGC_CHAPTER_BUY_POWER 0x2103703
+{
+	int32 ErrorCode = 1;
+}
+
+message MSG_ZGC_CHAPTER_NEXT_PAGE 0x2103704
+{
+	int32 ErrorCode = 1;
+    int32 ChapterId = 2;
+	repeated int32 BoxReward = 3;//领取了的章节奖励
+	repeated int32 DungeonIds = 4;//通关了的管卡id
+	repeated int32 StoryReward = 5;//故事线奖励
+}
+
+//章节奖励红点
+message MSG_ZGC_CHAPTER_REWATRD_REDDOT 0x2103705
+{
+	repeated int32 Chapter = 1;//可以领取奖励的章节
+}
+
+
+// =====================================================================
+// ============================= 魂师试炼   0x2103800 - 0x2103899
+// =====================================================================
+
+message MSG_ZGC_BENEFIT_INFO 0x2103800
+{
+	int32 result = 1;
+	repeated int32 DungeonIds =2;
+}
+
+message MSG_ZGC_BENEFIT_SWEEP 0x2103801
+{
+	int32 result = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+}
+
+// =====================================================================
+// ============================= 成神之路   0x2103901 - 0x2103999
+// =====================================================================
+
+message MSG_ZGC_GOD_HERO_INFO 0x2103901
+{
+	int32 ErrorCode = 1;
+	repeated MSG_GOD_HERO_INFO GodHeroList = 2;
+    int32 AcroessOceanDiff = 3;//当前通关难度
+}
+
+message MSG_GOD_HERO_INFO
+{
+	int32 HeroId = 1;
+	int32 Affinity = 2;//亲和力
+	int32 Stage = 3;//当前所处阶段
+	int32 HuntingCount = 4;//猎杀魂兽次数
+	int32 SecretAreaTire = 5;//秘境层数
+	bool AssignFight = 6;//指定战斗是否完成
+	int32 SevenFightStage = 7;//七斗罗阶段
+	int32 SevenFightState = 8;//七斗罗状态 0-准备 1-胜利 2-失败
+	int32 SevenFightWinCount = 9;//当前结算胜场数量
+	int32 TrainBodyHP = 10;//练体血量
+	int32 TrainBodyStage = 11;//练体阶段
+	int32 CurrStageState = 12;//当前阶段状态，0未开启 1-开启中 2-已完成
+	int32 SevenFightHP = 13;
+	bool TrainBodyBuy = 14;//练体当前阶段购买护盾
+
+	int32 HeartDailyCount = 15; //每日累计次数
+	int32 HeartBuyCount = 16; //每日购买次数
+	int32 HeartUseCount = 17;//每日剩余次数	
+	int32 HeartCurrentValue = 18;//	当前总值
+	int32 HeartState = 19;//海洋之心状态
+	string HeartRewards = 20;//奖励顺序
+
+	int32 TridentBuyCount = 21; //每日购买次数
+	int32 TridentUseCount = 22;//每日剩余次数	
+	int32 TridentCurrentValue = 23;//	当前总值
+	int32 TridentState = 24;//状态
+	string AcroessOceanPuzzle = 25;//点亮的拼图
+	int32 AcroessOceanState = 26;//拼图状态
+
+	int32 HeightGridIndex = 27;//格子索引
+	int32 HeightResCount = 28;//登高当前剩余次数
+	repeated int32 HeightActionTypes = 29;//事件类型
+}
+
+message MSG_ZGC_GOD_PATH_BUY_POWER 0x2103902
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 SevenFightHP = 3;
+}
+
+message MSG_ZGC_GOD_PATH_SEVEN_FIGHT_START 0x2103903
+{
+	int32 ErrorCode = 1;
+	bool IsWin= 2;//是否赢了
+	int32 HeroId = 3;//当前阶段
+	int32 Stage = 4;//当前阶段
+	int32 WinCount = 5;//当前胜利场次
+	repeated REWARD_ITEM_INFO Rewards =6;//奖励
+	int32 EnemyCard = 7;//敌方卡
+	int32 State = 8;//当前阶段状态
+	int32 SevenFightHP = 9;
+}
+
+message MSG_ZGC_GOD_PATH_USE_ITEM 0x2103904
+{
+	int32 ErrorCode = 1;
+	int32 HeroId = 2;
+	int32 Affinity = 3;//亲和力
+	int32 Stage = 4;//当前所处阶段
+	int32 CurrStageState = 5;//当前阶段状态，0未开启 1-开启中 2-已完成
+}
+
+//成神之路 炼体 买盾
+message MSG_ZGC_GOD_PATH_TRAIN_BODY_BUY 0x2103905
+{
+	int32 ErrorCode = 1;
+}
+
+//成神之路 炼体
+message MSG_ZGC_GOD_PATH_TRAIN_BODY 0x2103906
+{
+	int32 ErrorCode = 1;
+	int32 TrainBodyHP = 2;//练体血量
+	int32 TrainBodyStage = 3;//练体阶段
+	bool TrainBodyBuy = 44;//练体当前阶段购买护盾
+}
+
+//完成某一考
+message MSG_ZGC_GOD_FINISH_STAGE_TASK 0x2103907
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 Affinity = 3;//亲和力
+	int32 Stage = 4;//当前所处阶段
+	int32 CurrStageState = 5;//当前阶段状态，0未开启 1-开启中 2-已完成
+}
+
+//对弈七斗罗下一阶段
+message MSG_ZGC_GOD_PATH_SEVEN_FIGHT_NEXT_STAGE 0x2103908
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 Stage = 3;//当前所处阶段
+	int32 State = 4;//当前阶段状态，0未开启 1-开启中 2-已完成
+	int32 WinCount = 5;//当前胜利场次
+	int32 SevenFightHP = 6;
+}
+
+//购买海洋之心次数
+message MSG_ZGC_GOD_PATH_BUY_OCEAN_HEART 0x2103910
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 BuyCount = 3;
+	int32 UseCount = 4;
+}
+
+//重塑海洋之心
+message MSG_ZGC_GOD_PATH_REPAINT_OCEAN_HEART 0x2103911
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 State = 3;
+}
+
+//海洋之心翻牌
+message MSG_ZGC_GOD_PATH_OCEAN_HEART_DRAW 0x2103912
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	string OldReward = 3;
+	int32 RewardId = 4;
+	int32 CurrentValue = 5;
+	int32 AddValue = 6;
+	int32 Index = 7;
+	string NextReward = 8;
+
+	int32 DailyCount = 9; //每日累计次数
+	int32 UseCount = 10;//每日剩余次数	
+}
+
+
+//购买三叉戟次数
+message MSG_ZGC_GOD_PATH_BUY_TRIDENT 0x2103913
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 BuyCount = 3;
+	int32 UseCount = 4;
+}
+
+//使用三叉戟次数
+message MSG_ZGC_GOD_PATH_USE_TRIDENT 0x2103914
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	bool StrategyBuy = 3;
+	int32 UseCount = 4;
+}
+
+//翻倍三叉戟
+message MSG_ZGC_GOD_PATH_TRIDENT_RESULT 0x2103915
+{
+	int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	bool RandomBuy = 3;
+	bool IsSuccess = 4;
+	int32 AddPro = 5;
+	int32 CurrentValue = 6;
+	int32 RandomResult = 7;
+}
+
+//拔出三叉戟
+message MSG_ZGC_GOD_PATH_PUSH_TRIDENT 0x2103916
+{
+    int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	int32 State = 3;
+}
+
+//穿越海洋点亮拼图
+message MSG_ZGC_GOD_PATH_LIGHT_PUZZLE 0x2103917
+{
+    int32 ErrorCode = 1;
+    int32 HeroId = 2;
+	string AcroessOceanPuzzle = 3;//拼图信息
+	bool Finished = 4;//是否所有拼图都点亮，任务完成
+	string CurrLighted = 5;//拼图当前点亮的
+}
+
+message MSG_ZGC_GOD_PATH_ACROSS_OCEAN_SWEEP 0x2103918
+{
+	int32 ErrorCode = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;		
+}
+
+//通关了新难度副本
+message MSG_ZGC_GOD_PATH_ACROSS_OCEAN_NEW_DUNGEON 0x2103919
+{
+    int32 AcroessOceanDiff = 1;//当前通关难度
+}
+
+// ============================================================
+// ============================福利活动 0x2104001 - 0x2104099
+// ============================================================
+
+
+message MSG_ZGC_WELFARE_TRIGGER_INFO 0x2104001
+{
+	 int32 Id = 1;
+	 int32 State = 2;
+	 int32 Time = 3;
+}
+
+message MSG_ZGC_WELFARE_TRIGGER_CHANGE 0x2104002
+{
+	repeated MSG_ZGC_WELFARE_TRIGGER_INFO UpdateList = 1;
+}
+
+//福利邮件状态修改
+message MSG_ZGC_WELFARE_TRIGGER_STATE 0x2104003
+{
+    int32 ErrorCode = 1;
+    int32 Id = 2;
+}
+
+
+// =====================================================================
+// ============================= cross battle   0x2104101 - 0x2104199
+// =====================================================================
+
+//跨服战信息
+message MSG_ZGC_CROSS_BATTLE_MANAGER 0x2104101
+{	
+	int32 Rank  = 1;									// 排名
+    int32 CrossLevel = 2;								// 段位
+    int32 CrossStar  = 3;								// 星星
+	int32 ActiveReward  = 4;							// 活跃奖励
+	int32 PreliminaryReward  = 5;						// 海选奖励
+    int32 WinStreak = 6;								// 连胜
+	int32 DailyFight  = 7;								// 每日战斗
+	int32 ServerReward  = 8;							// 赛季战斗
+	int32 SeasonFight  = 9;								// 赛季战斗
+	int32 StartTime  = 10;								// 总战斗数
+	int32 OpenTeam  = 11;								// 初始页签
+	int32 BattleTeam  = 12;								// 初始页签
+
+	int32 BossStateReward  = 13;							// 跨服BOSS通关
+	int32 BossRankReward  = 14;								// 跨服BOSS第一名
+}
+
+// 保存防守阵容 
+message MSG_ZGC_SAVE_CROSS_BATTLE_DEFEMSIVE 0x2104102 
+{
+	int32 Result = 1;									// 1:成功；187：没有找到伙伴信息
+	repeated int32 DefensiveHeros = 2;					// 防守阵容
+}
+
+//领取活跃奖励
+message MSG_ZGC_GET_CROSS_BATTLE_ACTIVE_REWARD 0x2104103
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	int32 ActiveReward = 2;								//奖励领取
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+//领取海选奖励
+message MSG_ZGC_GET_CROSS_BATTLE_PRELIMINARY_REWARD 0x2104104
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	int32 PreliminaryReward = 2;						//奖励领取
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+//排行榜
+message MSG_ZGC_CROSS_BATTLE_RANK_INFO_LIST 0x2104105
+{
+    CROSS_BATTLE_RANK_INFO OwnerInfo = 1;
+    repeated CROSS_BATTLE_RANK_INFO List = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+	int32 Result = 5;
+}
+
+//排行榜成员
+message CROSS_BATTLE_RANK_INFO 0x2104106
+{
+    PLAYER_BASE_INFO BaseInfo = 1;						// 基本信息
+	int32 Rank  = 2;									// 排名
+	repeated int32 Defensive = 3;						// 防守阵容
+	int32 CrossLevel = 4;								// 段位
+    int32 CrossStar  = 5;								// 星星
+}
+
+
+
+//决赛信息
+message MSG_ZGC_GET_CROSS_BATTLE_FINALS_INFOS 0x2104107
+{
+	int32 Page = 1;
+	repeated CROSS_BATTLE_FINALS_INFO List = 2;
+}
+
+//决赛基本信息
+message CROSS_BATTLE_FINALS_INFO 0x2104108
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+	 int32 Index =2;									//挑战者位置
+	 int32 Rank  = 3;									// 排名
+     repeated int32 Defensive = 4;						// 防守阵容
+	 int32 FinalsResult  = 5;							// 胜利信息
+	 int32 CrossLevel = 6;								// 段位
+     int32 CrossStar  = 7;								// 星星
+}
+
+//挑战者信息
+message MSG_ZGC_CROSS_BATTLE_CHALLENGER_HERO_INFO 0x2104109
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated CROSS_BATTLE_HERO_QUEUE Queue = 2;			// 玩家伙伴信息
+	CROSS_CHALLENGER_INFO Info = 3;						//基本信息
+}
+
+//挑战者基本信息
+message CROSS_CHALLENGER_INFO 0x2104110
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+     repeated int32 Defensive = 2;						// 防守阵容
+	 bool IsRobot  = 3;									//是否是机器人	
+	 int32 CrossLevel = 5;								// 段位
+     int32 CrossStar  = 6;								// 星星
+}
+
+message MSG_ZGC_SHOW_CROSS_LEADER_INFO 0x2104111
+{
+    repeated CROSS_BATTLE_RANK_INFO List = 1;
+}
+
+message MSG_ZGC_UPDATE_CROSS_QUEUE 0x2104112
+{
+    int32 Result = 1;
+}
+
+//决赛信息
+message MSG_ZGC_SHOW_CROSS_BATTLE_FINALS_INFO 0x2104113
+{
+	int32 TeamId = 1;
+	repeated CROSS_BATTLE_FINALS_PLAYER_INFO List = 2;
+	repeated int32 Fight1 = 3;
+	repeated int32 Fight2 = 4;
+	repeated int32 Fight3 = 5;
+}
+
+//决赛基本信息
+message CROSS_BATTLE_FINALS_PLAYER_INFO
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+	 int32 Index =2;									//挑战者位置
+}
+
+//挑战者信息
+message MSG_ZGC_CROSS_BATTLE_CHALLENGER_INFO 0x2104114
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated ZGC_Show_HeroQueue Queue = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+	bool IsEnd = 5;
+	map<int32, int32> BattlePowers = 7;	
+	repeated ZGC_Show_HeroInfo HeroList = 8;
+}
+
+//挑战者基本信息
+message CROSS_BATTLE_HERO_QUEUE 
+{
+	repeated MSG_ZGC_HERO_INFO HeroList = 1;			//基本信息
+	int32 BattlePower = 2;								// 战力
+	int64 BattlePower64 = 3;								// 战力
+}
+
+//获取录像名
+message MSG_ZGC_GET_CROSS_VIDEO 0x2104115
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   string VideoName = 3;
+}
+
+//领取全服奖励
+message MSG_ZGC_GET_CROSS_BATTLE_SERVER_REWARD 0x2104116
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	int32 ServerReward = 2;								//奖励领取
+	repeated REWARD_ITEM_INFO Rewards = 3;				//奖励
+}
+
+message MSG_ZGC_NEW_CROSS_BATTLE_SERVER_REWARD 0x2104117
+{
+	int32 ServerReward = 1;
+}
+
+//竞猜信息
+message MSG_ZGC_GET_GUESSING_INFO 0x2104118
+{
+	repeated CROSS_GUESSING_ITEM_INFO List = 1;
+	int32 CurrentTimingId = 2;
+}
+
+//选择
+message MSG_ZGC_CROSS_GUESSING_CHOOSE 0x2104119
+{
+	int32 Result = 1;
+	int32 Choose = 2;	
+}
+
+
+// =====================================================================
+// ============================= 许愿池   0x2104201 - 0x2104299
+// =====================================================================
+
+message MSG_ZGC_WISHPOOL_INFO 0x2104202
+{
+    int32 Stage = 1;
+    int32 Level = 2;
+    int32 EndTime = 3;
+    int32 RefreshTime = 4;
+    int32 Consume = 5;
+    int32 ObtainLow = 6;
+    int32 ObtainHigh = 7;
+    bool AlreadyUsed = 8;
+    int32 ConsumeType = 9;
+    int32 ObtainType = 10;
+}
+
+message MSG_ZGC_USINIG_WISHPOOL 0x2104203
+{
+    int32 Result = 1;
+    int32 Obtain = 2;
+    int32 ObtainType = 3;
+}
+
+
+// =====================================================================
+// ============================= 阵营建设  0x2104301 - 0x2104399
+// =====================================================================
+
+message MSG_ZGC_CAMPBUILD_INFO 0x2104301
+{
+	int32 PhaseNum=1;
+	int32 BeginTime = 2;
+	int32 EndTime=3;
+	int32 NextBegin = 4;
+}
+
+message CampGrid_Info
+{
+	int32 GridNum = 1;
+	int32 Id = 2;
+	bool IsDouble = 3;
+}
+
+message MSG_ZGC_SYNC_CAMPBUILD_INFO 0x2104302
+{
+	int32 CurGridId = 1;
+	int32 DoubleLeftCount = 2;
+	int32 FlagCount = 3;
+	int32 BuildingValue = 4;
+	int32 StepCount = 5;
+	int32 GoCount = 6;
+	int32 BuildBoxCount = 7;
+	repeated CampGrid_Info GridInfoList = 8;
+}
+
+message MSG_ZGC_CAMPBUILD_GO 0x2104303
+{
+	int32 Result =1;
+	int32 StepPoint =2;
+}
+
+message MSG_ZGC_BUY_CAMPBUILD_GO_COUNT 0x2104304
+{
+	int32 Result = 1;
+	int32 GoCount = 2;
+}
+
+message CAMP_BUILD_RANK_INFO 
+{
+    int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+    int32 BuildValue = 9;
+	int32 TitleLevel = 10;
+	int32 GodType = 11;						//成神后的形象
+}
+
+message MSG_ZGC_CAMPBUILD_RANK_LIST 0x2104305
+{
+    CAMP_BUILD_RANK_INFO OwnerInfo = 1;
+    repeated CAMP_BUILD_RANK_INFO RankList = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+}
+
+
+message MSG_ZGC_OPEN_CAMPBUILD_BOX 0x2104306
+{
+	int32 Result = 1;
+	int32 BoxType =2;
+	int32 Param =3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+}
+
+
+
+// =====================================================================
+// ============================= 阵营战  0x2104401 - 0x2104499
+// =====================================================================
+
+message FORT_INFO 
+{
+	int32 Id = 1;
+	int32 State = 2;
+	int32 Camp = 3;
+	Int64Type Progress = 4;
+	Int64Type MaxProgress = 5;
+	int32 Icon = 6;
+	int32 CDTime = 7;
+	int32 Uid = 8;
+}
+
+message CAMPBATTLE_INFO
+{
+	int32 CampId = 1;
+	int32 Progress = 2;
+	int32 Grain = 3;
+	int32 TotalCampScore = 4;
+}
+
+message MSG_ZGC_SYNC_CAMPBATTLE 0x2104401
+{
+	int32 PhaseNum = 1;
+	int32 Step = 2;
+	int32 BeginTime = 3;
+	int32 EndTime = 4;
+	int32 CampScore = 5;  //历史最高
+	repeated CAMPBATTLE_INFO BattleInfoList = 6;
+	repeated FORT_INFO FortList = 7;
+	int32 SpecialEnd = 8;
+	int32 InspireCamp = 9;
+	int32 InspireDValue = 10; //据点占领差值
+	int32 ScoreUp = 11;
+	int32 MyCampScore = 12;
+}
+
+message HERO_QUEUE_DATA
+{
+	 int32 HeroId = 1;
+	 int32 Level = 2;									//武魂等级
+	 string Name = 3;
+	 int32 AwakenLevel = 4;								//觉醒等级，星星数
+	 int32 StepsLevel = 5;								//进阶等级
+
+	 int32 BattlePower = 6;
+	 int32 DefensiveQueueNum = 7;			
+	int32 DefensivePositionNum = 8;	
+	int32 GodType = 9;						//成神后的形象
+}
+
+message FORT_DUNGEON_INFO
+{
+	int32 DungeonId = 1;
+	int32 Power =2;
+	bool IsBeenHold = 3;
+    repeated HERO_QUEUE_DATA HeroList = 4;
+}
+
+message ADD_NATURE_INFO
+{
+	int32 Id = 1;
+	float Value =2;
+}
+
+message MSG_ZGC_FORT_INFO 0x2104402
+{
+	int32 FortId = 1;
+	int32 FortState =2;
+	repeated ADD_NATURE_INFO AddNatures = 3;
+    repeated FORT_DUNGEON_INFO Dungeons = 4;
+	int32 CDTime = 5;
+	PLAYER_BASE_INFO PlayerInfo = 6;
+	int32 ScoreUp = 7;
+}
+
+message CAMP_RANK_INFO
+{
+	int32 Uid = 1;
+    int32 Rank = 2;
+    string Name = 3;
+    int32 Sex = 4;
+    int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+    int32 Level = 8;
+	int32 TitleLevel = 9;
+    int32 ShowValue = 10;
+	int32 GodType = 11;						//成神后的形象
+}
+
+
+message MSG_ZGC_CAMPBATTLE_RANK_LIST 0x2104403
+{
+    CAMP_RANK_INFO OwnerInfo = 1;
+    repeated CAMP_RANK_INFO RankList = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+}
+
+message MSG_ZGC_CAMP_CREATE_DUNGEON 0x2104404
+{
+	int32 Result = 1;	
+	int32 FortId = 2;
+	int32 DungeonId = 3;
+}
+
+message MSG_ZGC_CAMP_RANK_LIST_BY_TYPE 0x2104405
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+	int32 Camp = 3;
+	int32 Count = 4;
+    repeated CAMP_RANK_INFO RankList = 7;
+	CAMP_RANK_INFO OwnerInfo = 6;
+}
+
+
+
+message MSG_ZGC_CHECK_IN_BATTLE_RANK 0x2104406
+{
+	bool InRank = 1;
+}
+
+message MSG_ZGC_USE_NATURE_ITEM 0x2104407
+{
+	int32 FortId =1;
+	int32 ItemId = 2;
+	int32 Result= 3;
+}
+
+
+message MSG_ZGC_CAMP_BOX_COUNT 0x2104408
+{
+	int32 Count = 1;
+}
+
+message MSG_ZGC_UPDATE_DEFENSIVE_QUEUE 0x2104409
+{
+    int32 Result = 1;
+}
+
+message MSG_ZGC_GIVEUP_FORT 0x2104410
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_HOLD_FORT 0x2104411
+{
+	int32 Result = 1;
+	int32 FortId = 2;
+}
+
+message CAMPBATTLE_ANNOUNCE
+{
+	 int32 Type = 1;          //类型
+	 repeated string ParamList = 2; //内容
+}
+
+
+message MSG_ZGC_CAMPBATTLE_ANNOUNCE_LIST 0x2104412
+{
+	 repeated CAMPBATTLE_ANNOUNCE List = 1; 
+}
+
+// =====================================================================
+// ============================= 爬塔 0x2104501 - 0x2104599
+// =====================================================================
+
+message MSG_ZGC_TOWER_INFO 0x2104501
+{
+	int32 NodeId = 1;
+	int32 TaskId = 2;
+	repeated int32 RewardList = 3;//可以领奖的nodeid
+	repeated int32 FightingHeroList = 5;//助战herolist
+	repeated int32 ShopList = 6;//当前节点商店购买了的商品索引
+	repeated MSG_TOWER_NODE_INFO NodeList = 7;//节点列表
+	int32 GroupId = 8;//随机组id
+	int32 LimitJob = 9;
+	int32 Result = 10;
+}
+
+message MSG_TOWER_NODE_INFO
+{
+	int32 Id = 1;
+	repeated MSG_TOWER_TASK_INFO TaskList = 2;
+}
+
+message MSG_TOWER_TASK_INFO
+{
+	int32 TaskId = 1;
+	int32 DungeonId = 2;
+	repeated MSG_TOWER_TASK_ITEM_INFO ShopItems = 3;
+}
+
+message MSG_TOWER_TASK_ITEM_INFO
+{
+	int32 ItemId = 1;
+	MSG_ZGC_SOUL_BONE_ITEM SoulBone = 2;
+	MSG_ZGC_ITEM_EQUIPMENT Equip = 3;
+}
+
+
+message MSG_TOWER_HERO_HP
+{
+	int32 HeroId = 1;
+	float HpRatio = 2;
+}
+
+message MSG_ZGC_TOWER_REWARD 0x2104502
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+	repeated int32 RewardList = 4;
+}
+
+message MSG_ZGC_TOWER_TIME 0x2104503
+{
+	bool Status = 1;//是否开启
+	int32 Time = 2;//时间
+}
+
+message MSG_ZGC_TOWER_EXECUTE_TASK 0x2104504
+{
+	int32 Result = 1;
+	int32 TaskId = 2;
+	int32 Index = 3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+	int32 ReviveHeroId = 5;
+}
+
+message MSG_ZGC_TOWER_SELECT_BUFF 0x2104505
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_TOWER_BUFF 0x2104506
+{
+	repeated int32 BuffList = 1;
+}
+
+message MSG_ZGC_TOWER_RANDOM_BUFF 0x2104507
+{
+	repeated int32 BuffList = 1;
+}
+
+message MSG_ZGC_UPDATE_TOWER_HERO_POS 0x2104508
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_INIT_TOWER_HERO_INFO 0x2104509
+{
+    repeated MSG_ZGC_HERO_POS HeroPos = 1;
+	repeated int32 DeadHeroList = 2;//死亡herolist
+	repeated MSG_TOWER_HERO_HP HeroHp = 3;//上过阵HeroHp
+	int32 ReviveCount = 4;
+	repeated MSG_ZGC_TOWER_HERO_ENERGY HeroEnergyList = 5;
+}
+
+message MSG_ZGC_TOWER_HERO_ENERGY 0x2104510
+{
+	int32 HeroId = 1;
+	int32 SkillId = 2;
+	int32 Energy = 3;
+}
+
+message MSG_ZGC_TOWER_HERO_REVIVE 0x2104511
+{
+	int32 Result = 1;
+	int32 ReviveCount = 2;
+}
+
+message MSG_ZGC_TOWER_DUNGOEN_GROWTH 0x2104512
+{
+	repeated MSG_ZGC_TOWER_DUNGOEN_TASK_GROWTH DungeonGrowthList = 1;
+}
+
+message MSG_ZGC_TOWER_DUNGOEN_TASK_GROWTH 0x2104513
+{
+	int32 TaskId = 1;
+	float DungeonGrowth = 2;
+}
+
+message MSG_ZGC_TOWER_SHOP_ITEM 0x2104514
+{
+	int32 Result = 1;
+	int32 TaskId = 2;
+	repeated MSG_TOWER_TASK_ITEM_INFO ShopItems = 3;
+}
+
+// =====================================================================
+// ============================= 排行 0x2104601 - 0x2104699
+// =====================================================================
+
+message RANK_INFO
+{
+	int32 Uid = 1;
+    string Name = 2;
+    int32 Rank = 3;
+    int32 ShowValue = 4;
+    int32 Sex = 5;
+    int32 Icon = 6;
+    bool ShowDIYIcon = 7;
+    int32 IconFrame = 8;
+    int32 Level = 9;
+	int32 TitleLevel = 10;
+	int32 GodType = 11;						//成神后的形象
+	int32 MainId = 12;
+	int32 BattlePower = 13;
+}
+
+message MSG_ZGC_RANK_LIST_BY_TYPE 0x2104601
+{
+    int32 RankType = 1;
+	int32 Page = 2;
+	int32 Count = 3;
+    repeated RANK_INFO RankList = 4;
+	RANK_INFO OwnerInfo = 5;
+}
+
+//红点
+message MSG_ZGC_NEW_RANK_REWARD 0x2104602
+{
+    int32 RankType = 1;
+	bool ShowRedPoint = 2;
+}
+
+//当前状态
+message MSG_ZGC_RANK_REWARD_LIST 0x2104603
+{
+    int32 RankType = 1;
+	repeated RANK_REWARD_INFO List = 2;
+	int32 Page = 3;
+	int32 Count = 4;
+}
+
+message RANK_REWARD_INFO
+{
+    int32 Id = 1;
+	int32 State = 2;
+
+	int32 PcUid = 3;
+	string name = 4;
+	int32 Icon = 5;
+    bool ShowDIYIcon = 6;
+    int32 IconFrame = 7;
+	int32 GodType = 8;						//成神后的形象
+}
+
+//领取成功
+message MSG_ZGC_GET_RANK_REWARD 0x2104605
+{
+    int32 RankType = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+}
+
+message MSG_ZGC_RANK_REWARD_PAGE 0x2104606
+{
+	 int32 RankType = 1;
+	 int32 Page = 2;
+}
+
+message MSG_ZGC_GET_CROSS_RANK_REWARD 0x2104607
+{
+	int32 Result = 1;
+    int32 RankType = 2;
+    repeated REWARD_ITEM_INFO Rewards = 3;
+}
+// =====================================================================
+// ============================= 传送进图 0x2104701 - 0x2104799
+// =====================================================================
+message MSG_ZGC_TRANSFER_ENTER_MAP 0x2104701
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_AUTOPATHFINDING 0x2104702
+{
+	int32 Result = 1;
+}
+
+// =====================================================================
+// ============================= 挂机 0x2104801 - 0x2104899
+// =====================================================================
+
+message MSG_ZGC_ONHOOK_INFO 0x2104801
+{
+	int32 Result = 1;
+	int32 OnhookTime = 2;//挂机时间
+	int32 TierId = 3;//当前通关层数
+	repeated REWARD_ITEM_INFO Rewards =4;
+	bool IsTheLastOne = 5;//是否为最后一个
+}
+
+message MSG_ZGC_ONHOOK_GET_REWARD 0x2104802
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards =2;
+	int32 RewardType = 3;//挂机奖励 2//快速战斗奖励
+	bool IsTheLastOne = 4;//是否为最后一个
+}
+
+
+// =====================================================================
+// ============================= 推图 0x2104901 - 0x2104999
+// =====================================================================
+
+message MSG_ZGC_PUSHFIGURE_INFO 0x2104901
+{
+	int32 Id = 1;//当前进度
+	int32 Status = 2;//当前关状态 0 -未开启 1-开启中 2-完成
+}
+
+message MSG_ZGC_PUSHFIGURE_FINISHTASK 0x2104902
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+}
+
+
+// =====================================================================
+// ============================= 武魂共鳴 0x2105001 - 0x2105099
+// =====================================================================
+
+message MSG_ZGC_OPEN_RESONANCE_GRID 0x2105001
+{
+	int32 Result = 1;
+	int32 GridCount = 2;
+}
+
+message MSG_ZGC_ADD_RESONANCE 0x2105002
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+}
+
+message MSG_ZGC_SUB_RESONANCE 0x2105003
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+	RESONANCE_GRID_CDINFO ResonanceGridInfo = 3;
+}
+
+message RESONANCE_GRID_CDINFO
+{
+	int32 GridIndex = 1;
+	int32 CdTime = 2;
+}
+
+message MSG_ZGC_RESONANCE_GRID_INFO 0x2105004
+{
+	int32 GridCount = 1;
+	repeated RESONANCE_GRID_CDINFO ResonanceList = 2;
+}
+
+message MSG_ZGC_RESONANCE_LEVEL 0x2105005
+{
+	int32 Result = 1;
+	int32 ResonanceLevel = 2;
+}
+
+// =====================================================================
+// ============================= 礼包 0x2105101 - 0x2105199
+// =====================================================================
+//礼包码
+message MSG_ZGC_GIFT_CODE_REWARD 0x2105101
+{
+	int32 Result = 1;
+}
+
+//礼包码预检测
+message MSG_ZGC_CHECK_CODE_UNIQUE 0x2105102
+{
+	int32 Result = 1;
+}
+
+//已购礼包列表
+message MSG_ZGC_GIFT_INFO 0x2105103
+{	
+	int32 Result = 1;
+	repeated ZGC_GIFT_LIST GiftList = 2;
+	repeated int32 RemoveList = 3;
+}
+
+message ZGC_GIFT_LIST
+{
+	int32 GiftId = 1;
+	repeated ZGC_GIFT_ITEM ItemList = 2;
+}
+
+message ZGC_GIFT_ITEM
+{
+	int32 GiftItemId = 1;
+	int32 BuyCount = 2;	
+	int32 RewardRatio = 3;
+	bool Discount = 4;
+}
+
+//购买礼包
+message MSG_ZGC_RECHARGE_GIFT 0x2105104
+{
+	int32 Result = 1;
+	int32 GiftItemId = 2;
+	int32 BuyCount = 3;
+	int32 RewardRatio = 4;
+	bool Discount = 5;
+	repeated REWARD_ITEM_INFO Rewards = 6;
+}
+
+//刷新礼包信息
+message MSG_ZGC_REFRESH_GIFT 0x2105105
+{
+	int32 Result = 1;
+	repeated ZGC_GIFT_ITEM ItemList = 2;
+}
+
+message MSG_ZGC_TEST_RECHARGE 0x2105106
+{
+	int32 Result = 1;
+	int32 GiftItemId = 2;
+}
+
+//领取奖励
+message MSG_ZGC_RECEIVE_RECHARGE_REWARD 0x2105107
+{
+	int32 Result = 1;
+	int32 RechargeItemId = 2;
+	int32 FirstDegree = 3;//首充领取进度
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//礼包开启
+message MSG_ZGC_GIFT_OPEN 0x2105108
+{
+	int32 GiftItemId = 1;
+	int32 SatrtTime = 2;
+	uint32 UidHigh = 3;
+    uint32 UidLow = 4;
+	bool Visible = 5;
+	bool IsSdkGift = 6;
+}
+
+message ZGC_LIMIT_TIME_GIFT
+{
+	int32 GiftItemId = 1;
+	int32 SatrtTime = 2;
+	uint32 UidHigh = 3;
+    uint32 UidLow = 4;
+	bool Visible = 5;
+	bool IsSdkGift = 6;
+}
+
+//开启的限时礼包
+message MSG_ZGC_LIMIT_TIME_GIFTS 0x2105109
+{
+	repeated ZGC_LIMIT_TIME_GIFT GiftItemList = 1;
+}
+
+//使用代币
+message MSG_ZGC_USE_RECHARGE_TOKEN 0x2105110
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_RESET_DOUBLE_FLAG 0x2105111
+{
+	int32 Result = 1;
+	repeated ZGC_DOUBLE_RECHARGE_ITEM Items = 2;
+}
+
+message ZGC_DOUBLE_RECHARGE_ITEM
+{
+	int32 GiftItemId = 1;
+	int32 RewardRatio = 2;
+}
+
+message MSG_ZGC_RESET_RECHARGE_DISCOUNT 0x2105112
+{
+	repeated ZGC_RECHARGE_ITEM Items = 1;
+}
+
+message ZGC_RECHARGE_ITEM
+{
+	int32 GiftItemId = 1;
+	bool Discount = 2;
+}
+
+//养成礼包（角色特卖）开启
+message MSG_ZGC_CULTIVATE_GIFT_OPEN 0x2105113
+{
+	int32 GiftType = 1;
+	repeated ZGC_CULTIVATE_SUB_GIFT SubList = 2;
+	int32 CreateTime = 3;
+}
+
+message ZGC_CULTIVATE_GIFT
+{
+	int32 GiftType = 1;
+	repeated ZGC_CULTIVATE_SUB_GIFT SubList = 2;
+	int32 CreateTime = 3;
+}
+
+message ZGC_CULTIVATE_SUB_GIFT
+{
+	int32 GiftId = 1;	
+	int32 BuyState = 2;
+}
+
+//购买养成礼包
+message MSG_ZGC_BUY_CULTIVATE_GIFT 0x2105114
+{
+	int32 Result = 1;
+	int32 GiftId = 2;
+	int32 BuyState = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//养成礼包列表
+message MSG_ZGC_CULTIVATE_GIFT_LIST 0x2105115
+{
+	repeated ZGC_CULTIVATE_GIFT GiftList = 1;
+}
+
+//小额礼包列表
+message MSG_ZGC_PETTY_GIFT_LIST 0x2105116
+{
+	repeated ZGC_PETTY_GIFT GiftList = 1;
+}
+
+message ZGC_PETTY_GIFT
+{
+	int32 GiftId = 1;
+	int32 BuyState = 2;
+	int32 FreeTime = 3;
+}
+
+//小额礼包刷新
+message MSG_ZGC_PETTY_GIFT_REFRESH 0x2105117
+{
+	int32 GiftId = 1;
+	int32 BuyState = 2;
+}
+
+//购买1元礼包
+message MSG_ZGC_BUY_PETTY_GIFT 0x2105118
+{
+	int32 Result = 1;
+	int32 GiftId = 2;
+	int32 BuyState = 3;
+	int32 FreeTime = 4;
+	repeated REWARD_ITEM_INFO Rewards = 5;
+}
+
+//免费领取1元礼包
+message MSG_ZGC_FREE_PETTY_GIFT 0x2105119
+{
+	int32 Result = 1;
+	int32 GiftId = 2;
+	int32 BuyState = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//每日充值信息
+message MSG_ZGC_DAILY_RECHARGE_INFO 0x2105120
+{
+	repeated int32 IdList = 1;
+	repeated int32 GetStateList = 2;
+}
+
+//领取每日充值累计天数奖励
+message MSG_ZGC_GET_DAILY_RECHARGE_REWARD 0x2105121
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated int32 GetStateList = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//角色七日奖励信息
+message MSG_ZGC_HERO_DAYS_REWARDS_INFO 0x2105122
+{
+	repeated int32 RewardList = 1;
+	int32 HeroGetTime = 2;
+}
+
+//领取角色七日奖励
+message MSG_ZGC_GET_HERO_DAYS_REWARD 0x2105123
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated int32 GetList = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//新服促销信息
+message MSG_ZGC_NEWSERVER_PROMOTION_INFO 0x2105124
+{
+	repeated int32 IdList = 1;
+	repeated int32 GetStateList = 2;
+}
+
+//领取新服促销累计天数奖励
+message MSG_ZGC_GET_NEWSERVER_PROMOTION_REWARD 0x2105125
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated int32 GetStateList = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//幸运翻翻乐初始化
+message MSG_ZGC_LUCKY_FLIP_CARD_INFO 0x2105126
+{	
+	int32 Period = 1;
+	int32 RechargeId = 2;
+	int32 OpenState = 3;
+	int32 FlipCount = 4;
+	repeated int32 CumulateRewardList = 5;
+}
+
+//翻牌
+message MSG_ZGC_GET_LUCKY_FLIP_CARD_REWARD 0x2105127
+{
+	int32 Id = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//领奖
+message MSG_ZGC_GET_LUCKY_FLIP_CARD_CUMULATE_REWARD 0x2105128
+{
+	int32 Id = 1;
+	int32 Result = 2;
+	repeated int32 CumulateRewardList = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//海岛登高礼包
+message MSG_ZGC_ISLAND_HIGH_GIFT_INFO 0x2105129
+{
+	repeated ISLAND_HIGH_GIFT_INFO List = 1;
+}
+
+message ISLAND_HIGH_GIFT_INFO
+{
+	int32 SubType = 1;	
+	repeated int32 RechargeIdList = 2; //已购买的礼包id
+}
+
+//幸运翻翻乐初始化
+message MSG_ZGC_TREASURE_FLIP_CARD_INFO 0x2105130
+{	
+	int32 Period = 1;
+	int32 RechargeId = 2;
+	int32 OpenState = 3;
+	int32 FlipCount = 4;
+	repeated int32 CumulateRewardList = 5;
+	int32 FlipCardNum = 6;
+	int32 Round = 7;
+}
+
+//翻牌
+message MSG_ZGC_GET_TREASURE_FLIP_CARD_REWARD 0x2105131
+{
+	int32 Id = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//领奖
+message MSG_ZGC_GET_TREASURE_FLIP_CARD_CUMULATE_REWARD 0x2105132
+{
+	int32 Id = 1;
+	int32 Result = 2;
+	repeated int32 CumulateRewardList = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+// =====================================================================
+// ============================= 金兰 0x2105201 - 0x2105299
+// =====================================================================
+
+message MSG_ZGC_BROTHERS_INVITE 0x2105201
+{
+	int32 Result = 1;
+	int32 FriendUid = 2;
+}
+
+message MSG_ZGC_BROTHERS_RESPONSE 0x2105202
+{
+	int32 Result = 1;
+	int32 InviterUid = 2;
+	int32 ResponserUid = 3;
+	bool Agree = 4;
+}
+
+message MSG_ZGC_SYNC_BROTHERS_LIST 0x2105203
+{
+	repeated int32 FriendList = 1;
+}
+
+message MSG_ZGC_SYNC_BROTHERS_INVITER_LIST 0x2105204
+{
+	repeated FRIEND_INFO InviterList = 1;
+}
+
+message MSG_ZGC_BROTHERS_REMOVE 0x2105205
+{
+	int32 Result = 1;
+	int32 BrotherUid = 2;
+}
+
+message MSG_ZGC_FRIEND_INVITE 0x2105211
+{
+	int32 Result = 1;
+	int32 FriendUid = 2;
+}
+
+message MSG_ZGC_FRIEND_RESPONSE 0x2105212
+{
+	int32 Result = 1;
+	int32 InviterUid = 2;
+	int32 ResponserUid = 3;
+	bool Agree = 4;
+}
+
+message MSG_ZGC_SYNC_FRIEND_INVITER_LIST 0x2105213
+{
+	repeated FRIEND_INFO InviterList = 1;
+}
+
+message MSG_ZGC_FRIEND_REMOVE 0x2105214
+{
+	int32 Result = 1;
+	int32 FriendUid = 2;
+}
+
+message MSG_ZGC_ONEKEY_IGNORE_INVITER 0x2105215
+{
+	int32 Result = 1;
+}
+
+
+// =====================================================================
+// ============================= 挖宝 0x2105301 - 0x2105349
+// =====================================================================
+message MSG_ZGC_SHOVEL_GAME_REWARDS 0x2105301
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+	bool Pass = 3;
+}
+
+message MSG_ZGC_LIGHT_TREASURE_PUZZLE 0x2105302
+{
+    int32 Result = 1;  
+	string CurLighted = 2;//拼图当前点亮的
+	bool Finished = 3;//是否该类拼图所有碎片都点亮
+}
+
+message MSG_ZGC_RANDOM_PUZZLE 0x2105303
+{
+	int32 Type = 1;
+	int32 PuzzleState = 2;//拼图状态
+	string PuzzleInfo = 3;//点亮的拼图
+	int32 Result = 4;
+}
+
+message MSG_ZGC_TREASURE_PUZZLE_REWARD 0x2105304
+{
+	repeated REWARD_ITEM_INFO Rewards = 1;
+}
+
+message MSG_ZGC_SHOVEL_TREASURE_FLY 0x2105305
+{
+	 bool HasAnim = 1;
+	 bool NeedBlack = 2;
+	 int32 ErrorCode=3;
+}
+
+message MSG_ZGC_SHOVEL_GAME_START 0x2105306
+{
+	repeated int32 RewardIdList = 1;
+	int32 PassRewardId = 2;
+}
+
+message MSG_ZGC_SHOVEL_GAME_REVIVE 0x2105307
+{
+	int32 Result = 1;
+}
+// =====================================================================
+// ============================= 全服贡献 0x2105350 - 0x2105399
+// =====================================================================
+
+message MSG_ZGC_CONTRIBUTION_INFO 0x2105351
+{
+	int32 PhaseNum = 1;		//期数
+	int32 CurrentValue = 2;	//当前贡献
+}
+
+message MSG_ZGC_GET_CONTRIBUTION_REWARD 0x2105352
+{
+	int32 Result = 1; 
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+// =====================================================================
+// ============================= 主题通行证 0x2105401 - 0x2105449
+// =====================================================================
+message MSG_ZGC_THEME_PASS_LIST 0x2105401
+{
+	repeated ZGC_THEME_PASS_INFO List = 1;
+}
+
+message ZGC_THEME_PASS_INFO
+{
+	int32 ThemeType = 1;              //主题类型
+	int32 Level = 2;                  //通行证等级
+	int32 Exp = 3;                    //当前经验
+	int32 ExpItemCount = 4;			  //经验道具数量
+    bool Bought = 5;                  //是否购买
+    repeated int32 BasicRewarded = 6; //已领取的基础奖励
+    repeated int32 SuperRewarded = 7; //已领取的超级奖励
+}
+
+message MSG_ZGC_GET_THEMEPASS_REWARD 0x2105402
+{
+	int32 ThemeType = 1;
+	int32 Result = 2;
+	bool GetAll = 3;
+	bool IsSuper = 4;
+    repeated int32 RewardLevels = 5;
+    repeated REWARD_ITEM_INFO Rewards = 6;     
+}
+
+message MSG_ZGC_BUY_THEMEPASS_RESULT 0x2105403
+{
+	int32 ThemeType = 1;
+    bool Bought = 2;
+    int32 Result = 3;
+}
+
+message MSG_ZGC_THEMEPASS_EXP_CHANGE 0x2105404
+{
+	repeated ZGC_THEMEPASS_EXP_INFO List = 1;
+}
+
+message ZGC_THEMEPASS_EXP_INFO
+{
+	int32 ThemeType = 1;
+	int32 PassLevel = 2;
+	int32 Exp = 3;
+	int32 ExpItemCount = 4;
+}
+// =====================================================================
+// ============================= 战斗录像 0x2105501 - 0x2105599
+// =====================================================================
+
+
+message MSG_ZGC_VIDEO_BTTLE_INFO 0x2105501
+{
+	int32 MapId = 1;
+	MSG_ZGC_VIDEO_SHOW_INFO Attacker = 2;
+	MSG_ZGC_VIDEO_SHOW_INFO Defender = 3;
+	MSG_ZGC_CROSS_BATTLE_CHALLENGER_HERO_INFO CrossBattleAttacker = 4;
+	MSG_ZGC_CROSS_BATTLE_CHALLENGER_HERO_INFO CrossBattleDefender = 5;
+
+	MSG_VIDEO_HERO_WEAPON_LIST AttackerWeapon = 6;
+	MSG_VIDEO_HERO_WEAPON_LIST DefenderWeapon = 7;
+}
+
+message MSG_VIDEO_HERO_WEAPON_LIST
+{
+	repeated MSG_VIDEO_HERO_WEAPON_INFO HiddenWeapon = 1;
+}
+
+message MSG_VIDEO_HERO_WEAPON_INFO
+{
+	int32 HeroId = 1;
+	int32 HiddenWeaponId = 2;
+}
+
+message MSG_ZGC_VIDEO_SHOW_INFO
+{
+	repeated CHALLENGER_HERO_INFO HeroList = 1;
+	CHALLENGER_INFO Info = 2;
+}
+
+message MSG_ZGC_BATTLE_FPS 0x2105502
+{
+	int32 ElapsedTime = 1;
+	int32 Fps = 2;
+	MSG_GC_BROADCAST_LIST BroadcastList = 3;
+
+	repeated MSG_ZGC_SKILL_ENERGY_CHANGE SkillEnergyChange = 4;
+	repeated MSG_ZGC_BUFF_SPEC_END BuffSpecEnd = 5;
+	repeated MSG_ZGC_DAMAGE Damage = 6;
+	repeated MSG_ZGC_SKILL_ALARM SkillAlarm = 7;
+	repeated MSG_ZGC_MARK Mark = 8;
+	repeated MSG_ZGC_HATE_INFO HateInfo = 9;
+	repeated MSG_ZGC_MIX_SKILL MixSkill = 10;
+	repeated MSG_ZGC_MIX_SKILL_EFFECT MixSkillEffect = 11;
+	repeated MSG_ZGC_MONSTER_GENERATED_WALK MonsterGenerateWalk = 12;
+
+	MSG_ZGC_DUNGEON_START DungeonStart = 13;
+}
+
+message MSG_ZGC_BATTLE_RESULT_FPS 0x2105503
+{
+	int32 result = 1;
+	int32 WinUid = 2;
+}
+
+message MSG_ZGC_VIDEO_INFO 0x2105504
+{
+	int32 totalLen = 1;
+	string fileName = 2;
+}
+
+// =====================================================================
+// ============================= 主题Boss 0x2105601 - 0x2105649
+// =====================================================================
+message MSG_ZGC_THEME_BOSS_INFO 0x2105601
+{
+	int32 Period = 1;
+	int32 Level = 2;
+	double Degree = 3;
+	repeated int32 Rewarded = 4;//当前Level已领的奖励id
+}
+
+message MSG_ZGC_THEMEBOSS_DUNGEON 0x2105602
+{
+	int32 Result = 1;
+	int32 DungeonId = 2;
+}
+
+message MSG_ZGC_GET_THEMEBOSS_REWARD 0x2105603
+{
+	int32 Result = 1;
+    int32 RewardId = 2;
+    repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_THEMEBOSS_UPDATE_DEFENSIVE_QUEUE 0x2105604
+{
+    int32 Result = 1;
+}
+
+
+
+
+
+// ============================================================
+// ============================ 暗器 0x2105650 - 0x2105699
+// ============================================================
+
+message MSG_ZGC_HIDDER_WEAPON_VALUE 0x2105651
+{
+	int32 TotalValue = 1;
+	int32 Value = 2;
+	HIDDER_WEAPON_FIRST_INFO FirstInfo = 3;
+
+	int32 HiddenWeaponNum = 4;					//次数
+	repeated int32 HiddenWeaponNumRewards = 5;	//奖励
+}
+
+message HIDDER_WEAPON_FIRST_INFO
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 HeroId = 3;
+	int32 MainId = 4;
+	int32 Value = 5;
+	int32 GodType = 6;
+}
+
+message MSG_ZGC_GET_HIDDER_WEAPON_REWARD 0x2105652
+{
+	int32 Id = 1;
+	int32 RingNum = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+	int32 HiddenWeaponNum = 5;	
+}
+
+message MSG_ZGC_BUY_HIDDER_WEAPON_ITEM 0x2105653
+{
+	int32 Id = 1;
+	int32 Num = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+message MSG_ZGC_CROSS_NOTES_LIST 0x2105654
+{
+	int32 Type = 1;
+	repeated ZGC_NOTES_INFO List = 2;
+}
+
+message ZGC_NOTES_INFO
+{
+	int32 Time = 1;
+	repeated string List = 2;
+}
+
+message MSG_ZGC_SEA_TREASURE_VALUE 0x2105656
+{
+	int32 TotalValue = 1;						//总贡献
+	int32 Value = 2;							//自己贡献
+	SEA_TREASURE_FIRST_INFO FirstInfo = 3;		//第一名信息	
+
+	int32 BlessingNum = 4;						//加持次数
+	repeated int32 ItemList = 5;				//加持奖励
+	int32 BlessingMultiple = 6;					//加持倍数
+	int32 Type = 8;								//类型
+
+	int32 SeaTreasureNum = 9;					//
+	repeated int32 SeaTreasureNumRewards = 10;	//累积奖励
+}
+
+message SEA_TREASURE_FIRST_INFO
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 HeroId = 3;
+	int32 MainId = 4;
+	int32 Value = 5;
+	int32 GodType = 6;
+}
+
+message MSG_ZGC_GET_SEA_TREASURE_REWARD 0x2105657
+{
+	int32 Id = 1;
+	repeated int32 GetRewardIndexList = 2;	//奖励位置
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+	repeated int32 ItemList = 5;				//加持奖励
+	int32 BlessingNum = 6;						//加持次数
+	int32 BlessingMultiple = 7;					//加持倍数
+	repeated int32 ChangeIndexList = 8;
+}
+
+message MSG_ZGC_BUY_SEA_TREASURE_ITEM 0x2105658
+{
+	int32 Id = 1;
+	int32 Num = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+message MSG_ZGC_GET_SEA_TREASURE_BLESSING 0x2105659
+{
+	int32 Id = 1;
+	int32 GetRewardIndex = 2;	//奖励位置
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+
+	int32 BlessingNum = 5;						//加持次数
+	int32 BlessingMultiple = 6;					//加持倍数
+}
+
+message MSG_ZGC_CLOSE_SEA_TREASURE_BLESSING 0x2105660
+{
+	int32 BlessingNum = 1;						//加持次数
+	int32 BlessingMultiple = 2;					//加持倍数
+	repeated int32 ItemList = 3;
+}
+
+message MSG_ZGC_GET_HIDDER_WEAPON_NUM_REWARD 0x2105661
+{
+	int32 Id = 1;
+	int32 RewardNum = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+	repeated int32 HiddenWeaponNumRewards = 5;
+}
+
+message MSG_ZGC_GET_SEA_TREASURE_NUM_REWARD 0x2105662
+{
+	int32 Id = 1;
+	int32 RewardNum = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+	repeated int32 SeaTreasureNumRewards = 5;
+}
+// ============================================================
+// ============================ Cross boss 0x2105700 - 0x2105749
+// ============================================================
+
+message MSG_ZGC_GET_CROSS_BOSS_INFO 0x2105701
+{
+	int32 Score = 1;
+	map<int32, CrossBossSiteInfo> SiteList = 2;
+	map<int32, PlayerSimpleInfo> Defensers = 3;
+	map<int32, int32> SiteDefenseList = 4;
+	repeated KeyValuePairIntIntMsg CurrentSiteList = 5;
+	int32 Result = 6;	
+}
+
+message KeyValuePairIntIntMsg
+{
+	int32 Key = 1;							
+	int32 Value = 2;	
+}
+
+message CrossBossSiteInfo
+{
+	int32 Id = 1;							
+	float Hp = 2;	
+}
+
+message PlayerSimpleInfo
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 HeroId = 3;
+	int32 MainId = 4;
+	int32 Value = 5;
+	int32 BattlePower = 6;
+	int32 GodType = 7;
+}
+
+//防守阵容
+message MSG_ZGC_UPDATE_CROSS_BOSS_QUEUE 0x2105702
+{
+	int32 Result = 1;
+}
+
+//领取宝箱
+message MSG_ZGC_GET_CROSS_BOSS_PASS_REWARD 0x2105703
+{
+	int32 Result = 1;									
+	int32 RewardState = 2;								//奖励领取状态
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+//挑战者信息
+message MSG_ZGC_CROSS_BOSS_CHALLENGER_INFO 0x2105704
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated ZGC_Show_HeroQueue Queue = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+	PLAYER_BASE_INFO Info = 5;
+	bool IsEnd = 6;
+	map<int32, int32> BattlePowers = 7;	
+	repeated ZGC_Show_HeroInfo HeroList = 8;
+}
+
+//领取宝箱
+message MSG_ZGC_GET_CROSS_BOSS_RANK_REWARD 0x2105705
+{
+	int32 Result = 1;									
+	int32 Score = 2;								//奖励领取状态
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+// ============================================================
+// ============================ 幽香百草园 garden 0x2105800 - 0x2105819
+// ============================================================
+
+
+message MSG_ZGC_GARDEN_INFO 0x2105800
+{
+	int32 Score = 1;//当前积分
+	repeated MSG_SEED_INFO SeedInfos = 2;
+	int32 RewardId = 3;
+	PlayerSimpleInfo RankFirstInfo = 4;
+}
+
+message MSG_SEED_INFO
+{
+	int32 Pit = 1;//坑位
+	int32 SeedId = 2;//种子id
+	int32 FinishTime = 3;//到期时间
+}
+
+
+message MSG_ZGC_GARDEN_PLANTED_SEED 0x2105801
+{
+	int32 Result = 1;
+	int32 Pit = 2;
+	int32 SeedId = 3;
+	int32 FinishTime = 4;
+}
+
+message MSG_ZGC_GARDEN_REAWARD 0x2105802
+{
+	int32 Result = 1;									
+	int32 Score = 2;
+	repeated REWARD_ITEM_INFO rewards = 3;
+	int32 Type = 4;
+	int32 RewardId = 5;
+}
+
+message MSG_ZGC_GARDEN_BUY_SEED 0x2105803
+{
+	int32 Result = 1;							
+	int32 SeedId = 2;
+	repeated REWARD_ITEM_INFO rewards = 3;
+}
+
+message MSG_ZGC_GARDEN_SHOP_EXCHANGE 0x2105804
+{
+	int32 Id = 1;
+	int32 Result = 2;							
+	repeated REWARD_ITEM_INFO rewards = 3;
+}
+
+// ============================================================
+// ============================ 乾坤问情  DivineLove 0x2105850 - 0x2105899
+// ============================================================
+message MSG_ZGC_DIVINE_LOVE_VALUE 0x2105850
+{
+	int32 TotalValue = 1;                             //总贡献
+	int32 Value = 2;                                  //自己贡献
+	DIVINE_LOVE_FIRST_INFO FirstInfo = 3;             //第一名信息
+	int32 HeartNum = 4;					              //爱心值	
+	repeated int32 CumulateRewards = 5;               //已领取累积奖励	
+}
+
+message DIVINE_LOVE_FIRST_INFO
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 HeroId = 3;
+	int32 MainId = 4;
+	int32 Value = 5;
+	int32 GodType = 6;
+}
+
+//领取翻牌奖励
+message MSG_ZGC_GET_DIVINE_LOVE_REWARD 0x2105851
+{
+	int32 Id = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	int32 HeartNum = 4;
+	int32 Index = 5;
+	repeated DIVINE_LOVE_GOT_REWARD_INFO GotList = 6; //已翻盘信息
+}
+
+//领取翻牌累计奖励
+message MSG_ZGC_GET_DIVINE_LOVE_CUMULATE_REWARD 0x2105852
+{
+	int32 Id = 1;
+	int32 HeartNum = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+	repeated int32 CumulateRewards = 5;
+}
+
+//领取情缘奖励
+message MSG_ZGC_GET_DIVINE_LOVE_FETTER_REWARD 0x2105853
+{
+	int32 Id = 1;
+	int32 FetterId = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//购买翻牌道具
+message MSG_ZGC_BUY_DIVINE_LOVE_ITEM 0x2105854
+{
+	int32 Id = 1;
+	int32 Num = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+//放弃本局翻牌
+message MSG_ZGC_CLOSE_DIVINE_LOVE_ROUND 0x2105855
+{
+	int32 Result = 1;
+	int32 Id = 2;
+}
+
+//开启一局翻牌
+message MSG_ZGC_OPEN_DIVINE_LOVE_ROUND 0x2105856
+{
+	int32 Result = 1;
+	int32 Id = 2;
+}
+
+
+message MSG_ZGC_DIVINE_LOVE_INFO_LIST 0x2105857
+{
+	repeated DIVINE_LOVE_INFO List = 1;
+}
+
+message DIVINE_LOVE_INFO
+{
+	int32 Id = 1;
+	int32 RoundState = 2;                              //open:1, close:0
+	repeated DIVINE_LOVE_GOT_REWARD_INFO GotList = 3; //已翻盘信息
+}
+
+message DIVINE_LOVE_GOT_REWARD_INFO
+{
+	int32 RewardId = 1;	            //已领取奖励
+	int32 Index = 2;                //已翻牌
+}
+
+
+// ============================================================
+// ============================ 海岛登高 IslandHigh 0x2105900 - 0x2105920
+// ============================================================
+
+message MSG_ZGC_ISLAND_HIGH_INFO 0x2105900
+{
+	int32 ErrorCode = 1;
+	int32 GridIndex = 2;//格子索引
+	repeated int32 StageRewardList = 3;//阶段奖励
+	repeated int32 TotalRewardList = 4;//累计奖励
+	int32 RankValue = 5;//当前排行信息
+	int32 LastRankValue = 6;//上阶段排行信息
+}
+
+message MSG_ZGC_ISLAND_HIGH_ROCK 0x2105901
+{
+	int32 ErrorCode = 1;
+	int32 GridIndex = 2;//格子索引
+	int32 RockNum = 3;
+	repeated MSG_ISLAND_HIGH_HEIGHT_ROCK_EVENT EventList =4;		
+	repeated REWARD_ITEM_INFO RewardList = 5;			
+}
+
+message MSG_ISLAND_HIGH_HEIGHT_ROCK_EVENT
+{
+	int32 GridIndex = 1;//格子索引
+	int32 EventType = 2;//事件类型
+	int32 EventParam = 3;
+}
+
+message MSG_ZGC_ISLAND_HIGH_BUY_ITEM 0x2105902
+{
+	int32 ErrorCode = 1;
+    int32 ItemId = 2;	
+	repeated REWARD_ITEM_INFO RewardList = 3;			
+}
+
+
+message MSG_ZGC_ISLAND_HIGH_REWARD 0x2105903
+{
+	int32 ErrorCode = 1;
+	repeated int32 StageRewardList = 2;//阶段奖励
+	repeated int32 TotalRewardList = 3;//累计奖励		
+	repeated REWARD_ITEM_INFO RewardList = 4;			
+}
+
+// ============================================================
+// ============================ 三叉戟 Trident 0x2105921 - 0x2105929
+// ============================================================
+
+message MSG_ZGC_TRIDENT_INFO 0x2105921
+{
+	int32 Tier = 1;//当前层
+	int32 PullTotalNum = 2;//累计次数
+	bool IsTireReward = 3;//解封奖励是否领取
+	repeated int32 GotRewardList = 4;//领取的奖励
+	repeated int32 TotalGotRewardList = 5;//累计领取的奖励
+	int32 ShovelNum = 6;//铲子数
+}
+
+message MSG_ZGC_TRIDENT_REWARD 0x2105922
+{
+    int32 Type = 1; //1-解锁奖励 2-累计奖励				
+    int32 RewardId = 2;//累计奖励Id				
+	int32 ErrorCode = 3;
+	repeated REWARD_ITEM_INFO RewardList = 4;			
+}
+
+message MSG_ZGC_TRIDENT_USE_SHOVEL 0x2105923
+{
+	int32 ErrorCode = 1;
+	repeated REWARD_ITEM_INFO RewardList = 2;			
+}
+
+// ============================================================
+// ============================ 端午活动 DragonBoat 0x2105931 - 0x2105939
+// ============================================================
+message MSG_ZGC_DRAGON_BOAT_INFO 0x2105931
+{
+	int32 CurDistance = 1;            //当前距离
+    int32 Bought = 2;                 //是否购买
+	int32 FreeTicketState = 3;        //免费门票领取状态
+}
+
+message MSG_ZGC_DRAGON_BOAT_GAME_START 0x2105932
+{
+	repeated int32 Directions = 1;
+	int32 Result = 2;
+}
+
+message MSG_ZGC_DRAGON_BOAT_GAME_END 0x2105933
+{
+	int32 Result = 1;
+	int32 CurDistance = 2;
+    repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_DRAGON_BOAT_BUY_TICKET 0x2105934
+{
+	int32 Id = 1;
+	int32 Count = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+message MSG_ZGC_DRAGON_BOAT_FREE_TICKET 0x2105935
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+// ============================================================
+// ============================ 昊天石壁 StoneWall 0x2105941 - 0x2105949
+// ============================================================
+message MSG_ZGC_STONE_WALL_VALUE 0x2105941
+{
+	int32 TotalValue = 1;                             //总贡献
+	int32 Value = 2;                                  //自己贡献
+	STONE_WALL_FIRST_INFO FirstInfo = 3;             //第一名信息
+	int32 HammerNum = 4;					          //锤子值
+}
+
+message STONE_WALL_FIRST_INFO
+{
+	int32 Uid = 1;
+	string Name = 2;
+	int32 HeroId = 3;
+	int32 MainId = 4;
+	int32 Value = 5;
+	int32 GodType = 6;
+}
+
+message MSG_ZGC_STONE_WALL_INFO_LIST 0x2105942
+{
+	repeated STONE_WALL_INFO List = 1;
+}
+
+message STONE_WALL_INFO
+{
+	int32 Id = 1;
+	repeated STONE_WALL_INDEX_INFO IndexList = 2;
+	map<int32, int32> RestBoxNumList = 3;
+	repeated int32 UnlockRewardList = 4;
+}
+
+message STONE_WALL_INDEX_INFO
+{
+	int32 Line = 1;
+	int32 Column = 2;
+	int32 RewardId = 3;
+}
+
+message MSG_ZGC_GET_STONE_WALL_REWARD 0x2105943
+{
+	int32 Result = 1;
+	STONE_WALL_INDEX_INFO Index = 2;
+	STONE_WALL_INFO Info = 3;
+	int32 HammerNum = 4;
+	repeated REWARD_ITEM_INFO Rewards = 5;
+}
+
+message MSG_ZGC_BUY_STONE_WALL_ITEM 0x2105944
+{
+	int32 Id = 1;
+	int32 Num = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+message MSG_ZGC_RESET_STONE_WALL 0x2105945
+{
+	int32 Id = 1;
+	int32 Result = 2;
+}
+
+// ============================================================
+// ============================ 嘉年华Boss carnival_boss 0x2105951 - 0x2105959
+// ============================================================
+message MSG_ZGC_CARNIVAL_BOSS_INFO 0x2105951
+{
+	int32 Level = 1;
+	double Degree = 2;
+	repeated int32 RewardDegrees = 3; //当前Level已领的奖励id
+	int32 GotRankReward = 4;          //已领1，没领0
+}
+
+message MSG_ZGC_ENTER_CARNIVAL_BOSS_DUNGEON 0x2105952
+{
+	int32 Result = 1;
+	int32 DungeonId = 2;
+}
+
+message MSG_ZGC_GET_CARNIVAL_BOSS_REWARD 0x2105953
+{
+	int32 Result = 1;
+    int32 Degree = 2;
+    repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_UPDATE_CARNIVAL_BOSS_QUEUE 0x2105954
+{
+    int32 Result = 1;
+}
+
+
+// =====================================================================
+// ============================= IslandChallenge 海岛挑战 0x2105961 - 0x2105979
+// =====================================================================
+
+message MSG_ZGC_ISLAND_CHALLENGE_INFO 0x2105961
+{
+	int32 NodeId = 1;
+	int32 TaskId = 2;
+	repeated int32 RewardList = 3;//可以领奖的nodeid
+	repeated int32 FightingHeroList = 5;//助战herolist
+	repeated int32 ShopList = 6;//当前节点商店购买了的商品索引
+	repeated MSG_ZGC_ISLAND_CHALLENGE_TASK_INFO NodeList = 7;//节点列表
+	int32 GroupId = 8;//随机组id
+	int32 LimitJob = 9;
+	int32 Result = 10;
+	bool NodeRewarded = 11;//当前节点奖励是否可以领取
+	repeated MSG_ZGC_ISLAND_CHALLENGE_WIN_INFO WinInfo = 12;//胜利场次信息
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_WIN_INFO
+{
+	int32 DungeonId = 1;
+	int32 Win = 2;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_TASK_INFO 0x2105962
+{
+	int32 TaskId = 1;
+	int32 DungeonId = 2;
+	repeated MSG_TOWER_TASK_ITEM_INFO ShopItems = 3;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_HERO_INFO 0x2105963
+{
+    repeated MSG_ZGC_HERO_POS HeroPos = 1;
+	repeated int32 DeadHeroList = 2;//死亡herolist
+	repeated MSG_TOWER_HERO_HP HeroHp = 3;//上过阵HeroHp
+	int32 ReviveCount = 4;
+	repeated MSG_ZGC_TOWER_HERO_ENERGY HeroEnergyList = 5;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_REWARD 0x2105964
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards =3;
+	repeated int32 RewardList = 4;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_TIME 0x2105965
+{
+	bool Status = 1;//是否开启
+	int32 Time = 2;//时间
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_EXECUTE_TASK 0x2105966
+{
+	int32 Result = 1;
+	int32 TaskId = 2;
+	int32 Index = 3;
+	repeated REWARD_ITEM_INFO Rewards =4;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_HERO_POS 0x2105967
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_HERO_REVIVE 0x2105969
+{
+	int32 Result = 1;
+	int32 ReviveCount = 2;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_DUNGOEN_GROWTH 0x2105970
+{
+	repeated MSG_ZGC_ISLAND_CHALLENGE_DUNGOEN_TASK_GROWTH DungeonGrowthList = 1;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_DUNGOEN_TASK_GROWTH 0x2105971
+{
+	int32 TaskId = 1;
+	float DungeonGrowth = 2;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_SHOP_ITEM 0x2105972
+{
+	int32 Result = 1;
+	int32 TaskId = 2;
+	repeated MSG_TOWER_TASK_ITEM_INFO ShopItems = 3;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_RESET 0x2105973
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_ISLAND_CHALLENGE_UPDATE_WININFO 0x2105974
+{
+	repeated MSG_ZGC_ISLAND_CHALLENGE_WIN_INFO WinInfo = 11;//胜利场次信息
+	bool NodeRewarded = 2;//当前节点奖励是否可以领取
+}
+
+
+message MSG_ZGC_ISLAND_CHALLENGE_SWAP_QUEUE 0x2105975
+{
+	int32 Result = 1;
+}
+
+
+// =====================================================================
+// ============================= carnival 嘉年华 0x2105981 - 0x2105999
+// =====================================================================
+//嘉年华累充
+message MSG_ZGC_CARNIVAL_RECHARGE_INFO 0x2105981
+{
+	float TotalPrice = 1;
+	repeated int32 RechargeRewards = 2;
+}
+
+//嘉年华累充领奖
+message MSG_ZGC_GET_CARNIVAL_RECHARGE_REWARD 0x2105982
+{
+	int32 Result = 1;
+	int32 Id = 2;	
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//嘉年华特卖场
+message MSG_ZGC_CARNIVAL_MALL_INFO 0x2105983
+{
+	repeated CARNIVAL_MALL_INFO List = 1;
+}
+
+message CARNIVAL_MALL_INFO
+{
+	int32 Type = 1;
+	map<int32, int32> ItemList = 2;     //key:id, value:buyState
+}
+
+//嘉年华特卖场礼包购买
+message MSG_ZGC_BUY_CARNIVAL_MALL_GIFT_ITEM 0x2105984
+{	
+	int32 Result = 1;
+	int32 Id = 2;
+	int32 BuyState = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+// =====================================================================
+// ============================= 漫游记 0x2106000 - 0x2106049
+// =====================================================================
+
+//初始化信息
+message MSG_ZGC_TRAVEL_MANAGER 0x2106001
+{
+	repeated MSG_ZGC_HERO_TRAVEL_ITEM HeroLsit = 1;
+}
+
+//Hero info
+message MSG_ZGC_HERO_TRAVEL_ITEM 
+{
+	int32 HeroId = 1;
+	int32 level = 2;							//亲密度等级
+	int32 Affinity = 3;							//亲密度值
+	int32 StartTime = 4;						//漫游开始时间
+    repeated MSG_ZGC_TRAVEL_CARD_ITEM CardList = 5;				//激活卡牌
+    repeated MSG_ZGC_TRAVEL_EVENT_ITEM Travel = 6;	//漫游事件
+	int32 Slot = 7;								//位置
+	repeated int32 BuyList = 8;					//已购买
+}
+
+message MSG_ZGC_TRAVEL_CARD_ITEM
+{
+	int32 Id = 1;								//
+	int32 Level = 2;							//等级
+	int32 Exp = 3;
+}
+
+message MSG_ZGC_TRAVEL_EVENT_ITEM
+{
+	int32 Type = 1;								//事件类型
+	int32 EndTime = 2;							//事件触发时间
+}
+
+
+//激活
+message MSG_ZGC_ACTIVATE_HERO_TRAVEL 0x2106002
+{
+	int32 Result = 1;
+	MSG_ZGC_HERO_TRAVEL_ITEM HeroTravel = 2;
+	int32 HeroId = 3;
+}
+
+
+//增加亲和度
+message MSG_ZGC_ADD_HERO_TRAVEL_AFFINITY 0x2106003
+{
+	int32 Result = 1;
+	MSG_ZGC_HERO_TRAVEL_ITEM HeroTravel = 2;
+	int32 HeroId = 3;
+	int32 ItemId = 4;
+	int32 ItemNum = 5;
+}
+
+message MSG_ZGC_START_HERO_TRAVEL_EVENT 0x2106004
+{
+	int32 Result = 1;
+	MSG_ZGC_HERO_TRAVEL_ITEM HeroTravel = 2;
+	int32 HeroId = 3;
+	int32 Slot = 4;
+}
+
+message MSG_ZGC_GET_HERO_TRAVEL_EVENT 0x2106005
+{
+	int32 Result = 1;
+	MSG_ZGC_HERO_TRAVEL_ITEM HeroTravel = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	int32 HeroId = 4;
+	int32 EventType = 5;
+	string EventParam = 6;
+	MSG_ZGC_HERO_TRAVEL_ITEM EventHero = 7;
+	repeated MSG_TOWER_TASK_ITEM_INFO ShopItems = 8;
+}
+
+message MSG_ZGC_BUY_HERO_TRAVEL_SHOP_ITEM 0x2106006
+{
+	int32 Result = 1;
+	MSG_ZGC_HERO_TRAVEL_ITEM HeroTravel = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	int32 HeroId = 4;
+}
+
+message MSG_ZGC_UPDATE_HERO_TRAVEL_CARD_INFO 0x2106007
+{
+	int32 HeroId = 1;
+	MSG_ZGC_TRAVEL_CARD_ITEM CardInfo = 2;
+	bool LevelUp = 3;
+}
+
+// =====================================================================
+// ============================= hidden weapon   0x2106100 - 0x2106149
+// =====================================================================
+
+message MSG_ZGC_HIDENWEAPON_EQUIP 0x2106100
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+    uint32 UidHigh = 3;
+    uint32 UidLow = 4;
+}
+
+message MSG_ZGC_HIDENWEAPON_UPGRADE 0x2106101
+{
+	int32 Result = 1;
+	int32 HeroId = 2;
+    int32 CurLevel = 3;//当前等级
+}
+
+message MSG_ZGC_HIDENWEAPON_STAR 0x2106102
+{
+	int32 Result = 1;
+    int32 HeroId = 2;
+    int32 NewWashId = 3;
+    int32 CurStar = 4;
+}
+
+message MSG_ZGC_HIDENWEAPON_WASH 0x2106103
+{
+	int32 Result = 1;
+    int32 HeroId = 2;
+	repeated MSG_WASH_RESULT_LIST WashResult = 3;//洗练结果
+}
+
+message MSG_WASH_RESULT_LIST
+{
+	repeated MSG_WASH_RESULT IdList = 1;//洗练的属性项
+    int32 Index = 2;
+}
+
+message MSG_WASH_RESULT
+{
+    int32 Id = 1;
+    int32 Index = 2;
+}
+
+message MSG_ZGC_HIDENWEAPON_WASH_CONFIRM 0x2106104
+{
+	int32 Result = 1;
+    int32 HeroId = 2;
+    int32 Index = 3;//确认选择的条目
+}
+
+//粉碎
+message MSG_ZGC_HIDENWEAPON_SMASH 0x2106105
+{
+    int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+// =====================================================================
+// ============================= shrek invitation   0x2106150 - 0x2106160
+// =====================================================================
+message MSG_ZGC_SHREK_INVITATION_INFO 0x2106150
+{
+	repeated ZGC_SHREK_INVITATION_INFO InfoList = 1;
+}
+
+message ZGC_SHREK_INVITATION_INFO
+{
+	int32 Id = 1;
+	int32 GetState = 2; //0:未领取，1:领取了补贴，2：领取了快递
+	int32 GetTime = 3;
+}
+
+message MSG_ZGC_GET_SHREK_INVITAION_REWARD 0x2106151
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	int32 Type = 3;
+	int32 GetState = 4;
+	int32 GetTime = 5;
+	repeated REWARD_ITEM_INFO Rewards = 6;
+}
+
+// =====================================================================
+// ============================= Roulette 轮盘   0x2106161 - 0x2106169
+// =====================================================================
+message MSG_ZGC_ROULETTE_GET_INFO 0x2106161
+{
+	int32 Score = 1;//当前积分
+	int32 RewardId = 2;//已经领取了的奖励最大id
+	repeated int32 IdList = 3;//当前奖池
+	PlayerSimpleInfo RankFirstInfo = 4;//排名第一玩家信息
+}
+
+message MSG_ZGC_ROULETTE_RANDOM 0x2106162
+{
+	int32 Result = 1;
+	repeated int32 RandomList = 2;//随机奖励Id
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	int32 Score = 4;//当前积分
+}
+
+message MSG_ZGC_ROULETTE_REWARD 0x2106163
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+	int32 Score = 3;//当前积分
+	int32 RewardId = 4;//已经领取了的奖励最大id
+}
+
+message MSG_ZGC_ROULETTE_REFRESH 0x2106164
+{
+    int32 Result = 1;
+	repeated int32 IdList = 2;//当前奖池
+}
+
+message MSG_ZGC_ROULETTE_BUY_ITEM 0x2106165
+{
+    int32 Result = 1;
+}
+
+// =====================================================================
+// ============================= canoe   0x2106170 - 0x2106179
+// =====================================================================
+message MSG_ZGC_CANOE_INFO 0x2106170
+{
+	int32 CurDistance = 1;
+	repeated int32 MatchRewards = 2;
+	PlayerSimpleInfo RankFirstInfo = 3;
+	int32 TrainCount = 4;
+}
+
+message MSG_ZGC_CANOE_GAME_START 0x2106171
+{
+	int32 Type = 1;
+	int32 Result = 2;
+	int32 NpcDistance = 3;
+	repeated int32 Directions = 4;
+}
+
+message MSG_ZGC_CANOE_GAME_END 0x2106172
+{
+	int32 Type = 1;
+	int32 Result = 2;
+	int32 CurDistance = 3;
+	int32 TrainCount = 4;
+    repeated REWARD_ITEM_INFO Rewards = 5;
+}
+
+message MSG_ZGC_CANOE_GET_REWARD 0x2106173
+{
+	int32 RewardId = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+// =====================================================================
+// ============================= main queue   0x2106180 - 0x2106189
+// =====================================================================
+//初始化
+message MSG_ZGC_MAINQUEUE_INFO 0x2106180
+{
+	repeated ZGC_MAINQUEUE_INFO InfoList = 1;
+}
+
+message ZGC_MAINQUEUE_INFO
+{
+	int32 QueueNum = 1;
+	string QueueName = 2;
+	int32 BattleState = 3;
+	repeated ZGC_MAINQUEUE_HEROPOS HeroPos = 4;
+	uint32 PetUidHigh = 5;
+    uint32 PetUidLow = 6;
+}
+
+//更新主阵容
+message MSG_ZGC_UPDATE_MAINQUEUE_HEROPOS 0x2106181
+{
+	int32 QueueNum = 1;
+	int32 Result = 2;
+	repeated ZGC_MAINQUEUE_HEROPOS HeroPos = 3;
+}
+
+message ZGC_MAINQUEUE_HEROPOS
+{
+	int32 HeroId = 1;
+    int32 PosId = 2;
+}
+
+//解锁新阵容
+message MSG_ZGC_UNLOCK_MAINQUEUE 0x2106182
+{
+	int32 QueueNum = 1;
+	int32 Result = 2;
+}
+
+//阵容改名
+message MSG_ZGC_CHANGE_MAINQUEUE_NAME 0x2106183
+{
+	int32 QueueNum = 1;
+	string Name = 2;
+	int32 Result = 3;
+}
+
+//出战
+message MSG_ZGC_MAINQUEUE_DISPATCH_BATTLE 0x2106184
+{
+	int32 QueueNum = 1;
+	int32 Result = 2;
+}
+
+//传承
+message MSG_ZGC_HERO_INHERIT 0x2106185
+{
+	int32 Result = 1;
+	int32 FromHeroId = 2;
+	int32 ToHeroId = 3;
+}
+
+// =====================================================================
+// ============================= mid autumn  0x2106190 - 0x2106199
+// =====================================================================
+//初始化
+message MSG_ZGC_MIDAUTUMN_INFO 0x2106190
+{
+	int32 CurDiscount = 1;
+	bool FreeUsed = 2;
+	repeated int32 ScoreRewards = 3;
+	map<int32, int32> ExchangeCount = 4; //key:exchangeId, value:count
+	PlayerSimpleInfo RankFirstInfo = 5;
+	int32 Score = 6;
+	int32 CurSpecialDiscountRatio = 7;
+}
+
+//抽奖
+message MSG_ZGC_DRAW_MIDAUTUMN_REWARD 0x2106191
+{
+	int32 Result = 1;
+	int32 CurDiscount = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	int32 Score = 4;
+	bool FreeUsed = 5;
+	int32 CurSpecialDiscountRatio = 6;
+}
+
+//积分奖励
+message MSG_ZGC_GET_MIDAUTUMN_SCORE_REWARD 0x2106192
+{
+	int32 RewardId = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+// =====================================================================
+// ============================= theme firework  0x2106200 - 0x2106209
+// =====================================================================
+//初始化
+message MSG_ZGC_THEME_FIREWORK_INFO 0x2106200
+{
+	int32 Score = 1;
+	int32 HighestUseCount = 2;
+	repeated int32 ScoreRewards = 3;
+	repeated int32 HighestUseCountRewards = 4;	
+	PlayerSimpleInfo RankFirstInfo = 5;	
+}
+
+//积分奖励
+message MSG_ZGC_THEME_FIREWORK_SCORE_REWARD 0x2106201
+{
+	int32 RewardId = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//4级烟花累积使用次数奖励
+message MSG_ZGC_THEME_FIREWORK_USECOUNT_REWARD 0x2106202
+{
+	int32 RewardId = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//通知放烟花
+message MSG_ZGC_USE_THEME_FIREWORK 0x2106203
+{
+	 int32 ItemId = 1;
+	 float PosX = 2;
+	 float PosY = 3;
+}
+
+//主题烟花奖励
+message MSG_ZGC_THEME_FIREWORK_REWARD 0x2106204
+{
+	 int32 ItemId = 1;
+	 int32 Result = 2;
+	 repeated REWARD_ITEM_INFO Rewards = 3;
+	 int32 Score = 4;
+	 int32 HighestUseCount = 5;
+}
+
+// =====================================================================
+// ============================= cross challenge   0x2106210 - 0x2106249
+// =====================================================================
+
+//跨服战信息
+message MSG_ZGC_CROSS_CHALLENGE_MANAGER 0x2106210
+{	
+	int32 Rank  = 1;									// 排名
+    int32 CrossLevel = 2;								// 段位
+    int32 CrossStar  = 3;								// 星星
+	int32 ActiveReward  = 4;							// 活跃奖励
+	int32 PreliminaryReward  = 5;						// 海选奖励
+	int32 DailyFight  = 6;								// 每日战斗
+	int32 ServerReward  = 7;							// 赛季战斗
+	int32 SeasonFight  = 8;								// 赛季战斗
+	int32 StartTime  = 9;								// 总战斗数
+	int32 OpenTeam  = 10;								// 初始页签
+	int32 BattleTeam  = 11;								// 初始页签
+
+	int32 BossStateReward  = 12;							// 跨服BOSS通关
+	int32 BossRankReward  = 13;								// 跨服BOSS第一名
+}
+
+// 保存防守阵容 
+message MSG_ZGC_SAVE_CROSS_CHALLENGE_DEFEMSIVE 0x2106211 
+{
+	int32 Result = 1;									// 1:成功；187：没有找到伙伴信息
+	repeated int32 DefensiveHeros = 2;					// 防守阵容
+}
+
+//领取活跃奖励
+message MSG_ZGC_GET_CROSS_CHALLENGE_ACTIVE_REWARD 0x2106212
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	int32 ActiveReward = 2;								//奖励领取
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+//领取海选奖励
+message MSG_ZGC_GET_CROSS_CHALLENGE_PRELIMINARY_REWARD 0x2106213
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	int32 PreliminaryReward = 2;						//奖励领取
+	repeated REWARD_ITEM_INFO rewards = 3;				//奖励
+}
+
+//排行榜
+message MSG_ZGC_CROSS_CHALLENGE_RANK_INFO_LIST 0x2106214
+{
+    CROSS_CHALLENGE_RANK_INFO OwnerInfo = 1;
+    repeated CROSS_CHALLENGE_RANK_INFO List = 2;
+    int32 Page = 3;
+    int32 TotalCount = 4;
+	int32 Result = 5;
+}
+
+//排行榜成员
+message CROSS_CHALLENGE_RANK_INFO 0x2106215
+{
+    PLAYER_BASE_INFO BaseInfo = 1;						// 基本信息
+	int32 Rank  = 2;									// 排名
+	repeated int32 Defensive = 3;						// 防守阵容
+	int32 CrossLevel = 4;								// 段位
+    int32 CrossStar  = 5;								// 星星
+}
+
+
+
+//决赛信息
+message MSG_ZGC_GET_CROSS_CHALLENGE_FINALS_INFOS 0x2106216
+{
+	int32 Page = 1;
+	repeated CROSS_CHALLENGE_FINALS_INFO List = 2;
+}
+
+//决赛基本信息
+message CROSS_CHALLENGE_FINALS_INFO 0x2106217
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+	 int32 Index =2;									//挑战者位置
+	 int32 Rank  = 3;									// 排名
+     repeated int32 Defensive = 4;						// 防守阵容
+	 int32 FinalsResult  = 5;							// 胜利信息
+	 int32 CrossLevel = 6;								// 段位
+     int32 CrossStar  = 7;								// 星星
+}
+
+//挑战者信息
+message MSG_ZGC_CROSS_CHALLENGE_CHALLENGER_HERO_INFO 0x2106218
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated CROSS_BATTLE_HERO_QUEUE Queue = 2;			// 玩家伙伴信息
+	CROSS_CHALLENGER_INFO Info = 3;						//基本信息
+}
+
+//挑战者基本信息
+message CROSS_CHALLENGE_CHALLENGER_INFO 0x2106219
+{
+	 PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+     repeated int32 Defensive = 2;						// 防守阵容
+	 bool IsRobot  = 3;									//是否是机器人	
+	 int32 CrossLevel = 5;								// 段位
+     int32 CrossStar  = 6;								// 星星
+}
+
+message MSG_ZGC_SHOW_CROSS_CHALLENGE_LEADER_INFO 0x2106220
+{
+    repeated CROSS_CHALLENGE_RANK_INFO List = 1;
+}
+
+message MSG_ZGC_UPDATE_CROSS_CHALLENGE_QUEUE 0x2106221
+{
+    int32 Result = 1;
+}
+
+//决赛信息
+message MSG_ZGC_SHOW_CROSS_CHALLENGE_FINALS_INFO 0x2106222
+{
+	int32 TeamId = 1;
+	repeated CROSS_CHALLENGE_FINALS_PLAYER_INFO List = 2;
+	repeated int32 Fight1 = 3;
+	repeated int32 Fight2 = 4;
+	repeated int32 Fight3 = 5;
+	repeated CROSS_CHALLENGE_WIN_INFO BattleInfoList = 6;
+	repeated Corss_BattlePlayerBattlePowerMsg CrossChallengeBattlePower = 7;
+}
+
+message Corss_BattlePlayerBattlePowerMsg
+{
+	int32 Uid = 1;
+	repeated int32 BattlePower = 2;
+}
+
+message CROSS_CHALLENGE_WIN_INFO
+{
+	int32 BattleId = 1;
+	repeated int32 BattleInfo = 2;
+}
+
+//决赛基本信息
+message CROSS_CHALLENGE_FINALS_PLAYER_INFO
+{
+	PLAYER_BASE_INFO BaseInfo = 1;						//基本信息
+	int32 Index = 2;									//挑战者位置
+}
+
+//挑战者信息
+message MSG_ZGC_CROSS_CHALLENGE_CHALLENGER_INFO 0x2106223
+{
+	int32 Result = 1;									// 查看结果反馈
+	repeated ZGC_Show_HeroQueue Queue = 2;				// 玩家伙伴信息
+	int32 Uid = 3;										//玩家ID
+	int32 MainId = 4;									//服务器ID
+	bool IsEnd = 5;
+	map<int32, int32> BattlePowers = 7;	
+	repeated ZGC_Show_HeroInfo HeroList = 8;
+}
+
+//获取录像名
+message MSG_ZGC_GET_CROSS_CHALLENGE_VIDEO 0x2106224
+{
+   int32 TeamId = 1;							//分组情况
+   int32 VedioId = 2;	
+   string VideoName = 3;
+   int32 Index = 4;						//战斗场次	
+}
+
+//领取全服奖励
+message MSG_ZGC_GET_CROSS_CHALLENGE_SERVER_REWARD 0x2106225
+{
+	int32 Result = 1;									//1:成功；400：段位等级不够；401：已经领取过段位奖励
+	int32 ServerReward = 2;								//奖励领取
+	repeated REWARD_ITEM_INFO Rewards = 3;				//奖励
+}
+
+message MSG_ZGC_NEW_CROSS_CHALLENGE_SERVER_REWARD 0x2106226
+{
+	int32 ServerReward = 1;
+}
+
+//竞猜信息
+message MSG_ZGC_GET_CROSS_CHALLENGE_GUESSING_INFO 0x2106227
+{
+	repeated CROSS_GUESSING_ITEM_INFO List = 1;
+	int32 CurrentTimingId = 2;
+}
+
+//竞猜信息
+message CROSS_GUESSING_ITEM_INFO
+{
+	CROSS_CHALLENGE_FINALS_PLAYER_INFO Player1 = 1;
+	CROSS_CHALLENGE_FINALS_PLAYER_INFO Player2 = 2;
+	int32 TimingId = 3;
+	int32 Choose = 4;
+	int32 Player1Choose = 5;
+	int32 Player2Choose = 6;
+	int32 Winner = 7;
+}
+
+//选择
+message MSG_ZGC_CROSS_CHALLENGE_GUESSING_CHOOSE 0x2106228
+{
+	int32 Result = 1;
+	int32 Choose = 2;	
+}
+
+message MSG_ZGC_CROSS_CHALLENGE_SWAP_QUEUE 0x2106229
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_CROSS_CHALLENGE_SWAP_HERO 0x2106230
+{
+	int32 Result = 1;
+}
+// =====================================================================
+// ============================= nine test   0x2106250 - 0x2106259
+// =====================================================================
+message MSG_ZGC_GET_NINETEST_INFO 0x2106250
+{
+	int32 Score = 1;
+	repeated int32 CurRewards = 2;      //当前奖池奖励
+	map<int32, int32> IndexRewards = 3; //key:index, value:rewardId 每个格子对应的奖励
+	repeated int32 ScoreRewards = 4;
+	PlayerSimpleInfo RankFirstInfo = 5;
+}
+
+//开启格子
+message MSG_ZGC_NINETEST_CLICK_GRID 0x2106251
+{
+	int32 Result = 1;
+	int32 Index = 2;
+	int32 RewardId = 3;
+	int32 Score = 4;
+	repeated REWARD_ITEM_INFO Rewards = 5;
+}
+
+//积分奖励
+message MSG_ZGC_NINETEST_SCORE_REWARD 0x2106252
+{
+	int32 Result = 1;
+	int32 RewardId = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//重置
+message MSG_ZGC_NINETEST_RESET 0x2106253
+{
+	int32 Result = 1;
+	repeated int32 CurRewards = 2;
+	map<int32, int32> IndexRewards = 3; //key:index, value:rewardId
+}
+
+// =====================================================================
+// ============================= 仓库   0x2106260 - 0x2106269
+// =====================================================================
+//资源仓库变更同步
+message MSG_ZGC_SYNC_WAREHOUSE_CURRENCIES 0x2106260
+{
+	map<int32, int64> Currencies = 1;
+}
+
+//提取仓库资源
+message MSG_ZGC_GET_WAREHOUSE_CURRENCIES 0x2106261
+{
+	int32 Result = 1;
+	int32 CurrencyType = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//红点通知
+message MSG_ZGC_NEW_WAREHOUSE_SOULRING 0x2106262
+{	
+}
+
+//初始化物品仓库信息
+message MSG_ZGC_SYNC_WAREHOUSE_ITEMS 0x2106263
+{
+	repeated WAREHOUSE_INFO List = 1;
+}
+
+message WAREHOUSE_INFO
+{
+	int32 Type = 1;
+	int32 Page = 2;
+	repeated WAREHOUSE_ITEM Items = 3;
+	int32 TotalCount = 4;
+}
+
+message WAREHOUSE_ITEM
+{
+	uint32 UidHigh = 1;
+    uint32 UidLow = 2;
+	int32 GetTime = 3;
+	string Rewards = 4;
+	string Param = 5;
+}
+
+//显示物品仓库信息
+message MSG_ZGC_SHOW_WAREHOUSE_ITEMS 0x2106264
+{
+	int32 Type = 1;
+	int32 Page = 2;
+	repeated WAREHOUSE_ITEM Items = 3;
+}
+
+//一键领取
+message MSG_ZGC_BATCH_GET_WAREHOUSE_ITEMS 0x2106265
+{
+	int32 Result = 1;
+	WAREHOUSE_INFO CurPageInfo = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+// =====================================================================
+// ============================= 学院   0x2106270 - 0x1206299
+// =====================================================================
+
+message MSG_ZGC_SCHOOL_INFO 0x2106271
+{
+	int32 SchoolId = 1;
+	int32 PoolLevel = 2;
+	int32 PoolItemId = 3;
+	int32 BuffStartTime = 4;
+	bool RandomSchoolReward = 5;
+}
+
+
+//加入学院
+message MSG_ZGC_ENTER_SCHOOL 0x2106272
+{
+	int32 Result = 1;
+}
+
+
+//推出学院
+message MSG_ZGC_LEAVE_SCHOOL 0x2106273
+{
+	int32 Result = 1;
+}
+
+//学院任务完成信息
+message MSG_ZGC_SCHOOLTASK_FINISH_INFO 0x2106274
+{
+	int32 Period = 1;
+	int32 DailyFinishNum = 2;
+	int32 WeeklyFinishNum = 3;
+	repeated int32 DailyRewardList = 4;
+	repeated int32 WeeklyRewardList = 5;
+}
+
+message ZGC_SCHOOL_TASK
+{
+    int32 TaskId = 1;
+    int32 TaskType = 2;
+    int32 CurNum = 3;
+    int32 ParamNum = 4;
+    bool Rewarded = 5;
+    int32 TimeType = 6;
+}
+
+//学院任务
+message MSG_ZGC_INIT_SCHOOLTASKS_INFO 0x2106275
+{
+	int32 DailyEndTime = 1;
+    int32 WeeklyEndTime = 2;
+	repeated ZGC_SCHOOL_TASK Tasks = 3;
+}
+
+//更新学院任务
+message MSG_ZGC_UPDATE_SCHOOLTASKS_INFO 0x2106276
+{
+	repeated ZGC_SCHOOL_TASK ChangedTasks = 1;
+}
+
+//学院任务完成奖励
+message MSG_ZGC_GET_SCHOOLTASK_FINISH_REWARD 0x2106277
+{  
+	int32 Result = 1;
+    repeated ZGC_SCHOOL_TASK ChangedTasks = 2;
+    repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//学院任务箱子奖励
+message MSG_ZGC_GET_SCHOOLTASK_BOX_REWARD 0x2106278
+{
+	int32 Result = 1;//结果
+	repeated REWARD_ITEM_INFO Rewards = 2;//奖励
+}
+
+message MSG_ZGC_SCHOOL_POOL_USE_ITEM 0x2106280
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_SCHOOL_POOL_LEVEL_UP 0x2106281
+{
+	int32 Result = 1;
+}
+
+//学院答题
+message MSG_ZGC_ANSWER_QUESTION_INFO 0x2106282
+{
+	repeated ZGC_ANSWER_QUESTION List = 1;
+}
+
+message ZGC_ANSWER_QUESTION
+{
+	int32 Type = 1;
+	bool Answered = 2;
+	repeated int32 Questions = 3;
+	repeated string AccumulateRewards = 4;
+}
+
+message MSG_ZGC_ANSWER_QUESTION_SUBMIT 0x2106283
+{
+	int32 Result = 1;
+	int32 Type = 2;
+	bool IsEnd = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+	repeated string AccumulateRewards = 5;
+}
+
+// =====================================================================
+// ============================= 钻石返利   0x2106311 - 0x1206315
+// =====================================================================
+message MSG_ZGC_DIAMOND_REBATE_INFO 0x2106311
+{
+	int32 Period = 1;
+	int32 ConsumeDiamond = 2;
+	repeated int32 GetList = 3;
+}
+
+message MSG_ZGC_GET_DIAMOND_REBATE_REWARDS 0x2106312
+{
+	int32 Result = 1;
+	int32 Id = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+
+// =====================================================================
+// ============================= XuanBox 玄天宝箱   0x2106600 - 0x2106610
+// =====================================================================
+message MSG_ZGC_XUANBOX_GET_INFO 0x2106600
+{
+	int32 Lucky = 1;//当前幸运值
+	int32 LuckySum = 2;//幸运值
+	repeated int32 RewardId = 3;//已经领取了的奖励最大id
+}
+
+message MSG_ZGC_XUANBOX_RANDOM 0x2106601
+{
+	int32 Result = 1;
+	int32 Score = 2;//当前增加积分
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	bool HadFull = 4;
+	int32 LuckyAdd = 5;//当前增加幸运
+	int32 LuckyCurr = 6;//当前幸运
+}
+
+message MSG_ZGC_XUANBOX_REWARD 0x2106602
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+	repeated int32 RewardId = 3;//已经领取了的奖励最大id
+}
+
+// =====================================================================
+// ============================= WishLantern 九笼祈愿   0x2106610 - 0x2106620
+// =====================================================================
+message MSG_ZGC_WISH_LANTERN_INFO 0x2106610
+{
+	int32 BoxIndex = 1;//当前选择的奖励
+	int32 ResetCount = 2;//重置次数
+	repeated int32 LanternIndex = 3;//已经点亮的灯笼
+	repeated int32 RewardBoxIndex = 4;//已经领取的宝箱奖励
+}
+
+message MSG_ZGC_WISH_LANTERN_SELECT_REWARD 0x2106611
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_WISH_LANTERN_LIGHT 0x2106612
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+	int32 LightIndex = 3;
+	bool HadReset = 4;
+}
+
+message MSG_ZGC_WISH_LANTERN_RESET 0x2106613
+{
+	int32 Result = 1;
+}
+
+// ============================================================
+// ============================ n日连续充值 DaysRecharge 0x2106620 - 0x2106625
+// ============================================================
+
+message MSG_ZGC_DAYS_RECHARGE_INFO 0x2106620
+{
+	repeated int32 RechargeList = 1;//充值项目id
+}
+
+// ============================================================
+// ============================ 史莱克乐园 Shrekland 0x2106626 - 0x2106630
+// ============================================================
+message MSG_ZGC_SHREKLAND_INFO 0x2106626
+{
+	int32 RewardLevel = 1;
+	int32 StepIndex = 2;
+	int32 Score = 3;
+	repeated int32 GridRewards = 4;
+	repeated int32 ScoreRewards = 5;
+}
+
+message MSG_ZGC_SHREKLAND_USE_ROULETTE 0x2106627
+{
+	int32 Type = 1;
+	int32 Num = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+	int32 Result = 4;
+}
+
+message MSG_ZGC_SHREKLAND_REFRESH_REWARDS 0x2106628
+{
+	repeated int32 GridRewards = 1;
+	int32 Result = 2;
+}
+
+message MSG_ZGC_SHREKLAND_GET_SCORE_REWARD 0x2106629
+{
+	int32 RewardId = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+	int32 Result = 3;
+}
+
+// ============================================================
+// ============================ DevilTraining 魔鬼训练 0x2106631 - 0x2106640
+// ============================================================
+
+message MSG_ZGC_DEVIL_TRAINING_INFO 0x2106631
+{
+	repeated DEVIL_TRAINING_INFO RewardInfo = 1; 
+	int32 Point = 2;
+	int32 BuffId = 3;
+	repeated int32 ReceviedPointRewardList = 4;
+}
+message DEVIL_TRAINING_INFO
+{
+	int32 Type = 1;
+	int32 Index = 2;
+	int32 Id = 3;
+}
+
+message MSG_ZGC_GET_DEVIL_TRAINING_REWARD 0x2106632
+{
+	repeated DEVIL_TRAINING_REWARD_INFO BaseReward = 1; 
+	repeated DEVIL_TRAINING_REWARD_INFO BuffReward = 2; 
+	int32 Type = 3;
+	int32 Point = 4;
+	int32 Result = 5;
+	repeated REWARD_ITEM_INFO Rewards = 6;
+}
+
+message DEVIL_TRAINING_REWARD_INFO
+{
+	int32 Index = 1;
+	int32 Id = 2; // 替换的奖励
+	int32 Count = 3;
+}
+
+
+message MSG_ZGC_BUY_DEVIL_TRAINING_ITEM 0x2106633
+{
+	int32 Id = 1;
+	int32 Num = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO Rewards = 4;
+}
+
+
+message MSG_ZGC_GET_DEVIL_TRAINING_POINT_REWARD 0x2106634
+{
+	int32 Id = 1;
+	int32 Result = 2;
+	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+message MSG_ZGC_CHANGE_DEVIL_TRAINING_BUFF 0x2106635
+{
+	int32 Id = 1;
+	int32 Result = 2;
+}
+
+// ============================================================
+// ============================ space_time_tower 时空塔 0x2106641 - 0x2106660
+// ============================================================
+message MSG_ZGC_SPACE_TIME_TOWER_INFO 0x2106641
+{
+	int32 TowerLevel = 1;
+	map<int32, int32> HeroPool = 2;               //key:index 0-9, value:heroId
+	map<int32, ZGC_SPACE_TIME_HERO> HeroTeam = 3; //key:heroId
+	int32 EventType = 4;                          //1:dungeon 2:shop 3:house
+	repeated int32 ParamList = 5;	              //事件参数
+	repeated int32 GetAwardId = 6;                //领取的奖励id
+	int32 FailCount = 7;                          //挑战失败次数
+	int32 PassedTopLevel = 8;                     //当日通过的最高层数
+	int32 CurrRefreshNum = 9;                     //当前刷新次数
+	int32 Period = 10;                            //本服难度
+	bool Started = 11;                            //是否点击了进入按钮
+	int32 PersonalPeriod = 12;                    //个人难度
+	int32 PeriodPassedBefore = 13;                //往期通过的难度
+	bool PastRewardsState = 14;                   //往期奖励领取状态
+	int32 StageRewardPeriod = 15;                 //阶段奖励期数
+	int32 Week = 16;                              //当前是活动的第几周
+	int32 HeroPoolWeek = 17;                      //英雄卡池周数
+}
+
+message ZGC_SPACE_TIME_HERO
+{
+	int32 HeroId = 1;
+	int32 StepLevel = 2;
+	int32 GodType = 3;
+	int32 PositionNum = 4;
+	ZGC_NINE_NATURE Nature = 5;
+}
+
+message MSG_ZGC_SPACE_TIME_JOIN_TEAM 0x2106642
+{
+	int32 Index = 1;
+	int32 Result = 2;
+	ZGC_SPACE_TIME_HERO Hero = 3;
+}
+
+message MSG_ZGC_SPACE_TIME_QUIT_TEAM 0x2106643
+{
+	int32 HeroId = 1;
+	int32 Result = 2;
+}
+
+message MSG_ZGC_SPACE_TIME_HERO_CHANGE 0x2106644
+{
+	repeated ZGC_SPACE_TIME_HERO UpdateList = 1;
+}
+
+message MSG_ZGC_SPACETIME_HERO_STEPUP 0x2106645
+{
+	repeated int32 IndexList = 1;
+	int32 Result = 2;
+}
+
+// 客户端手动刷新卡池
+message MSG_ZGC_SPACETIME_REFRESH_CARD_POOL 0x2106646
+{
+	int32 Result = 1;
+	int32 CurrRefreshNum = 2; //当前刷新次数
+}
+
+message MSG_ZGC_UPDATE_SPACETIME_HERO_QUEUE 0x2106647
+{
+	int32 Result = 1;
+}
+
+message MSG_ZGC_SPACETIME_EXECUTE_EVENT 0x2106648
+{
+	int32 Type = 1;
+	int32 Param = 2;
+	int32 Result = 3;
+	repeated REWARD_ITEM_INFO AwardInfo = 4; //奖励信息 除了副本战斗事件 其余奖励都走该同步
+	repeated int32 ArrParam = 5; //动态参数
+}
+
+message MSG_ZGC_SPACETIME_TIME 0x2106649
+{
+	bool Status = 1;//是否开启
+	int32 Time = 2;//时间
+}
+
+message MSG_ZGC_SPACETIME_DUNGEON_SETTLEMENT 0x2106650
+{
+	int32 TowerLevel = 1;
+	int32 FailCount = 2;
+	int32 GetCoins = 3;
+	int32 RemainCoins = 4;
+	bool Success = 5;
+}
+
+// 客户端领取阶段奖励
+message MSG_ZGC_SPACETIME_GET_STAGE_AWARD 0x2106651
+{
+    int32 Result = 1; //错误码
+    repeated REWARD_ITEM_INFO awardInfo = 2; //奖励信息
+}
+
+message MSG_ZGC_SPACETIME_RESET 0x2106652
+{
+	int32 Result = 1;
+}
+
+//九项属性
+message ZGC_NINE_NATURE
+{
+	Int64Type MaxHp = 1;  //血量
+	Int64Type Def = 2;    //防御
+	Int64Type Atk = 3;    //攻击
+	Int64Type Cri = 4;    //暴击
+	Int64Type Hit = 5;    //命中
+	Int64Type Flee = 6;  //闪避
+	Int64Type Imp = 7;   //穿刺
+	Int64Type Arm = 8;   //护甲
+	Int64Type Res = 9;   //暴抗
+}
+
+message MSG_ZGC_SPACETIME_GUIDESOUL_RESTCOUNTS 0x2106653
+{
+    map<int32, int32> GuideSoulRestCounts = 1;          //key:id, value:restCount 现有魂导器剩余次数
+    repeated int32 DeleteList = 2;
+    int32 DeleteType = 3;                               //1消耗  2手动丢弃
+}
+
+//商城信息 服务器主动同步
+message MSG_ZGC_SPACETIME_SHOP_INFO 0x2106654
+{
+    int32 Type = 1; //商城类型 2.商城 3.时空屋 对应事件类型
+    repeated int32 ProductId = 2; //商品id列表
+    map<int32, int32> ProductBuyNum = 3; //商品id:对应购买次数
+}
+
+//凶兽结算
+message MSG_ZGC_SPACETIME_BEAST_SETTLEMENT 0x2106655
+{
+     repeated ZGC_GUIDESOUL_SELECTION_REWARD Rewards = 1;
+}
+
+message ZGC_GUIDESOUL_SELECTION_REWARD
+{
+    int32 ItemId = 1;
+    int32 ExtraRewardNum = 2;
+}
+
+//凶兽结算魂导器
+message MSG_ZGC_SELECT_GUIDESOUL_ITEM 0x2106656
+{
+     int32 Result = 1;
+     int32 ItemId = 2;
+     repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//商店进入下一层
+message MSG_ZGC_SPACETIME_ENTER_NEXTLEVEL 0x2106657
+{
+    int32 Result = 1;
+}
+
+//时空屋随机事件参数
+message MSG_ZGC_SPACETIME_HOUSE_RANDOM_PARAM 0x2106658
+{
+    int32 Result = 1;
+    MSG_ZGC_SPACETIME_SHOP_INFO Info = 2;
+}
+
+//进入时空塔
+message MSG_ZGC_ENTER_SPACETIME_TOWER 0x2106659
+{
+    int32 Result = 1;
+}
+
+//领取往期奖励
+message MSG_ZGC_SPACETIME_GET_PAST_REWARDS 0x2106660
+{
+    int32 Result = 1;
+    repeated REWARD_ITEM_INFO Rewards = 2;
+}
+// ============================================================
+// ============================ DomainBenediction 神域赐福 0x2106661 - 0x2106670
+// ============================================================
+//领取积分奖励（阶段奖励） 
+message MSG_ZGC_DOMAIN_BENEDICTION_GET_STAGE_AWARD 0x2106662
+{
+    int32 Result = 1;                       //错误码
+    int32 Id = 2;
+    repeated REWARD_ITEM_INFO Reward = 3;   //奖励信息
+}
+ 
+//领取祈愿币奖励
+message MSG_ZGC_DOMAIN_BENEDICTION_GET_BASE_CURRENCY_AWARD 0x2106663
+{
+    int32 Result = 1;                       //错误码
+    repeated REWARD_ITEM_INFO Reward = 2;   //奖励信息
+}
+
+//进行祈福操作
+message MSG_ZGC_DOMAIN_BENEDICTION_PRAY_OPERATION 0x2106664
+{
+    int32 Result = 1;//错误码
+    bool IsSucc = 2; //是否祈福成功             
+}
+
+//进行抽取操作
+message MSG_ZGC_DOMAIN_BENEDICTION_DRAW_OPERATION 0x2106665
+{
+    int32 Result = 1;                       //错误码
+    int32 Id = 2;
+    repeated REWARD_ITEM_INFO Reward = 3;   //奖励信息(不包含基础祈福奖励)
+}
+
+//客户端登录数据推送 更新 (服务器主动推送)
+message MSG_ZGC_DOMAIN_BENEDICTION_LOAD_AND_UPDATE 0x2106666
+{
+    int32 CurrSuccNum = 1;      //当前成功次数
+    int32 CurrFreeNum = 2;      //当前使用的免费次数
+    int32 CurrHalfNum = 3;      //当前使用的折扣次数
+    int32 CurrIntegralNum = 4;  //当前积分
+    repeated int32 GetAwardId = 5; //已经领取的积分奖励id
+    int32 CurDrawType = 6;         //0:none, 1:single, 2:multi
+    bool IsCanDomain = 7;       //是否可以祈愿
+}
+
+
+
+message MSG_ZGC_INIT_GROWTH_PATH_INFO 0x2106673
+{
+	int32 Time = 1;//结束时间
+	int32 Day = 2;//开启天数
+	repeated ZGC_GROWTH_PATH_TASK Tasks = 3;//任务列表
+}
+
+//更新任务
+message MSG_ZGC_UPDATE_GROWTH_PATH_INFO 0x2106674
+{
+	repeated ZGC_GROWTH_PATH_TASK ChangedTasks = 1;
+}
+
+message ZGC_GROWTH_PATH_TASK
+{
+	int32 TaskId = 1;
+	int32 CurNum = 2;
+	bool Rewarded = 3;
+}
+
+//更新积分
+message MSG_ZGC_UPDATE_GROWTH_PATH_FINISH_INFO 0x2106675
+{
+	int32 FinishNum = 1;
+	repeated int32 Rewarded = 2;
+}
+
+// ============================================================
+// ============================ DriftExplore漂流探宝 0x2106681 - 0x2106690
+// ============================================================
+//漂流探宝领取任务奖励
+message MSG_ZGC_DRIFT_EXPLORE_TASK_REWARD 0x2106681
+{  
+	int32 Result = 1;
+	int32 TaskId = 2;
+    	repeated REWARD_ITEM_INFO Rewards = 3;
+}
+
+//漂流探宝领取最终奖励
+message MSG_ZGC_DRIFT_EXPLORE_REWARD 0x2106682
+{
+	int32 Result = 1;
+	repeated REWARD_ITEM_INFO Rewards = 2;
+}
+
+message MSG_ZGC_INIT_DRIFT_EXPLORE_INFO 0x2106683
+{
+	int32 Time= 1;//结束时间
+	int32 Period = 2;//期数
+	repeated ZGC_DRIFT_EXPLORE_TASK Tasks = 3;//任务列表
+}
+
+//更新任务
+message MSG_ZGC_UPDATE_DRIFT_EXPLORE_TASK_INFO 0x2106684
+{
+	repeated ZGC_DRIFT_EXPLORE_TASK ChangedTasks = 1;
+}
+
+message ZGC_DRIFT_EXPLORE_TASK
+{
+	int32 TaskId = 1;
+	double CurNum = 2;
+	bool Rewarded = 3;
+}
+
+//更新最终奖励进度
+message MSG_ZGC_UPDATE_DRIFT_EXPLORE_INFO 0x2106685
+{
+	int32 CurNum = 1;
+	bool Rewarded = 2;
+}

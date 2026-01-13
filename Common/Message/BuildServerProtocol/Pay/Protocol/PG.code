@@ -1,0 +1,19 @@
+syntax="proto3";
+
+package Message.Pay.Protocol.PG;
+// 0x07300000;
+
+// =================================================
+// ============================= Pay to Global
+// =================================================
+
+message MSG_PG_COMMAND_RESULT 0xE300001
+{
+	repeated string info = 1;
+	bool success = 2;
+}
+
+message MSG_PG_HEARTBEAT 0xE300002
+{
+	 int32 mainId = 1;
+}

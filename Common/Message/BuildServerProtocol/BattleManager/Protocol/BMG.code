@@ -1,0 +1,18 @@
+syntax="proto3";
+
+package Message.BattleManager.Protocol.BMG;
+// BMG 0x08300000;
+
+// =================================================
+// ==================== BattleManager->Global ======
+// =================================================
+
+message MSG_BMG_SHUTDOWN_BATTLE 0x8300003
+{
+}
+
+message MSG_BMG_COMMAND_RESULT 0x8300004
+{
+	repeated string info = 1;
+	 bool success = 2;
+}

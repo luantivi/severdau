@@ -1,0 +1,41 @@
+syntax="proto3";
+
+package Message.Zone.Protocol.ZA;
+// 0x5D00000;
+
+// =================================================
+// =============================Zone to Analysis
+// =================================================
+
+message MSG_ZA_GET_TIMING_GIFT 0x5D00001
+{
+	int32 Uid = 1;
+	repeated MSG_ZA_TIMING_GIFT_INFO TimingGiftInfo = 2;
+	int32 ActionId = 3; //action Id
+	int32 ActionType = 4; //触发类型
+	float MaxProductMoney = 5;//最大商品充值额度
+
+	int32 DrawHero7 = 6; //七连抽券
+	int32 HuntingSweet = 7; //猎杀魂兽扫荡券
+	int32 EquipentUpgrade = 8; //装备强化道具数量
+	map<int32, int32> Currencies = 9;//货币
+	int32 CreateDays = 10; //创角天数
+	repeated int32 LimitedGiftTypes = 11;
+	int32 LastCommonRechargeTime = 12;
+
+	string DataBox = 13;
+}
+
+message MSG_ZA_TIMING_GIFT_INFO 0x5D00002
+{
+	uint64 Id = 1;
+	int32 ActionId = 2;
+	int32 TimingGiftType = 3;
+	bool Buyed = 4;
+	int32 CreateTime = 5;
+	int32 BuyedTime = 6;
+	int32 ActionFrequence = 7;//触发频率类型
+	int32 ProduceId = 8;//充值商品id
+	float ProductMoney = 9;
+	int32 Step = 10;
+}

@@ -1,0 +1,8 @@
+syntax="proto3";
+package Message.Zone.Protocol.ZBattle;
+//module Server.Zone.Protocol ZBattle 0x5900000;
+
+// =================================================
+// ============================= Zone <-> Battle ===
+// =================================================
+

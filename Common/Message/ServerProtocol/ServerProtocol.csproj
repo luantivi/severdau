@@ -1,0 +1,227 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{1EE6B65B-6387-4754-BEA2-A130F2889FF5}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ServerProtocol</RootNamespace>
+    <AssemblyName>Message.ServerProtocol</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>..\..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\..\Bin\Server\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\Bin\Server\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>..\..\..\..\..\..\..\Project_MV\Client\Assets\Script\Network\Message\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|AnyCPU'">
+    <OutputPath>bin\x64\</OutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|x64'">
+    <OutputPath>bin\x64\x64\</OutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'x64|x86'">
+    <OutputPath>bin\x86\x64\</OutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Google.Protobuf, Version=3.7.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\ThirdDlls\google-protobuf\net35\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Analysis\Protocol\AG\AG.cs" />
+    <Compile Include="Analysis\Protocol\AG\AGIdGenerator.cs" />
+    <Compile Include="Analysis\Protocol\AZ\AZ.cs" />
+    <Compile Include="Analysis\Protocol\AZ\AZIdGenerator.cs" />
+    <Compile Include="Barrack\Protocol\BarrackC\BarrackC.cs" />
+    <Compile Include="Barrack\Protocol\BarrackC\BarrackCIdGenerator.cs" />
+    <Compile Include="Barrack\Protocol\BGate\BGate.cs" />
+    <Compile Include="Barrack\Protocol\BGate\BGateIdGenerator.cs" />
+    <Compile Include="Barrack\Protocol\BG\BG.cs" />
+    <Compile Include="Barrack\Protocol\BG\BGIdGenerator.cs" />
+    <Compile Include="Barrack\Protocol\BM\BM.cs" />
+    <Compile Include="Barrack\Protocol\BM\BMIdGenerator.cs" />
+    <Compile Include="BattleManager\Protocol\BMBattle\BMBattle.cs" />
+    <Compile Include="BattleManager\Protocol\BMBattle\BMBattleIdGenerator.cs" />
+    <Compile Include="BattleManager\Protocol\BMG\BMG.cs" />
+    <Compile Include="BattleManager\Protocol\BMG\BMGIdGenerator.cs" />
+    <Compile Include="BattleManager\Protocol\BMZ\BMZ.cs" />
+    <Compile Include="BattleManager\Protocol\BMZ\BMZIdGenerator.cs" />
+    <Compile Include="Battle\Protocol\BattleBM\BattleBM.cs" />
+    <Compile Include="Battle\Protocol\BattleBM\BattleBMIdGenerator.cs" />
+    <Compile Include="Battle\Protocol\BattleG\BattleG.cs" />
+    <Compile Include="Battle\Protocol\BattleG\BattleGIdGenerator.cs" />
+    <Compile Include="Battle\Protocol\BattleZ\BattleZ.cs" />
+    <Compile Include="Battle\Protocol\BattleZ\BattleZIdGenerator.cs" />
+    <Compile Include="ChatManager\Protocol\CMGate\CMGate.cs" />
+    <Compile Include="ChatManager\Protocol\CMGate\CMGateIdGenerator.cs" />
+    <Compile Include="ChatManager\Protocol\CMG\CMG.cs" />
+    <Compile Include="ChatManager\Protocol\CMG\CMGIdGenerator.cs" />
+    <Compile Include="Client\Protocol\CBarrack\CBarrack.cs" />
+    <Compile Include="Client\Protocol\CBarrack\CBarrackIdGenerator.cs" />
+    <Compile Include="Client\Protocol\CGate\CGate.cs" />
+    <Compile Include="Client\Protocol\CGate\CGateIdGenerator.cs" />
+    <Compile Include="Corss\Protocol\CorssG\CorssG.cs" />
+    <Compile Include="Corss\Protocol\CorssG\CorssGIdGenerator.cs" />
+    <Compile Include="Corss\Protocol\CorssR\CorssR.cs" />
+    <Compile Include="Corss\Protocol\CorssR\CorssRIdGenerator.cs" />
+    <Compile Include="Gate\Protocol\GateB\GateB.cs" />
+    <Compile Include="Gate\Protocol\GateB\GateBIdGenerator.cs" />
+    <Compile Include="Gate\Protocol\GateCM\GateCM.cs" />
+    <Compile Include="Gate\Protocol\GateCM\GateCMIdGenerator.cs" />
+    <Compile Include="Gate\Protocol\GateC\GateC.cs" />
+    <Compile Include="Gate\Protocol\GateC\GateCIdGenerator.cs" />
+    <Compile Include="Gate\Protocol\GateG\GateG.cs" />
+    <Compile Include="Gate\Protocol\GateG\GateGIdGenerator.cs" />
+    <Compile Include="Gate\Protocol\GateM\GateM.cs" />
+    <Compile Include="Gate\Protocol\GateM\GateMIdGenerator.cs" />
+    <Compile Include="Gate\Protocol\GateZ\GateZ.cs" />
+    <Compile Include="Gate\Protocol\GateZ\GateZIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GA\GA.cs" />
+    <Compile Include="Global\Protocol\GA\GAIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GBattle\GBattle.cs" />
+    <Compile Include="Global\Protocol\GBattle\GBattleIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GBM\GBM.cs" />
+    <Compile Include="Global\Protocol\GBM\GBMIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GB\GB.cs" />
+    <Compile Include="Global\Protocol\GB\GBIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GCM\GCM.cs" />
+    <Compile Include="Global\Protocol\GCM\GCMIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GCross\GCross.cs" />
+    <Compile Include="Global\Protocol\GCross\GCrossIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GGate\GGate.cs" />
+    <Compile Include="Global\Protocol\GGate\GGateIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GM\GM.cs" />
+    <Compile Include="Global\Protocol\GM\GMIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GP\GP.cs" />
+    <Compile Include="Global\Protocol\GP\GPIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GR\GR.cs" />
+    <Compile Include="Global\Protocol\GR\GRIdGenerator.cs" />
+    <Compile Include="Global\Protocol\GZ\GZ.cs" />
+    <Compile Include="Global\Protocol\GZ\GZIdGenerator.cs" />
+    <Compile Include="IdGenerator\Id.cs" />
+    <Compile Include="Manager\Protocol\MB\MB.cs" />
+    <Compile Include="Manager\Protocol\MB\MBIdGenerator.cs" />
+    <Compile Include="Manager\Protocol\MGate\MGate.cs" />
+    <Compile Include="Manager\Protocol\MGate\MGateIdGenerator.cs" />
+    <Compile Include="Manager\Protocol\MG\MG.cs" />
+    <Compile Include="Manager\Protocol\MG\MGIdGenerator.cs" />
+    <Compile Include="Manager\Protocol\MM\MM.cs" />
+    <Compile Include="Manager\Protocol\MM\MMIdGenerator.cs" />
+    <Compile Include="Manager\Protocol\MP\MP.cs" />
+    <Compile Include="Manager\Protocol\MP\MPIdGenerator.cs" />
+    <Compile Include="Manager\Protocol\MR\MR.cs" />
+    <Compile Include="Manager\Protocol\MR\MRIdGenerator.cs" />
+    <Compile Include="Manager\Protocol\MZ\MZ.cs" />
+    <Compile Include="Manager\Protocol\MZ\MZIdGenerator.cs" />
+    <Compile Include="Pay\Protocol\PG\PG.cs" />
+    <Compile Include="Pay\Protocol\PG\PGIdGenerator.cs" />
+    <Compile Include="Pay\Protocol\PM\PM.cs" />
+    <Compile Include="Pay\Protocol\PM\PMIdGenerator.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Relation\Protocol\RC\RC.cs" />
+    <Compile Include="Relation\Protocol\RC\RCIdGenerator.cs" />
+    <Compile Include="Relation\Protocol\RG\RG.cs" />
+    <Compile Include="Relation\Protocol\RG\RGIdGenerator.cs" />
+    <Compile Include="Relation\Protocol\RM\RM.cs" />
+    <Compile Include="Relation\Protocol\RM\RMIdGenerator.cs" />
+    <Compile Include="Relation\Protocol\RR\RR.cs" />
+    <Compile Include="Relation\Protocol\RR\RRIdGenerator.cs" />
+    <Compile Include="Relation\Protocol\RZ\RZ.cs" />
+    <Compile Include="Relation\Protocol\RZ\RZIdGenerator.cs" />
+    <Compile Include="Shared\Protocol\Shared\Shared.cs" />
+    <Compile Include="Shared\Protocol\Shared\SharedIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZA\ZA.cs" />
+    <Compile Include="Zone\Protocol\ZA\ZAIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZBattle\ZBattle.cs" />
+    <Compile Include="Zone\Protocol\ZBattle\ZBattleIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZBM\ZBM.cs" />
+    <Compile Include="Zone\Protocol\ZBM\ZBMIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZGate\ZGate.cs" />
+    <Compile Include="Zone\Protocol\ZGate\ZGateIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZG\ZG.cs" />
+    <Compile Include="Zone\Protocol\ZG\ZGIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZM\ZM.cs" />
+    <Compile Include="Zone\Protocol\ZM\ZMIdGenerator.cs" />
+    <Compile Include="Zone\Protocol\ZR\ZR.cs" />
+    <Compile Include="Zone\Protocol\ZR\ZRIdGenerator.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

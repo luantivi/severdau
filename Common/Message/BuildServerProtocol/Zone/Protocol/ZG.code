@@ -1,0 +1,74 @@
+syntax="proto3";
+package Message.Zone.Protocol.ZG;
+//module Server.Zone.Protocol ZG 0x5300000;
+
+// =================================================
+// ============================= Zone -> Global ====
+// =================================================
+
+
+message MSG_ZG_GM_CHARACTER_INFO 0x5300003
+{
+	int32 customUid = 1;
+	int32 uid = 2;
+	string accountName = 3;
+	string name = 4;
+	int32 level = 5;
+	int32 sex = 6;
+	int32 camp = 7;
+	int32 battlePower = 8;
+	string timeCreated = 9;
+	string lastLoginTime = 10;
+	string lastOfflineTime = 11;
+	int32 freezeState = 12;
+	string freezeTime = 13;
+	string freezeReason = 14;
+	string silenceTime = 15;
+	string silenceReason = 16;
+
+	int32 exp = 17;
+	int32 gold = 18;
+	int32 diamond = 19;
+	int32 soulCrystal = 20;
+	int32 soulPower = 21;
+	int32 soulDust = 22;
+	int32 soulBreath = 23;
+	int32 friendlyHeart = 24;
+	int32 arenaCoin = 25;
+	int32 secretAreaCoin = 26;
+	int32 spaceTimePower = 27;
+	int32 smeltCoin = 28;
+	int32 accumulateTotal = 29;
+}
+
+message GM_HERO_INFO
+{
+	int32 id = 1;
+	int32 level = 2;
+	int32 exp = 3;
+	int32 equipIndex = 4;
+	int32 state = 5;
+	int32 titleLevel = 6;
+	int32 awakenLevel = 7;
+	int32 stepsLevel = 8;
+	int32 strength = 9;
+	int32 physical = 10;
+	int32 agility = 11;
+	int32 outburst = 12;
+	bool isGod = 13;
+}
+
+message MSG_ZG_GM_HERO_LIST 0x5300004
+{
+	int32 customUid = 1;
+	int32 uid = 2;
+	repeated GM_HERO_INFO heros = 3;
+}
+
+message MSG_ZG_REBATE_UPDATE 0x5300005
+{
+	int32 uid = 1;
+	string account = 2;
+	string channel = 3;
+	int32 modelId = 4;
+}

@@ -1,0 +1,82 @@
+syntax="proto3";
+package Message.Global.Protocol.GGate;
+//module Server.Global.Protocol GGate 0x3200000;
+
+// =================================================
+// ============================= Global -> Gate ====
+// =================================================
+
+
+message MSG_GGATE_SHUTDOWN_GATE 0x3200002
+{
+}
+
+message MSG_GGATE_BARRACK_INFO 0x3200003
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 gatePort = 3;
+}
+
+message MSG_GGATE_MANAGER_INFO 0x3200004
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 gatePort = 3;
+	 bool watchDog = 4;
+}
+
+message MSG_GGATE_ZONE_INFO 0x3200005
+{
+	 int32 mainId = 1;
+	 int32 subId = 2;
+	 string ip = 3;
+	 int32 gatePort = 4;
+}
+
+message MSG_GGATE_SET_FPS 0x3200006
+{
+	 double FPS=1;
+}
+
+message MSG_GGate_GATE_FPS_INFO 0x3200007
+{
+}
+
+message MSG_GGate_UPDATE_XML 0x3200008
+{
+	int32 Type = 1;
+}
+
+message MSG_GGATE_CHAT_MANAGER_INFO 0x3200009
+{
+	 int32 mainId = 1;
+	 string ip = 2;
+	 int32 gatePort = 3;
+}
+
+message MSG_GGate_ANNOUNCEMENT 0x3200010
+{
+	int32 Type = 1;
+	repeated string List = 2;
+}
+
+message MSG_GGate_WHITE_LIST 0x3200011
+{
+	 bool open = 1;
+}
+
+message MSG_GGate_WAIT_COUNT 0x3200012
+{
+	 int32 count = 1;
+}
+
+message MSG_GGate_FULL_COUNT 0x3200013
+{
+	 int32 count = 1;
+}
+
+message MSG_GGate_WAIT_SEC 0x3200014
+{
+	 int32 second = 1;
+}

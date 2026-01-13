@@ -1,0 +1,30 @@
+syntax="proto3";
+package Message.Global.Protocol.GP;
+
+// =================================================
+// ============================= Global-> Pay
+// =================================================
+
+message MSG_GP_SHUTDOWN 0x3E00001
+{
+}
+
+message MSG_GP_SET_FPS 0x3E00002
+{
+	 double FPS=1;
+}
+
+message MSG_GP_FPS_INFO 0x3E00003
+{
+	 double FPS=1;
+}
+
+
+message MSG_GP_UPDATE_XML  0x3E00004
+{
+	int32 Type = 1;
+}
+
+message MSG_GP_UPDATE_GLOBAL  0x3E00005
+{
+}

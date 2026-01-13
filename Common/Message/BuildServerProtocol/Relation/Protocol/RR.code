@@ -1,0 +1,171 @@
+syntax="proto3";
+package Message.Relation.Protocol.RR;
+//module Server.Relation.Protocol RR 0x6600000;
+
+// =================================================
+// ============================= Relation <-> Relation
+// =================================================
+
+
+message MSG_RR_REMOVE_RECOMMENT_VEDIO 0x6600003
+{
+	 int32 recommentType = 1;
+	 int32 ladderLevel = 2;
+	repeated string infoList = 3;
+}
+
+message MSG_RR_POP_RANK_CLEAR 0x6600004
+{
+}
+
+message MSG_RR_PLAYER_BASE_INFO 0x6600005
+{
+	 int32 Uid = 1;
+	 string Name = 2;
+	 int32 FaceIcon =3;
+	 bool ShowFaceJpg =4;
+	 int32 FaceFrame =5;
+	 int32 Level =6;
+	 int32 Sex =7;
+	 int32 LadderScore =8;
+	 bool IsOnline =9;
+	 int32 LogOutTime =10;
+	 int32 PopScore =11;
+	 int32 LadderLevel =12;
+	 int32 Rank =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+}
+
+// =============================================================
+// ============================= Friend 0x6600100 - 0x6600199
+// =============================================================
+
+message MSG_RR_FRIEND_ADD_REQUEST 0x6600101
+{
+	 int32 CharacterUid = 1;
+	 int32 FriendUid = 2;
+	 string RequestMsg = 3;
+	 int32 TimeStamp =5;
+}
+
+message MSG_RR_FRIEND_ADD_RESPONSE 0x6600102
+{
+	 int32 CharacterUid = 1;
+	 int32 FriendUid = 2;
+	 bool Agree = 3;
+}
+
+message MSG_RR_CHALLENGE_PLAYER_REQUEST 0x6600103
+{
+	 MSG_RR_PLAYER_BASE_INFO Attacker = 1;
+	 int32 DefenderUid =2;
+	 int32 MainId=3;
+}
+
+message MSG_RR_CHALLENGE_PLAYER_REQUEST_RETURN 0x6600104
+{
+	 int32 AttackerUid = 1;
+	 int32 DefenderUid =2;
+	 string DefenderName =3;
+	 int32 MainId=4;
+	 int32 Result =5;
+}
+
+message MSG_RR_CHALLENGE_PLAYER_RESPONSE 0x6600105
+{
+	 int32 CharacterUid = 1;
+	 int32 AttackerUid = 2;
+	 bool Agree =3;
+	 string CharacterName =4;
+}
+
+message MSG_RR_CHALLENGE_PLAYER_CANCEL 0x6600106
+{
+	 int32 CharacterUid = 1;
+	 int32 DefenderUid =2;
+}
+
+message MSG_RR_CHAT_PLAYER_INFO 0x6600107
+{
+	 int32 PcUid = 1;
+	 int32 Level = 2;
+	 int32 Sex = 3;
+	 string Name = 4;
+	 int32 Title = 5;
+	 int32 Grade = 6;
+
+	 int32 faceIcon = 7;
+	 bool showFaceJpg = 8;
+	 int32 faceFrame = 9;
+	 int32 LadderLevel = 10;
+	 int32 ChatFrame = 11;
+	 int32 MainId = 12;
+	 int32 PopScore =13;
+	 string GuildName = 14;
+	 int32 GuildIcon = 15;
+	 int32 GuildId = 16;
+
+	 double Longitude = 17;
+	 double Latitude = 18;
+}
+
+message MSG_RR_PERSON_CHAT_WORDS 0x6600108
+{
+	 MSG_RR_CHAT_PLAYER_INFO PcInfo = 1;
+	 int32 Type = 2;
+	 string Words = 3;
+	 int32 ToUid = 4;
+	 int32 EmojiId = 5;
+	 string Param = 6;
+	 int32 MainId = 7;
+}
+
+message MSG_RR_ERROR_CODE 0x6600109
+{
+	 int32 PcUid = 1;
+	 int32 MainId = 2;
+	 int32 ErrorCode = 3;
+}
+
+message MSG_RR_SEASON_RANK 0x6600110
+{
+	 int32 SeasonNum = 1;
+	 string StartTime = 2;
+	 string EndTime = 3;
+}
+
+// =============================================================
+// ==========================Guild 0x6600400 - 0x6600499
+// =============================================================
+
+message MSG_RR_MAX_GUILDID 0x6600400
+{
+	 int32 PcUid =1;
+}
+
+message MSG_RR_MAX_GUILDID_RETRUN 0x6600401
+{
+	 int32 PcUid =1;
+	 int32 Result =2;
+	 int32 MaxGuildId = 3;
+}
+
+// ============================================================
+// ============================Email 0x6600500 - 0x6600599
+// ============================================================
+
+//message MSG_RR_DELETE_ALL_EMAI 0x6600500
+//{
+//	 int32 EmailId = 1;
+//	 int32 SendTime = 2;
+//	 int32 DeleteTime = 3;
+//}
+
+//message MSG_RR_UPDATE_EMAI 0x6600501
+//{
+//	 int32 PcUid = 1;
+//	 string EmailIdS = 2;
+//	 int32 UpdateType = 3;
+//}

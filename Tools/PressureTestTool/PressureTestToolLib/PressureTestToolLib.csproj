@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{76D160F7-5627-40E7-8471-4D91F4CA6292}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PressureTestToolLib</RootNamespace>
+    <AssemblyName>PressureTestToolLib</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>..\bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CryptoUtility, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" />
+    <Reference Include="EnumerateUtility">
+      <HintPath>..\..\..\Bin\Server\EnumerateUtility.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf">
+      <HintPath>..\..\..\Common\ThirdDlls\google-protobuf\net35\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="Message.ServerProtocol">
+      <HintPath>..\..\..\Bin\Server\Message.ServerProtocol.dll</HintPath>
+    </Reference>
+    <Reference Include="MessagePacker, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\SharedDll\MessagePacker.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Client\Client.cs" />
+    <Compile Include="Client\Client_Info.cs" />
+    <Compile Include="Client\Client_Logic.cs" />
+    <Compile Include="Client\Requset\Client_Request_Bag.cs" />
+    <Compile Include="Client\Requset\Client_Request_ChangeMap.cs" />
+    <Compile Include="Client\Requset\Client_Request_Chat.cs" />
+    <Compile Include="Client\Requset\Client_Request_CompleteTask.cs" />
+    <Compile Include="Client\Requset\Client_Request_Dungeon.cs" />
+    <Compile Include="Client\Requset\Client_Request_Friend.cs" />
+    <Compile Include="Client\Requset\Client_Request_Login.cs" />
+    <Compile Include="Client\Requset\Client_Request_Move.cs" />
+    <Compile Include="Client\Requset\Client_Request_PlayerDevelop.cs" />
+    <Compile Include="Client\Requset\Client_Request_Rechage.cs" />
+    <Compile Include="Client\Response\Client_Response.cs" />
+    <Compile Include="Client\Response\Client_Response_Arena.cs" />
+    <Compile Include="Client\Response\Client_Response_Bag.cs" />
+    <Compile Include="Client\Response\Client_Response_Friend.cs" />
+    <Compile Include="Client\Response\Client_Response_Login.cs" />
+    <Compile Include="Client\Response\Client_Response_Dungeon.cs" />
+    <Compile Include="Client\Response\Client_Response_Move.cs" />
+    <Compile Include="Client\Response\Client_Response_PlayerDevelop.cs" />
+    <Compile Include="Client\Response\Client_Response_Recharge.cs" />
+    <Compile Include="Client\Response\Client_Response_Scene.cs" />
+    <Compile Include="Client\Response\Client_Response_Task.cs" />
+    <Compile Include="Command\CommandChain.cs" />
+    <Compile Include="Command\Command_AddClient.cs" />
+    <Compile Include="Command\Command_Arena.cs" />
+    <Compile Include="Command\Command_ChangeMap.cs" />
+    <Compile Include="Command\Command_Chat.cs" />
+    <Compile Include="Command\Command_ChoseOneClient.cs" />
+    <Compile Include="Command\Command_CompleteTask.cs" />
+    <Compile Include="Command\Command_DrawHero.cs" />
+    <Compile Include="Command\Command_Exit.cs" />
+    <Compile Include="Command\Command_Friend.cs" />
+    <Compile Include="Command\Command_GetCount.cs" />
+    <Compile Include="Command\Command_HeroAwaken.cs" />
+    <Compile Include="Command\Command_HeroLevelUp.cs" />
+    <Compile Include="Command\Command_HeroOperateCRUD.cs" />
+    <Compile Include="Command\Command_LoginCount.cs" />
+    <Compile Include="Command\Command_ReceiveReward.cs" />
+    <Compile Include="Command\Command_Recharge.cs" />
+    <Compile Include="Command\Command_State.cs" />
+    <Compile Include="Command\Command_Login.cs" />
+    <Compile Include="Command\Command_Dungeon.cs" />
+    <Compile Include="Command\Command_Move.cs" />
+    <Compile Include="Command\AbstractCommand.cs" />
+    <Compile Include="Command\Parameter.cs" />
+    <Compile Include="Command\ConsoleInputHandler.cs" />
+    <Compile Include="Logic\Handler\Handler_ChangeMap.cs" />
+    <Compile Include="Logic\Handler\Handler_Chat.cs" />
+    <Compile Include="Logic\Handler\Handler_CompleteTask.cs" />
+    <Compile Include="Logic\Handler\Handle_Arena.cs" />
+    <Compile Include="Logic\Handler\Handle_DrawHero.cs" />
+    <Compile Include="Logic\Handler\Handle_Dungeon.cs" />
+    <Compile Include="Logic\Handler\Handle_Battle.cs" />
+    <Compile Include="Logic\Handler\Handle_Friend.cs" />
+    <Compile Include="Logic\Handler\Handle_HeroAwaken.cs" />
+    <Compile Include="Logic\Handler\Handle_HeroLevelUp.cs" />
+    <Compile Include="Logic\Handler\Handle_HeroOp.cs" />
+    <Compile Include="Logic\Handler\Handle_ReceiveReward.cs" />
+    <Compile Include="Logic\Handler\Handle_Rechage.cs" />
+    <Compile Include="Logic\Handler\Handle_State.cs" />
+    <Compile Include="Logic\LogicType.cs" />
+    <Compile Include="Logic\Requester.cs" />
+    <Compile Include="Logic\AbstractHandler.cs" />
+    <Compile Include="Logic\Handler\Handle_Move.cs" />
+    <Compile Include="Logic\Handler\Handle_Login.cs" />
+    <Compile Include="Log\PressureTestLogger.cs" />
+    <Compile Include="Mng\ChatManager.cs" />
+    <Compile Include="Mng\ClientManager.cs" />
+    <Compile Include="Mng\CryptoManage.cs" />
+    <Compile Include="Mng\LogManager.cs" />
+    <Compile Include="Mng\LogicManager.cs" />
+    <Compile Include="Mng\MasterManager.cs" />
+    <Compile Include="Mng\MovePatchManager.cs" />
+    <Compile Include="Mng\ProtocolGroupManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\Logger\Logger.csproj">
+      <Project>{4a3f1bdc-5897-4a06-a348-84587bd74a3e}</Project>
+      <Name>Logger</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CommonLibrarys\CommunicationLibrary\CommunicationLibrary.csproj">
+      <Project>{974a81c1-ab2a-4aed-96c4-ff6559e68bb4}</Project>
+      <Name>CommunicationLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CommonLibrarys\ModelLibrary\ModelLibrary.csproj">
+      <Project>{ea52600b-973e-48c6-9fe3-43db80f4f63d}</Project>
+      <Name>ModelLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CommonLibrarys\TimeLibrary\TimeLibrary.csproj">
+      <Project>{babf6676-7139-467e-a2cb-2115d48f910a}</Project>
+      <Name>TimeLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CommonLibrarys\UtilityLibrary\UtilityLibrary.csproj">
+      <Project>{43004eba-a955-4211-b1f7-5d519f1212c2}</Project>
+      <Name>UtilityLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\CommonLibrarys\XmlDataPropertyLibrary\XmlDataPropertyLibrary.csproj">
+      <Project>{4b80d34a-5086-4555-be3a-1280c44398d2}</Project>
+      <Name>XmlDataPropertyLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\GameObjectLib\GameObjectLib.csproj">
+      <Project>{f1d31dc0-9bff-4aef-85b0-16a930be3d19}</Project>
+      <Name>GameObjectLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\NetPacketLib\NetPacketLib.csproj">
+      <Project>{c019327b-0448-40f0-8db8-6cd9ee8554f6}</Project>
+      <Name>NetPacketLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ProtocolMethodsMaker\ProtocolCatchMsgLogLib\ProtocolCatchMsgLogLib.csproj">
+      <Project>{f5be3261-259d-44fe-8e1c-a279d9b5f7e7}</Project>
+      <Name>ProtocolCatchMsgLogLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ProtocolMethodsMaker\ProtocolObjectParserLib\ProtocolObjectParserLib.csproj">
+      <Project>{cc37a37d-26cb-48a2-a96d-83526242fba9}</Project>
+      <Name>ProtocolObjectParserLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\ProtocolMethodsMaker\ProtocolOperationLib\ProtocolOperationLib.csproj">
+      <Project>{6a698c7c-ee1d-420e-ac65-ee5d4c699a86}</Project>
+      <Name>ProtocolOperationLib</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Message\MsgLib\MsgLib.csproj">
+      <Project>{352bb0c5-9560-4925-9bc2-dffb6830662b}</Project>
+      <Name>MsgLib</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Config\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,52 @@
+syntax="proto3";
+package Message.Manager.Protocol.MP;
+//module Server.Manager.Protocol MP 0x4E00000;
+
+// =================================================
+// ============================= Manager to Pay
+// =================================================
+
+//Œ¢…Ã≥«
+message MSG_MP_GET_ROLE_INFO 0x4E00001
+{
+	int32 errorCode = 1;
+	int32 sessionUid = 2;
+
+	string roleName = 3;
+	int32 roleLevel = 4;
+	string account = 5;
+	int32 roleId = 6;
+	string lastLoginTime = 7;
+	int32 rechargeSum = 9;
+	string partnerId = 10;
+	string registerTime = 11;
+}
+
+
+message MSG_MP_RECHAEGE 0x4E00002
+{
+	int32 ErrorCode = 1;
+	int32 SessionUid = 2;
+
+	int32 ItemId =3;
+	int32 Num = 4;
+	int64 OrderNo = 5;
+	string Comment = 6;
+	int32 ServerId = 7;
+	int32 RoleId = 8;
+}
+
+message MSG_MP_WEB_RECHAEGE 0x4E00003
+{
+	int32 ErrorCode = 1;
+	int32 SessionUid = 2;
+
+	int32 OrderId = 3;
+	string Comment = 4;
+	int32 ServerId = 5;
+	int32 RoleId = 6;
+	string productId =7;
+	int32 payMode = 8;
+	string gameId = 9;
+	string AccountUid = 10;
+}

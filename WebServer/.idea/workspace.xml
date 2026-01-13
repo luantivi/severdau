@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="3cc83697-de48-439e-9865-c1a70a92e55e" name="Default" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CreatePatchCommitExecutor">
+    <option name="PATCH_PATH" value="" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectId" id="1llXEr3YkgYHtBtBBBOyCqmXQcd" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="HbShouldOpenHtmlAsHb" value="" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="aspect.path.notification.shown" value="true" />
+    <property name="js-jscs-nodeInterpreter" value="C:\Program Files\nodejs\node.exe" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/bin/www" />
+    <property name="recentsLimit" value="5" />
+    <property name="restartRequiresConfirmation" value="false" />
+    <property name="run.code.analysis.last.selected.profile" value="pProject Default" />
+    <property name="settings.editor.selected.configurable" value="preferences.editor" />
+    <property name="settings.editor.splitter.proportion" value="0.2" />
+    <property name="ts.external.directory.path" value="C:\Program Files\JetBrains\IntelliJ IDEA 2020.2.2\plugins\JavaScriptLanguage\jsLanguageServicesImpl\external" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="F:\zone\node_modules\common" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Node.js.app.js">
+    <configuration default="true" type="DartCommandLineRunConfigurationType" factoryName="Dart Command Line Application">
+      <method />
+    </configuration>
+    <configuration default="true" type="DartUnitRunConfigurationType" factoryName="DartUnit">
+      <method />
+    </configuration>
+    <configuration default="true" type="JavaScriptTestRunnerKarma" factoryName="Karma" config-file="">
+      <envs />
+      <method />
+    </configuration>
+    <configuration default="true" type="JavaScriptTraceType" factoryName="Spy-js" node="" config="" has-config="false" system-proxy="true" proxy-port="3546" open-browser="false" browser="">
+      <method />
+    </configuration>
+    <configuration default="true" type="NodeJSRemoteDebug" factoryName="Node.js Remote Debug">
+      <node-js-remote-debug />
+      <method />
+    </configuration>
+    <configuration default="true" type="PhoneGap" factoryName="PhoneGap/Cordova">
+      <option name="myExecutable" />
+      <option name="myWorkDir" />
+      <option name="myCommand" />
+      <option name="myPassParent" value="true" />
+      <option name="myPlatform" />
+      <option name="myExtraArgs" />
+      <option name="hasTarget" value="false" />
+      <option name="target" />
+      <method />
+    </configuration>
+    <configuration default="true" type="cucumber.js" factoryName="Cucumber.js">
+      <option name="cucumberJsArguments" value="" />
+      <option name="executablePath" />
+      <option name="filePath" />
+      <method />
+    </configuration>
+    <configuration default="true" type="ArquillianJUnit" factoryName="" nameIsGenerated="true">
+      <option name="arquillianRunConfiguration">
+        <value>
+          <option name="containerStateName" value="" />
+        </value>
+      </option>
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="app.js" type="NodeJSConfigurationType" temporary="true" path-to-node="node" path-to-js-file="bin/www" working-dir="$PROJECT_DIR$">
+      <method v="2" />
+    </configuration>
+    <configuration name="fsUtil.js (1)" type="NodeJSConfigurationType" temporary="true" path-to-node="$PROJECT_DIR$/../../../nodejs/node" path-to-js-file="fsUtil.js" working-dir="$PROJECT_DIR$/node_modules">
+      <method v="2" />
+    </configuration>
+    <configuration name="fsUtil.js" type="NodeJSConfigurationType" temporary="true" path-to-node="$PROJECT_DIR$/../../../nodejs/node" path-to-js-file="fsUtil.js" working-dir="$PROJECT_DIR$/node_modules/common">
+      <method v="2" />
+    </configuration>
+    <configuration name="upPhoto.js" type="NodeJSConfigurationType" temporary="true" path-to-node="C:/Program Files/nodejs/node" path-to-js-file="upPhoto.js" working-dir="$PROJECT_DIR$/routes">
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="NodeunitConfigurationType" factoryName="Nodeunit">
+      <setting name="nodePath" value="$PROJECT_DIR$/../../../nodejs/node" />
+      <envs />
+      <setting name="nodeunitModuleDir" value="" />
+      <setting name="workingDirectory" value="$PROJECT_DIR$" />
+      <setting name="testType" value="JS_FILE" />
+      <setting name="jsFile" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="js.build_tools.gulp">
+      <node-interpreter>project</node-interpreter>
+      <node-options />
+      <gulpfile />
+      <tasks />
+      <arguments />
+      <pass-parent-envs>true</pass-parent-envs>
+      <method v="2" />
+    </configuration>
+    <configuration default="true" type="mocha-javascript-test-runner">
+      <node-interpreter />
+      <node-options />
+      <working-directory>$PROJECT_DIR$</working-directory>
+      <pass-parent-env>true</pass-parent-env>
+      <ui>bdd</ui>
+      <extra-mocha-options />
+      <test-kind>DIRECTORY</test-kind>
+      <test-directory />
+      <recursive>false</recursive>
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Node.js.fsUtil.js" />
+      <item itemvalue="Node.js.upPhoto.js" />
+      <item itemvalue="Node.js.app.js" />
+      <item itemvalue="Node.js.fsUtil.js (1)" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Node.js.app.js" />
+        <item itemvalue="Node.js.fsUtil.js (1)" />
+        <item itemvalue="Node.js.upPhoto.js" />
+        <item itemvalue="Node.js.fsUtil.js" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration" cleanupOnStartRun="true">
+    <configuration>C:\Users\wanxin\AppData\Roaming\Subversion</configuration>
+    <supportedVersion>125</supportedVersion>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3cc83697-de48-439e-9865-c1a70a92e55e" name="Default" comment="" />
+      <created>1662276172532</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1662276172532</updated>
+      <workItem from="1608172545750" duration="1603000" />
+      <workItem from="1608174644042" duration="13387000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TodoView">
+    <todo-panel id="selected-file">
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+    <todo-panel id="all">
+      <are-packages-shown value="true" />
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.UiProperties">
+    <option name="RECENTLY_FILTERED_USER_GROUPS">
+      <collection />
+    </option>
+    <option name="RECENTLY_FILTERED_BRANCH_GROUPS">
+      <collection />
+    </option>
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="414" y="174" width="1092" height="716" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1608173467283">
+      <screen x="0" y="0" width="1920" height="1040" />
+    </state>
+    <state x="414" y="174" width="1092" height="716" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608173467283" />
+    <state x="714" y="387" key="ANALYSIS_DLG_com.intellij.analysis.BaseAnalysisAction$1" timestamp="1608174919022">
+      <screen x="0" y="0" width="1920" height="1040" />
+    </state>
+    <state x="714" y="387" key="ANALYSIS_DLG_com.intellij.analysis.BaseAnalysisAction$1/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608174919022" />
+    <state width="694" height="466" key="DebuggerActiveHint" timestamp="1608188973687">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="694" height="466" key="DebuggerActiveHint/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608188973687" />
+    <state x="740" y="286" key="FileChooserDialogImpl" timestamp="1608173462679">
+      <screen x="0" y="0" width="1920" height="1040" />
+    </state>
+    <state x="740" y="286" key="FileChooserDialogImpl/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608173462679" />
+    <state width="1877" height="258" key="GridCell.Tab.0.bottom" timestamp="1608345550944">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="258" key="GridCell.Tab.0.bottom/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345550944" />
+    <state width="1877" height="271" key="GridCell.Tab.0.bottom/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733869" />
+    <state width="1877" height="258" key="GridCell.Tab.0.center" timestamp="1608345550924">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="258" key="GridCell.Tab.0.center/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345550924" />
+    <state width="1877" height="271" key="GridCell.Tab.0.center/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733868" />
+    <state width="1877" height="258" key="GridCell.Tab.0.left" timestamp="1608345550912">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="258" key="GridCell.Tab.0.left/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345550912" />
+    <state width="1877" height="271" key="GridCell.Tab.0.left/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733868" />
+    <state width="1877" height="258" key="GridCell.Tab.0.right" timestamp="1608345550933">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="258" key="GridCell.Tab.0.right/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345550933" />
+    <state width="1877" height="271" key="GridCell.Tab.0.right/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733869" />
+    <state width="1877" height="271" key="GridCell.Tab.1.bottom" timestamp="1608345539344">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.1.bottom/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539344" />
+    <state width="1877" height="271" key="GridCell.Tab.1.bottom/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.1.center" timestamp="1608345539322">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.1.center/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539322" />
+    <state width="1877" height="271" key="GridCell.Tab.1.center/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.1.left" timestamp="1608345539271">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.1.left/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539271" />
+    <state width="1877" height="271" key="GridCell.Tab.1.left/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.1.right" timestamp="1608345539331">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.1.right/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539331" />
+    <state width="1877" height="271" key="GridCell.Tab.1.right/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.2.bottom" timestamp="1608345539922">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.2.bottom/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539922" />
+    <state width="1877" height="271" key="GridCell.Tab.2.bottom/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.2.center" timestamp="1608345539711">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.2.center/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539711" />
+    <state width="1877" height="271" key="GridCell.Tab.2.center/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.2.left" timestamp="1608345539698">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.2.left/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539698" />
+    <state width="1877" height="271" key="GridCell.Tab.2.left/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.2.right" timestamp="1608345539737">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.2.right/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539737" />
+    <state width="1877" height="271" key="GridCell.Tab.2.right/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.3.bottom" timestamp="1608345539942">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.3.bottom/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539942" />
+    <state width="1877" height="271" key="GridCell.Tab.3.bottom/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733667" />
+    <state width="1877" height="271" key="GridCell.Tab.3.center" timestamp="1608345539942">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.3.center/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539942" />
+    <state width="1877" height="271" key="GridCell.Tab.3.center/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.3.left" timestamp="1608345539942">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.3.left/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539942" />
+    <state width="1877" height="271" key="GridCell.Tab.3.left/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733666" />
+    <state width="1877" height="271" key="GridCell.Tab.3.right" timestamp="1608345539942">
+      <screen x="-1920" y="87" width="1920" height="1040" />
+    </state>
+    <state width="1877" height="271" key="GridCell.Tab.3.right/0.0.1920.1040/-1920.87.1920.1040@-1920.87.1920.1040" timestamp="1608345539942" />
+    <state width="1877" height="271" key="GridCell.Tab.3.right/0.0.1920.1040/-1920.87.1920.1040@0.0.1920.1040" timestamp="1608195733667" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/routes/downGameVideo.js</url>
+          <line>6</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="10" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="javascript">
+          <url>file://$PROJECT_DIR$/routes/downGameVideo.js</url>
+          <line>29</line>
+          <properties lambdaOrdinal="-1" />
+          <option name="timeStamp" value="11" />
+        </line-breakpoint>
+      </breakpoints>
+      <default-breakpoints>
+        <breakpoint enabled="true" type="javascript-exception">
+          <dependency id="0" />
+        </breakpoint>
+      </default-breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>
